@@ -351,3 +351,7 @@ a.credit { text-decoration: none; color: inherit; }
 .reports-a .btn-line { flex: none; }
 @media (max-width: 560px) { .mp-mock { padding: 16px; } .mp-mock-fields { grid-template-columns: 1fr; } }
 .panel-a-text .ticks { margin: 4px 0 0; padding: 0; }
+
+/* nine navigation links since the GOG one: closer together on middle screens, gone a little earlier */
+@media (max-width: 1220px) { .nav { gap: 15px; font-size: 13.5px; } }
+@media (max-width: 1060px) { .nav { display: none; } }
