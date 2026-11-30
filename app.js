@@ -9,7 +9,13 @@
 
 const REPO = 'LittleBitUA/UltimateFIXDP';
 
+// The home page has an address per language ("/" and "/uk/", so that search engines find both): there the page's own language
+// wins and the language buttons lead to the other address. Pages without the mark (the analysis) switch in place as before.
+function pageLang() { return document.documentElement.dataset.pageLang || ''; }
+function otherPage(lang) { return pageLang() === 'uk' ? (lang === 'en' ? '../' : '') : (lang === 'uk' ? 'uk/' : ''); }
+
 function detectInitialLang() {
+  if (pageLang()) return pageLang();
   const saved = (function(){ try { return localStorage.getItem('lang'); } catch { return null; } })();
   if (saved === 'uk' || saved === 'en') return saved;
   const nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
@@ -165,10 +171,27 @@ function setupScrollTop() {
   btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
 
+// A reader whose browser (or earlier choice) is Ukrainian is taken from "/" to "/uk/" once; a choice made by hand is kept.
+(function () {
+  if (pageLang() !== 'en') return;
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch {}
+  const wantsUk = saved ? saved === 'uk' : (navigator.language || '').toLowerCase().startsWith('uk');
+  if (wantsUk) location.replace('uk/' + location.hash);
+})();
+
 document.addEventListener('DOMContentLoaded', async () => {
   applyLang(detectInitialLang());
   document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', () => applyLang(btn.dataset.setLang));
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.setLang, to = pageLang() ? otherPage(lang) : '';
+      if (pageLang() && lang !== pageLang() && to) {
+        try { localStorage.setItem('lang', lang); } catch {}
+        location.href = to + location.hash;
+        return;
+      }
+      applyLang(lang);
+    });
   });
   setupScrollTop();
   setupReveal();

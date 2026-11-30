@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="uk" data-page-lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Фікс Deadly Premonition для ПК: вильоти, роздільність, FPS, ґеймпад | UltimateFIXDP</title>
+  <meta name="description" content="Безкоштовний фікс для Deadly Premonition: The Director's Cut на ПК (Steam і GOG). Прибирає вильоти, знімає обмеження роздільності й частоти кадрів, додає налаштування ґеймпада. Windows, Steam Deck, Linux.">
+  <meta name="keywords" content="фікс Deadly Premonition, Deadly Premonition виліт, Deadly Premonition не запускається, Deadly Premonition роздільність, Deadly Premonition 60 fps, Deadly Premonition геймпад, Deadly Premonition DualSense, Deadly Premonition Steam Deck, Deadly Premonition GOG, Deadly Premonition українізатор, Deadly Premonition мультиплеєр, моди Deadly Premonition, UltimateFIXDP, Ґрінвейл, Little Bit">
+  <meta name="author" content="Dmytro Bidlov (Little Bit)">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0d0c0b">
+  <link rel="canonical" href="https://ultimatefixdp.github.io/uk/">
+  <link rel="alternate" hreflang="en" href="https://ultimatefixdp.github.io/">
+  <link rel="alternate" hreflang="uk" href="https://ultimatefixdp.github.io/uk/">
+  <link rel="alternate" hreflang="x-default" href="https://ultimatefixdp.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ultimatefixdp.github.io/uk/">
+  <meta property="og:site_name" content="UltimateFIXDP">
+  <meta property="og:title" content="Deadly Premonition, полагоджена для ПК">
+  <meta property="og:description" content="Безкоштовний фікс для Deadly Premonition: The Director's Cut на ПК (Steam і GOG). Прибирає вильоти, знімає обмеження роздільності й частоти кадрів, додає налаштування ґеймпада. Windows, Steam Deck, Linux.">
+  <meta property="og:image" content="https://ultimatefixdp.github.io/og-image.jpg?v=0902">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="UltimateFIXDP: Deadly Premonition, repaired for the PC">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Deadly Premonition, полагоджена для ПК">
+  <meta name="twitter:description" content="Безкоштовний фікс для Deadly Premonition: The Director's Cut на ПК (Steam і GOG). Прибирає вильоти, знімає обмеження роздільності й частоти кадрів, додає налаштування ґеймпада. Windows, Steam Deck, Linux.">
+  <meta name="twitter:image" content="https://ultimatefixdp.github.io/og-image.jpg?v=0902">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"UltimateFIXDP","alternateName":"Фікс Deadly Premonition для ПК","description":"Безкоштовний фікс для Deadly Premonition: The Director's Cut на ПК (Steam і GOG). Прибирає вильоти, знімає обмеження роздільності й частоти кадрів, додає налаштування ґеймпада. Windows, Steam Deck, Linux.","applicationCategory":"GameApplication","applicationSubCategory":"Game mod","operatingSystem":"Windows, SteamOS, Linux (Proton)","url":"https://ultimatefixdp.github.io/uk/","inLanguage":"uk","downloadUrl":"https://github.com/LittleBitUA/UltimateFIXDP/releases/latest","softwareVersion":"0.8.8","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"image":"https://ultimatefixdp.github.io/og-image.jpg?v=0902","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Dmytro Bidlov"},"publisher":{"@type":"Organization","name":"Little Bit","url":"https://t.me/LittleBitUA"},"about":{"@type":"VideoGame","name":"Deadly Premonition: The Director's Cut","gamePlatform":"PC"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"uk","mainEntity":[{"@type":"Question","name":"Чи безпечно для збережень?","acceptedAnswer":{"@type":"Answer","text":"Так. Мод пише dp.sav через тимчасовий файл і тримає 60 копій у UltimateFix\\savebackups, кожна з підписом епізоду, розділу й часу гри. Пошкоджений сейв відновлюється з найновішої доброї копії сам. Але перед першим запуском усе одно зробіть копію."}},{"@type":"Question","name":"Яка версія гри потрібна?","acceptedAnswer":{"@type":"Answer","text":"Версія 1.01b зі Steam або GOG The Director's Cut. Кожна правка спершу звіряє байти гри: на іншій збірці вона вимикається сама й пише про це в ufx.log."}},{"@type":"Question","name":"Чи можна лишити DPfix, ZachFix або DP1 Launcher?","acceptedAnswer":{"@type":"Answer","text":"Ні, UltimateFIXDP їх замінює. Спершу приберіть DPfix (d3d9.dll, DPfix.ini) та інші фікси."}},{"@type":"Question","name":"Як поставити переклад?","acceptedAnswer":{"@type":"Answer","text":"Створіть теку в UltimateFix\\mods\\ і покладіть туди файли гри (fontwide.xpc, mes_all.mes) або теку text\\ із SWERY Localization Tool. Увімкніть мод у F10 → Моди й перезапустіть гру."}},{"@type":"Question","name":"DualSense не працює","acceptedAnswer":{"@type":"Answer","text":"Вимкніть Steam Input для гри (Властивості → Контролер). Тоді мод читає DualSense напряму через USB або Bluetooth."}},{"@type":"Question","name":"Щось зламалось. Що надіслати?","acceptedAnswer":{"@type":"Answer","text":"UltimateFix\\ufx.log і файли crash_*.dmp / hang_*.dmp, якщо є, через GitHub Issues або Telegram. Будь-яку функцію можна вимкнути в F10; [Debug] SafeMode=1 запускає мод із меншою кількістю хуків."}},{"@type":"Question","name":"Як видалити?","acceptedAnswer":{"@type":"Answer","text":"Видаліть X3DAudio1_7.dll із теки гри. Більше нічого в грі не змінено; щоб прибрати прапор 4 ГБ, поверніть DP.exe.bak як DP.exe або перевірте файли в Steam."}}]}</script>
+  <link rel="icon" href="../logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="../logo.png">
+  <link rel="preconnect" href="https://api.github.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=Onest:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../home.css?v=0902">
+</head>
+<body data-lang="uk">
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#top"><img src="../logo.png" alt="" width="34" height="34"><span class="brand-text"><span>UltimateFIXDP</span><span class="brand-sub">«Little Bit» · Made in Ukraine</span></span></a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#game" data-i18n="h.navGame">Про гру</a>
+        <a href="#fixed" data-i18n="h.navFixed">Що виправлено</a>
+        <a href="#multiplayer" data-i18n="h.navMp">Мультиплеєр</a>
+        <a href="#quests" data-i18n="h.navQuests">Редактор квестів</a>
+        <a href="#method" data-i18n="h.navMethod">Як</a>
+        <a href="#news" data-i18n="h.navNews">Версії</a>
+        <a href="#install" data-i18n="h.navInstall">Установка</a>
+        <a href="../analysis.html" data-i18n="nav.analysis">Аналіз</a>
+      </nav>
+      <div class="top-right">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="uk">UK</button>
+        </div>
+        <a class="btn btn-accent btn-small" id="download-btn-top" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest" data-i18n="h.download">Завантажити</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero">
+      <div class="hero-text">
+        <p class="eyebrow muted" data-i18n="h.heroEyebrow">Версія 0.8.8 · для Steam і GOG, гра версії 1.01b</p>
+        <h1 data-i18n="h.heroTitle">Deadly Premonition, полагоджена для ПК</h1>
+        <p class="lead" data-i18n="h.heroLead">Один файл у теці гри замість чотирьох окремих фіксів. Стабільність, роздільність вашого монітора, до 180 кадрів за секунду, нормальна розкладка ґеймпада й усі налаштування в меню на F10.</p>
+        <div class="actions">
+          <a class="btn btn-accent btn-big" id="download-btn" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span data-i18n="h.heroDownload">Завантажити фікс</span></a>
+          <a class="btn btn-line btn-big" href="#install" data-i18n="h.heroHow">Як встановити</a>
+        </div>
+        <a class="code-link" href="https://github.com/LittleBitUA/UltimateFIXDP" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span data-i18n="h.heroCode">Відкритий код на GitHub</span></a>
+        <p class="meta"><span data-i18n="h.heroMeta">Windows · Steam Deck і Linux через Proton · безкоштовно, ліцензія MIT</span> · <span id="download-meta">v0.8.8</span><span id="downloads-sep" hidden> · </span><span id="downloads" hidden><span id="downloads-count"></span> <span data-i18n="hero.downloads">завантажень</span></span></p>
+        <p class="origin"><svg class="flag" role="img" aria-label="Flag of Ukraine" width="24" height="16" viewBox="0 0 24 16"><rect width="24" height="8" fill="#0057b7"/><rect y="8" width="24" height="8" fill="#ffd700"/></svg><span>Made in Ukraine · <span data-i18n="h.footBy">спілка</span> «Little Bit»</span></p>
+      </div>
+      <figure class="hero-shot">
+        <img src="../bg.jpg" alt="Ілюстрація до Deadly Premonition: головні герої під деревом" width="1341" height="1800">
+      </figure>
+    </section>
+    <section class="band" aria-label="In numbers">
+      <div class="wrap nums">
+<div class="num">
+<div class="num-value"><span class="num-from" data-i18n="h.numbers.0.from">45</span><svg aria-hidden="true" width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h31"/><path d="M26 1.5l6 5.5-6 5.5"/></svg><span data-i18n="h.numbers.0.value">180</span></div>
+<p data-i18n="h.numbers.0.label">кадрів за секунду в нашому тесті на ПК, де гра трималась на 45</p>
+</div>
+<div class="num">
+<div class="num-value"><span class="num-from" data-i18n="h.numbers.1.from">11,3</span><svg aria-hidden="true" width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h31"/><path d="M26 1.5l6 5.5-6 5.5"/></svg><span data-i18n="h.numbers.1.value">1,7 с</span></div>
+<p data-i18n="h.numbers.1.label">той самий екран завантаження до й після версії 0.7.18, за журналом гравця</p>
+</div>
+<div class="num">
+<div class="num-value"><span data-i18n="h.numbers.2.value">28</span></div>
+<p data-i18n="h.numbers.2.label">вад розібрано на сторінці аналізу: симптом, причина, виправлення, стан</p>
+</div>
+<div class="num">
+<div class="num-value"><span data-i18n="h.numbers.3.value">1 файл</span></div>
+<p data-i18n="h.numbers.3.label">без інсталятора: скопіюйте поруч із грою й натисніть F10</p>
+</div>
+      </div>
+    </section>
+    <section class="wrap block split" id="game">
+      <div class="split-head"><p class="eyebrow" data-i18n="h.gameEyebrow">Про гру</p><h2 data-i18n="h.gameTitle">Культовий детектив зі зламаним портом</h2></div>
+      <div class="split-body prose"><p data-i18n="h.gameP1">Deadly Premonition — детектив у відкритому світі, що вийшов 2010 року. Агент ФБР приїздить у містечко Ґрінвейл розслідувати вбивство і лишається заради кави, мешканців та їхнього щоденного розпорядку. Гру люблять за сценарій і дивакуватість, а не за відшліфованість.</p><p data-i18n="h.gameP2">Director's Cut дісталась ПК 2013 року в поганому стані: картинка, замкнена на 720p, вильоти й зависання, ігровий годинник, прив'язаний до частоти кадрів, жодних справжніх налаштувань ґеймпада.</p><p class="strong" data-i18n="h.gameP3">UltimateFIXDP — наша спроба зробити так, щоб ця версія гралась так, як гра на те заслуговує, не змінюючи саму гру.</p></div>
+    </section>
+    <section class="rule" id="fixed">
+      <div class="wrap block stack">
+        <div class="intro"><p class="eyebrow" data-i18n="h.fixedEyebrow">Що виправлено</p><h2 data-i18n="h.fixedTitle">Шість напрямів, один файл</h2><p class="lead" data-i18n="h.fixedLead">У кожній групі сказано, що було не так у порті і що з цим робить мод. Кожну опцію можна вимкнути в меню.</p></div>
+        <div class="groups">
+<article class="group reveal">
+<div class="group-head"><span class="mono">01</span><h3 data-i18n="h.groups.0.title">Стабільність</h3></div>
+<p class="was" data-i18n="h.groups.0.was">Порт вилітав, зависав на екранах завантаження і міг втратити збереження.</p>
+<ul class="dots">
+<li><span data-i18n="h.groups.0.items.0">Захист від вильотів, про які писали гравці; причини знайдено з їхніх дампів</span></li>
+<li><span data-i18n="h.groups.0.items.1">Безпечний запис збережень і резервні копії за датою та місцем у сюжеті</span></li>
+<li><span data-i18n="h.groups.0.items.2">Сторож зависань і звіт про виліт, які кажуть, де саме стояла гра</span></li>
+</ul>
+</article>
+<article class="group reveal">
+<div class="group-head"><span class="mono">02</span><h3 data-i18n="h.groups.1.title">Швидкість і час</h3></div>
+<p class="was" data-i18n="h.groups.1.was">Логіка гри рахувалась покадрово: швидший комп'ютер означав швидшу гру.</p>
+<ul class="dots">
+<li><span data-i18n="h.groups.1.items.0">Обмеження й вирівнювання кадрів, за яких ігровий годинник іде правильно</span></li>
+<li><span data-i18n="h.groups.1.items.1">Завантаження в кілька разів коротше</span></li>
+<li><span data-i18n="h.groups.1.items.2">Лічильники й таймери, що завмирали вище 120 кадрів за секунду</span></li>
+</ul>
+</article>
+<article class="group reveal">
+<div class="group-head"><span class="mono">03</span><h3 data-i18n="h.groups.2.title">Картинка</h3></div>
+<p class="was" data-i18n="h.groups.2.was">Замкнена на 1280×720, з мерехтінням текстур і різкими краями тіней.</p>
+<ul class="dots">
+<li><span data-i18n="h.groups.2.items.0">Роздільність вашого монітора, чіткі інтерфейс і текст</span></li>
+<li><span data-i18n="h.groups.2.items.1">Згладжування, затінення, чіткіші далекі текстури й тіні</span></li>
+<li><span data-i18n="h.groups.2.items.2">За бажанням — вигляд версії для Xbox 360, узятий із шейдера самої консолі</span></li>
+</ul>
+</article>
+<article class="group reveal">
+<div class="group-head"><span class="mono">04</span><h3 data-i18n="h.groups.3.title">Ґеймпад</h3></div>
+<p class="was" data-i18n="h.groups.3.was">Одна незмінна розкладка, без вібрації, DualSense лише через сторонні програми.</p>
+<ul class="dots">
+<li><span data-i18n="h.groups.3.items.0">Приціл і постріл на триґерах, газ і гальмо за кермом</span></li>
+<li><span data-i18n="h.groups.3.items.1">DualSense напряму: адаптивні триґери й тактильний відгук</span></li>
+<li><span data-i18n="h.groups.3.items.2">Відгук стиків як на консолі, швидкий розворот, крок убік</span></li>
+</ul>
+</article>
+<article class="group reveal">
+<div class="group-head"><span class="mono">05</span><h3 data-i18n="h.groups.4.title">Світ і камера</h3></div>
+<p class="was" data-i18n="h.groups.4.was">Те, що було у версії для консолі й зникло в порті.</p>
+<ul class="dots">
+<li><span data-i18n="h.groups.4.items.0">Нерухомі камери сцен із версії для Xbox 360</span></li>
+<li><span data-i18n="h.groups.4.items.1">Світло вуличних ліхтарів видно вдвічі далі</span></li>
+<li><span data-i18n="h.groups.4.items.2">Денне й нічне освітлення всередині будівель</span></li>
+</ul>
+</article>
+<article class="group reveal">
+<div class="group-head"><span class="mono">06</span><h3 data-i18n="h.groups.5.title">Інструменти</h3></div>
+<p class="was" data-i18n="h.groups.5.was">Нічого для гравців, яким хочеться більшого, ніж дала гра.</p>
+<ul class="dots">
+<li><span data-i18n="h.groups.5.items.0">Фоторежим із вільною камерою, фільтрами й позами</span></li>
+<li><span data-i18n="h.groups.5.items.1">Бібліотека модів: переклади, текстури, файли гри — в архіви гри нічого не пишеться</span></li>
+<li><span data-i18n="h.groups.5.items.2">Панель на F10 з пошуком і описом під кожним налаштуванням</span></li>
+</ul>
+</article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap shots" aria-label="Screenshots">
+      <figure class="reveal"><a class="zoom" href="../screenshots/scene-camera-prologue.jpg"><img src="../screenshots/scene-camera-prologue.jpg" alt="The forest path of the prologue seen from a fixed camera above" width="1920" height="1080" loading="lazy"></a><figcaption><strong data-i18n="h.shot1Title">Камери сцен із консолі.</strong> <span data-i18n="h.shot1Text">Порт втратив нерухомі ракурси, які версія для Xbox 360 показує в окремих місцях. Вони повернулись.</span></figcaption></figure>
+      <figure class="reveal"><a class="zoom" href="../screenshots/river-water.jpg"><img src="../screenshots/river-water.jpg" alt="A river in the game with waves and reflections" width="1920" height="1080" loading="lazy"></a><figcaption><strong data-i18n="h.shot2Title">Вода в річці.</strong> <span data-i18n="h.shot2Text">Порт малює її пласкою синьою. Мод застосовує карту хвиль, яка є у файлах гри, але не використовується.</span></figcaption></figure>
+    </section>
+    <section class="rule" id="more">
+      <div class="wrap block stack wide-gap">
+        <div class="intro"><p class="eyebrow" data-i18n="h.moreEyebrow">Більше, ніж фікс</p><h2 data-i18n="h.moreTitle">Грайте разом, пишіть власні справи</h2><p class="lead" data-i18n="h.moreLead">Три речі, яких у грі ніколи не було. Вони доповнюють її і нічого не змінюють у її сюжеті.</p></div>
+
+        <article class="feature" id="multiplayer">
+          <div class="feature-text">
+            <span class="tag" data-i18n="h.mpTag">Мультиплеєр · експериментально</span><h3 class="h-feature" data-i18n="h.mpTitle">Ґрінвейл на двох</h3><p class="lead-s" data-i18n="h.mpLead">Кожен грає у своїй грі зі своїм сюжетом, а іншого гравця видно як другого Йорка: з ім'ям над головою, у його костюмі, зі зброєю в руці й за кермом його машини.</p>
+            <ul class="dots">
+<li><span data-i18n="h.mpItems.0">Свій сервер, підключення за адресою або список серверів вашої мережі</span></li>
+<li><span data-i18n="h.mpItems.1">Чат на клавішу T з командами, мітка гравця на мапі паузи</span></li>
+<li><span data-i18n="h.mpItems.2">Прицілювання, спалах і звук пострілів; вони нікого не ранять</span></li>
+            </ul>
+            <p class="note" data-i18n="h.mpNote">Перша версія: двоє гравців, без спільних машин, ворогів і часу. Між двома комп'ютерами її ще перевіряють гравці.</p>
+          </div>
+          <div class="panel reveal" aria-hidden="true">
+            <div class="panel-status"><span class="live"></span><span data-i18n="h.mpStatus">У грі з Emily (192.168.1.24). Чат: клавіша T.</span></div>
+            <div class="panel-two">
+              <div class="field"><span class="mono up" data-i18n="h.mpName">Ваше ім'я</span><span class="box">York</span></div>
+              <div class="field"><span class="mono up" data-i18n="h.mpServer">Назва сервера</span><span class="box">Greenvale</span></div>
+            </div>
+            <div class="field"><span class="mono up" data-i18n="h.mpList">Сервери</span>
+              <div class="row"><span>Greenvale</span><span class="dim" data-i18n="h.mpFull">2 з 2</span></div>
+              <div class="row"><span>A&amp;G Diner</span><span class="dim" data-i18n="h.mpFree">1 з 2</span></div>
+            </div>
+            <div class="chat"><span data-i18n="h.mpChat1">Emily: зустрінемось біля закусочної</span><span data-i18n="h.mpChat2">York: їду</span></div>
+          </div>
+        </article>
+
+        <article class="feature flip" id="quests">
+          <div class="panel reveal" aria-hidden="true">
+<div class="qb"><div class="qb-card"><span class="mono up" data-i18n="h.qBlocks.0.kind">Розмова · вибір</span><span class="qb-text" data-i18n="h.qBlocks.0.text">Мешканець просить допомогти</span><span class="qb-sub" data-i18n="h.qBlocks.0.sub">Так → крок 2 · Ні → квест завершується</span></div><span class="qb-link"></span></div>
+<div class="qb"><div class="qb-card"><span class="mono up" data-i18n="h.qBlocks.1.kind">Дійти до місця</span><span class="qb-text" data-i18n="h.qBlocks.1.text">Лісопильня, 10 м</span><span class="qb-sub" data-i18n="h.qBlocks.1.sub">Година 22:00, дощ</span></div><span class="qb-link"></span></div>
+<div class="qb"><div class="qb-card"><span class="mono up" data-i18n="h.qBlocks.2.kind">Дочекатися години</span><span class="qb-text" data-i18n="h.qBlocks.2.text">До 6:00</span></div><span class="qb-link"></span></div>
+<div class="qb"><div class="qb-card"><span class="mono up" data-i18n="h.qBlocks.3.kind">Репліка</span><span class="qb-text" data-i18n="h.qBlocks.3.text">Подяка й нагорода</span><span class="qb-sub" data-i18n="h.qBlocks.3.sub">Предмет і гроші</span></div></div>
+          </div>
+          <div class="feature-text">
+            <span class="tag" data-i18n="h.qTag">Редактор квестів · DPQuest Studio</span><h3 class="h-feature" data-i18n="h.qTitle">Власні справи в Ґрінвейлі</h3><p class="lead-s" data-i18n="h.qLead">Окрема програма, що постачається разом із модом. Квест — це ланцюжок блоків на полотні, розставлений на мапі міста із самої гри, і одна кнопка запускає його в грі.</p>
+            <ul class="dots">
+<li><span data-i18n="h.qItems.0">Кроки: розмова з вибором із двох відповідей, окрема репліка, дійти до місця, дочекатися години</span></li>
+<li><span data-i18n="h.qItems.1">До 16 кроків із розгалуженнями: кожна відповідь може вести до свого кроку</span></li>
+<li><span data-i18n="h.qItems.2">Крок може виставити годину й погоду, перенести Йорка, підігнати машину і дати в нагороду предмет або гроші</span></li>
+<li><span data-i18n="h.qItems.3">Квести — це файли .dpquest лише з даними: ними можна ділитися і вкладати в моди</span></li>
+            </ul>
+            <p class="note" data-i18n="h.qNote">Прогрес зберігається у файлі мода, а не у збереженні гри.</p>
+          </div>
+        </article>
+
+        <article class="feature" id="photo">
+          <div class="feature-text">
+            <span class="tag" data-i18n="h.phTag">Фоторежим</span><h3 class="h-feature" data-i18n="h.phTitle">Власна камера</h3><p class="lead-s" data-i18n="h.phLead">Зупиніть гру будь-якої миті й зробіть той знімок, який хочете. Кадр поруч зроблено саме так.</p>
+            <ul class="dots">
+<li><span data-i18n="h.phItems.0">Вільна камера, фільтри й власні набори налаштувань</span></li>
+<li><span data-i18n="h.phItems.1">Йорка й поставленого персонажа можна ставити в пози й тягати мишею</span></li>
+<li><span data-i18n="h.phItems.2">Працює з ґеймпада</span></li>
+            </ul>
+          </div>
+          <figure class="feature-shot reveal"><a class="zoom" href="../photo-emily.jpg"><img src="../photo-emily.jpg" alt="A character of the game photographed in the mod's photo mode" width="1920" height="1080" loading="lazy"></a></figure>
+        </article>
+      </div>
+    </section>
+    <section class="tint rule" id="method">
+      <div class="wrap block split">
+        <div class="split-head"><p class="eyebrow" data-i18n="h.methodEyebrow">Як ми виправляємо</p><h2 data-i18n="h.methodTitle">Читати код, міняти якнайменше, чесно казати, що не доведено</h2><p class="lead-s" data-i18n="h.methodLead">Вихідного коду гри немає. Кожне виправлення починається з машинного коду самої гри і закінчується приміткою, чи бачили його в роботі.</p><a class="btn btn-line" href="../analysis.html" data-i18n="h.methodLink">Читати аналіз</a></div>
+        <ol class="split-body steps">
+<li class="reveal"><span class="mono">01</span><div><h3 data-i18n="h.steps.0.title">Знайти причину в коді гри</h3><p data-i18n="h.steps.0.text">Виконуваний файл дизасемблюється, і хибна функція читається, доки причина не стане зрозумілою. Сам лише симптом ми не латаємо.</p></div></li>
+<li class="reveal"><span class="mono">02</span><div><h3 data-i18n="h.steps.1.title">Порівняти з версією для Xbox 360</h3><p data-i18n="h.steps.1.text">Там, де порт відрізняється від консолі, код консолі показує, як гра мала працювати. Звідти взято камери сцен, світло ліхтарів і фінальний шейдер кольору.</p></div></li>
+<li class="reveal"><span class="mono">03</span><div><h3 data-i18n="h.steps.2.title">Міняти пам'ять, а не файли</h3><p data-i18n="h.steps.2.text">Мод завантажується поруч із грою і змінює її в пам'яті. Перед кожною зміною він перевіряє, що байти саме ті, на які розраховує; на невідомій збірці він нічого не робить.</p></div></li>
+<li class="reveal"><span class="mono">04</span><div><h3 data-i18n="h.steps.3.title">Вчитися з журналів гравців</h3><p data-i18n="h.steps.3.text">Мод веде журнал, а після вильоту чи зависання пише невеликий дамп. Більшість захистів від вильотів знайдено з файлів, які гравці додали до своїх звітів.</p></div></li>
+<li class="reveal"><span class="mono">05</span><div><h3 data-i18n="h.steps.4.title">Позначати непідтверджене</h3><p data-i18n="h.steps.4.text">Функції, яких ще ніхто не бачив у роботі, типово вимкнені й зібрані на вкладці «Експериментальне». У примітках до версій прямо сказано, що перевірено в грі, а що ні.</p></div></li>
+        </ol>
+      </div>
+    </section>
+    <section class="wrap block stack" id="news">
+      <div class="head-row"><div class="intro"><p class="eyebrow" data-i18n="h.newsEyebrow">Версії</p><h2 data-i18n="h.newsTitle">Останні три версії</h2></div><a href="https://github.com/LittleBitUA/UltimateFIXDP/releases" data-i18n="h.newsAll">Усі версії на GitHub</a></div>
+      <div class="cards">
+<article class="card reveal">
+<div class="card-top"><span class="ver">0.8.8</span><span class="pill" data-i18n="h.newsLatest">остання</span></div>
+<h3 data-i18n="h.releases.0.title">Камера з Xbox 360 і виправлення, знайдені порівнянням двох версій.</h3>
+<ul class="dots dim-dots">
+<li><span data-i18n="h.releases.0.items.0">Нерухомі камери сцен з Xbox 360, підтверджено в грі</span></li>
+<li><span data-i18n="h.releases.0.items.1">Світло вуличних ліхтарів удвічі далі, підтверджено гравцем</span></li>
+<li><span data-i18n="h.releases.0.items.2">Вигляд Xbox 360 звірено з шейдером самої консолі (ще не перевірено)</span></li>
+<li><span data-i18n="h.releases.0.items.3">Постріл на R2 під час прицілювання на L2 на більшій кількості ґеймпадів; без блакитного волосся й розмітки (ще не перевірено)</span></li>
+<li><span data-i18n="h.releases.0.items.4">Вкладка «Експериментальне»: ще шість виправлень чекають на тестувальників</span></li>
+</ul>
+</article>
+<article class="card reveal">
+<div class="card-top"><span class="ver">0.8.0</span></div>
+<h3 data-i18n="h.releases.1.title">Нова панель налаштувань та інструменти для гравців і авторів модів.</h3>
+<ul class="dots dim-dots">
+<li><span data-i18n="h.releases.1.items.0">Нова панель F10: розділи, готові набори, пошук, опис під кожним налаштуванням</span></li>
+<li><span data-i18n="h.releases.1.items.1">Мови інтерфейсу файлами, які може додати будь-хто</span></li>
+<li><span data-i18n="h.releases.1.items.2">Бібліотека модів з обкладинками й оновленнями з GitHub; приймаються лише файли гри</span></li>
+<li><span data-i18n="h.releases.1.items.3">DPQuest Studio: окрема програма для створення квестів, з мапою гри</span></li>
+<li><span data-i18n="h.releases.1.items.4">Порівняння «до / після», фоторежим із ґеймпада, персонажі тягнуться мишею</span></li>
+</ul>
+</article>
+<article class="card reveal">
+<div class="card-top"><span class="ver">0.7.22</span></div>
+<h3 data-i18n="h.releases.2.title">Версія гри з GOG.</h3>
+<ul class="dots dim-dots">
+<li><span data-i18n="h.releases.2.items.0">Один DLL для Steam і GOG (на GOG у грі ще не пройдено)</span></li>
+<li><span data-i18n="h.releases.2.items.1">Експериментально: склад із видом зверху</span></li>
+</ul>
+</article>
+      </div>
+    </section>
+    <section class="rule" id="install">
+      <div class="wrap block split">
+        <div class="split-head"><p class="eyebrow" data-i18n="h.installEyebrow">Установка</p><h2 data-i18n="h.installTitle">Хвилина, без інсталятора</h2><p class="lead-s" data-i18n="h.installLead">Мод — це один DLL і одна тека, той самий архів для Windows, Steam Deck і Linux. Щоб прибрати його, видаліть їх.</p><a class="btn btn-accent" id="download-btn-2" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest" data-i18n="h.heroDownload">Завантажити фікс</a></div>
+        <div class="split-body stack-s">
+          <ol class="install">
+<li><span class="step-n">1</span><p data-i18n="h.win.0.text">Зробіть копію savedata\dp.sav у теці гри.</p></li>
+<li><span class="step-n">2</span><p data-i18n="h.win.1.text">Завантажте останній архів UltimateFIXDP.</p></li>
+<li><span class="step-n">3</span><p data-i18n="h.win.2.text">Скопіюйте X3DAudio1_7.dll і теку UltimateFix поруч із DP.exe.</p></li>
+<li><span class="step-n">4</span><p data-i18n="h.win.3.text">Запустіть гру й натисніть F10.</p></li>
+          </ol>
+          <p class="note" data-i18n="h.winNote">Не поєднуйте з DPfix, ZachFix і DPStabilityFix: мод їх замінює. Для DualSense вимкніть Steam Input для гри. F9 у меню оновлює мод.</p>
+          <div class="proton">
+            <h3 data-i18n="h.protonTitle">На Steam Deck і Linux: ті самі файли і ще два налаштування</h3>
+            <p data-i18n="h.protonLaunch">Proton має власну копію файла, яким користується мод, тож скажіть йому брати файл мода. У Steam: Властивості → Загальні → Параметри запуску.</p>
+            <code>WINEDLLOVERRIDES="x3daudio1_7=n,b" %command%</code>
+            <p data-i18n="h.protonGe">І виберіть GE-Proton у Властивості → Сумісність: зі звичайним Proton від Valve не відтворюються ролики гри. На Deck призначте F10 на задню кнопку, щоб відкривати меню.</p>
+            <p class="small" data-i18n="h.protonNote">За словами гравців, працює; автор перевіряє мод лише на Windows. Якщо меню не відкривається, шукайте UltimateFix/ufx.log у теці гри: якщо файла немає, мод не завантажився.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="rule" id="faq">
+      <div class="wrap block split">
+        <div class="split-head"><p class="eyebrow" data-i18n="faq.eyebrow">ПИТАННЯ</p><h2 data-i18n="faq.title">Часті питання</h2>
+          <div class="keys-list">
+<div class="key-row"><span class="keys"><kbd>F10</kbd></span><span class="key-what" data-i18n="k.f10">Меню налаштувань</span></div>
+<div class="key-row"><span class="keys"><kbd>F7</kbd></span><span class="key-what" data-i18n="k.f7">Мітка на мапі або у світі</span></div>
+<div class="key-row"><span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>F7</kbd></span><span class="key-what" data-i18n="k.sf7">Прибрати мітку</span></div>
+<div class="key-row"><span class="keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>F7</kbd></span><span class="key-what" data-i18n="k.cf7">Мітка на ціль гри</span></div>
+<div class="key-row"><span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="key-what" data-i18n="k.ss">Швидкий розворот</span></div>
+<div class="key-row"><span class="keys"><kbd>F6</kbd></span><span class="key-what" data-i18n="k.f6">Фоторежим</span></div>
+<div class="key-row"><span class="keys"><kbd>F5</kbd></span><span class="key-what" data-i18n="k.f5">Вільна камера</span></div>
+<div class="key-row"><span class="keys"><kbd>F11</kbd></span><span class="key-what" data-i18n="k.f11">Знімок екрана (PNG, без меню)</span></div>
+          </div>
+        </div>
+        <div class="split-body faq-list">
+<details class="faq"><summary><span data-i18n="q1">Чи безпечно для збережень?</span></summary><p data-i18n-html="a1">Так. Мод пише <code>dp.sav</code> через тимчасовий файл і тримає 60 копій у <code>UltimateFix\savebackups</code>, кожна з підписом епізоду, розділу й часу гри. Пошкоджений сейв відновлюється з найновішої доброї копії сам. Але перед першим запуском усе одно зробіть копію.</p></details>
+<details class="faq"><summary><span data-i18n="q2">Яка версія гри потрібна?</span></summary><p data-i18n-html="a2">Версія 1.01b зі Steam або GOG <em>The Director's Cut</em>. Кожна правка спершу звіряє байти гри: на іншій збірці вона вимикається сама й пише про це в <code>ufx.log</code>.</p></details>
+<details class="faq"><summary><span data-i18n="q3">Чи можна лишити DPfix, ZachFix або DP1 Launcher?</span></summary><p data-i18n-html="a3">Ні, UltimateFIXDP їх замінює. Спершу приберіть DPfix (<code>d3d9.dll</code>, <code>DPfix.ini</code>) та інші фікси.</p></details>
+<details class="faq"><summary><span data-i18n="q4">Як поставити переклад?</span></summary><p data-i18n-html="a4">Створіть теку в <code>UltimateFix\mods\</code> і покладіть туди файли гри (<code>fontwide.xpc</code>, <code>mes_all.mes</code>) або теку <code>text\</code> із SWERY Localization Tool. Увімкніть мод у F10 → Моди й перезапустіть гру.</p></details>
+<details class="faq"><summary><span data-i18n="q5">DualSense не працює</span></summary><p data-i18n-html="a5">Вимкніть Steam Input для гри (Властивості → Контролер). Тоді мод читає DualSense напряму через USB або Bluetooth.</p></details>
+<details class="faq"><summary><span data-i18n="q6">Щось зламалось. Що надіслати?</span></summary><p data-i18n-html="a6"><code>UltimateFix\ufx.log</code> і файли <code>crash_*.dmp</code> / <code>hang_*.dmp</code>, якщо є, через GitHub Issues або Telegram. Будь-яку функцію можна вимкнути в F10; <code>[Debug] SafeMode=1</code> запускає мод із меншою кількістю хуків.</p></details>
+<details class="faq"><summary><span data-i18n="q7">Як видалити?</span></summary><p data-i18n-html="a7">Видаліть <code>X3DAudio1_7.dll</code> із теки гри. Більше нічого в грі не змінено; щоб прибрати прапор 4 ГБ, поверніть <code>DP.exe.bak</code> як <code>DP.exe</code> або перевірте файли в Steam.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="rule" id="reports">
+      <div class="wrap report">
+        <div><h2 class="h-feature" data-i18n="h.repTitle">Знайшли ваду? Її прочитають</h2><p class="lead-s" data-i18n="h.repText">Мод веде зрозумілий журнал, а коли гра вилітає чи зависає — пише дамп. Надішліть їх і кілька слів про те, що сталося: кожен звіт отримує відповідь із поясненням причини.</p></div>
+        <a class="btn btn-line" href="https://github.com/LittleBitUA/UltimateFIXDP/issues" target="_blank" rel="noopener" data-i18n="h.footReport">Повідомити про проблему</a>
+      </div>
+    </section>
+
+    <section class="tint rule" id="credits">
+      <div class="wrap block split">
+        <div class="split-head"><p class="eyebrow" data-i18n="h.crEyebrow">На чиїх плечах стоїмо</p><h2 data-i18n="h.crTitle">Дякуємо</h2><p class="lead-s" data-i18n="h.crLead">Код наш власний. Ідеї, факти й адреси взято з попередніх робіт спільноти.</p></div>
+        <div class="split-body credits">
+<a class="credit" href="https://github.com/h714je/ZachFix" target="_blank" rel="noopener"><span class="credit-name">ZachFix</span><span class="mono">h714je</span><span class="credit-what" data-i18n="h.credits.0.what">Дослідження порту, багато ідей</span></a>
+<a class="credit" href="https://github.com/PeterTh/dpfix" target="_blank" rel="noopener"><span class="credit-name">DPfix</span><span class="mono">Peter «Durante» Thoman</span><span class="credit-what" data-i18n="h.credits.1.what">Роздільність, тіні, підміна текстур</span></a>
+<a class="credit" href="https://github.com/Cesario67/DeadlyPremonitionFix" target="_blank" rel="noopener"><span class="credit-name">DPStabilityFix</span><span class="mono">Cesario67</span><span class="credit-what" data-i18n="h.credits.2.what">Збереження, час, розкладка DualSense</span></a>
+<a class="credit" href="https://github.com/Behelit09" target="_blank" rel="noopener"><span class="credit-name">CrashFix · MapFix · FreeCam</span><span class="mono">Behelit09</span><span class="credit-what" data-i18n="h.credits.3.what">Виліт навігації, повна мапа, вільна камера</span></a>
+<a class="credit" href="https://github.com/LittleBitUA/UltimateFIXDP" target="_blank" rel="noopener"><span class="credit-name">Fix</span><span class="mono">Darkanioid1997</span><span class="credit-what" data-i18n="h.credits.4.what">Текстура диму прологу й вивіски Greenvale з версії для Xbox 360</span></a>
+<a class="credit" href="https://github.com/LittleBitUA/DPRecomp" target="_blank" rel="noopener"><span class="credit-name">DPRecomp</span><span class="mono">«Little Bit»</span><span class="credit-what" data-i18n="h.credits.5.what">Наша рекомпіляція версії для Xbox 360: еталон, з яким порівнюємо порт для ПК</span></a>
+<a class="credit" href="https://kenney.nl/assets/input-prompts" target="_blank" rel="noopener"><span class="credit-name">Kenney Input Prompts</span><span class="mono">Kenney</span><span class="credit-what" data-i18n="h.credits.6.what">Іконки кнопок ґеймпада (CC0)</span></a>
+          <p class="note" data-i18n="h.crTesters">Тестувальники: Gold flin, Tree Fan, EliParker і всі, хто надіслав звіт із журналом. Дякуємо, що грали в недороблені збірки.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rule">
+      <div class="wrap cta">
+        <h2 class="h-cta" data-i18n="h.ctaTitle">Ґрінвейл чекає</h2>
+        <p class="lead" data-i18n="h.ctaText">Безкоштовно, з відкритим кодом, один файл.</p>
+        <a class="btn btn-accent btn-big" id="download-btn-3" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span data-i18n="h.heroDownload">Завантажити фікс</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <div class="foot-main">
+        <div class="brand"><img src="../logo.png" alt="" width="30" height="30"><span>UltimateFIXDP</span></div>
+        <p class="origin big"><svg class="flag" role="img" aria-label="Flag of Ukraine" width="24" height="16" viewBox="0 0 24 16"><rect width="24" height="8" fill="#0057b7"/><rect y="8" width="24" height="8" fill="#ffd700"/></svg><span><strong>Made in Ukraine</strong> · <span data-i18n="h.footBy">спілка</span> <a href="https://t.me/LittleBitUA" target="_blank" rel="noopener">«Little Bit»</a></span></p>
+        <p data-i18n="h.footAuthor">Створено Dmytro Bidlov, з любов'ю від «Little Bit».</p>
+        <p data-i18n="h.footAbout">Безкоштовний відкритий фікс для ПК-версії Deadly Premonition: The Director's Cut. Потрібна ваша власна копія гри.</p>
+      </div>
+      <nav class="foot-links" aria-label="Links">
+        <a href="https://github.com/LittleBitUA/UltimateFIXDP" target="_blank" rel="noopener" data-i18n="h.footCode">Вихідний код на GitHub</a>
+        <a href="https://github.com/LittleBitUA/UltimateFIXDP/issues" target="_blank" rel="noopener" data-i18n="h.footReport">Повідомити про проблему</a>
+        <a href="../analysis.html" data-i18n="h.methodLink">Читати аналіз</a>
+        <a href="https://github.com/LittleBitUA/UltimateFIXDP/tree/main/docs/technical" target="_blank" rel="noopener" data-i18n="h.footDocs">Технічні документи</a>
+      </nav>
+      <nav class="foot-links" aria-label="Little Bit">
+        <a href="https://t.me/LittleBitUA" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://www.youtube.com/@UA_LittleBit" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://github.com/LittleBitUA" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://steamcommunity.com/id/bidlochuk/" target="_blank" rel="noopener">Steam</a>
+      </nav>
+    </div>
+    <div class="wrap legal"><p data-i18n="h.footLegal">Не пов'язано з Access Games / Rising Star Games / Toybox Inc. Усі права на гру належать їхнім власникам. Код мода поширюється за ліцензією MIT.</p></div>
+  </footer>
+  <div class="lightbox" id="lightbox" hidden><img alt=""><button class="lightbox-close" type="button" aria-label="Close">×</button></div>
+
+  <button class="scroll-top" id="scroll-top" type="button" aria-label="Scroll to top" data-i18n-title="ui.scrollTop" title="Scroll to top">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="../i18n.js?v=0902"></script>
+  <script src="../app.js?v=0902"></script>
+</body>
+</html>
