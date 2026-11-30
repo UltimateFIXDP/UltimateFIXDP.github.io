@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=0880">
+  <link rel="stylesheet" href="styles.css?v=0881">
 </head>
 <body data-lang="en">
 
@@ -272,6 +272,20 @@
       </ol>
       <p class="note" data-i18n="install.note">Version 1.01b from Steam or GOG. Do not combine with DPfix, ZachFix or DPStabilityFix: UltimateFIXDP replaces them. For a DualSense turn Steam Input off for the game.</p>
     </section>
+    <section class="wrap block" id="deck">
+      <div class="head">
+        <div>
+          <div class="eyebrow" data-i18n="deck.eyebrow">Proton</div>
+          <h2 data-i18n="deck.title">On a Steam Deck and Linux</h2>
+        </div>
+      </div>
+      <ol class="cards cards-3 steps">
+        <li class="card step reveal"><span class="num">1</span><h3 data-i18n="deck.s1.t">Copy the files</h3><p data-i18n-html="deck.s1.d">In Desktop Mode open the game's folder (Steam: Manage → Browse local files) and put what is inside the archive's <code>UltimateFIXDP</code> folder next to <code>DP.exe</code>.</p></li>
+        <li class="card step reveal"><span class="num">2</span><h3 data-i18n="deck.s2.t">Set the launch options</h3><p data-i18n-html="deck.s2.d">Properties → General → Launch Options: <code>WINEDLLOVERRIDES="x3daudio1_7=n,b" %command%</code>. Without this line Proton loads its own file and the mod stays off.</p></li>
+        <li class="card step reveal"><span class="num">3</span><h3 data-i18n="deck.s3.t">Pick GE-Proton and play</h3><p data-i18n-html="deck.s3.d">Properties → Compatibility → GE-Proton: with Valve's Proton the game's videos do not play. Bind a back button to <strong>F10</strong> for the mod's menu.</p></li>
+      </ol>
+      <p class="note" data-i18n-html="deck.note">Players report that it works; the author tests on Windows only. If the menu does not open, look for <code>UltimateFix/ufx.log</code> in the game's folder: no such file means the mod was not loaded. The full steps are in the <a href="https://github.com/LittleBitUA/UltimateFIXDP#steam-deck-and-linux">README</a>.</p>
+    </section>
     <section class="wrap block" id="keys">
       <div class="head">
         <h2 data-i18n="k2.title">Keys</h2>
@@ -387,7 +401,7 @@
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
 
-  <script src="i18n.js?v=0880"></script>
-  <script src="app.js?v=0880"></script>
+  <script src="i18n.js?v=0881"></script>
+  <script src="app.js?v=0881"></script>
 </body>
 </html>
