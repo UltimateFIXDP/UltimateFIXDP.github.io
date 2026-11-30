@@ -8,7 +8,7 @@
   <meta name="keywords" content="Deadly Premonition, Director's Cut, fix, DPfix, UltimateFIXDP, 180 FPS, HBAO, DualSense, mod manager, Greenvale, Swery, Little Bit, Ukrainian, фікс, українізатор">
   <meta name="author" content="Dmytro Bidlov (Little Bit)">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0B0B0C">
+  <meta name="theme-color" content="#0d0c0b">
   <link rel="canonical" href="https://ultimatefixdp.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ultimatefixdp.github.io/">
@@ -29,23 +29,22 @@
   <link rel="preconnect" href="https://api.github.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=0881">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=Onest:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css?v=0900">
 </head>
 <body data-lang="en">
 
   <header class="top">
     <div class="wrap top-row">
-      <a class="brand" href="#top"><img src="logo.png" alt="" width="30" height="30"><span>UltimateFIXDP</span></a>
+      <a class="brand" href="#top"><img src="logo.png" alt="" width="34" height="34"><span class="brand-text"><span>UltimateFIXDP</span><span class="brand-sub">«Little Bit» · Made in Ukraine</span></span></a>
       <nav class="nav" aria-label="Sections">
-        <a href="#news" data-i18n="nav.new">What's new</a>
-        <a href="#gog">GOG</a>
-        <a href="#features" data-i18n="nav.features">Features</a>
-        <a href="#mp" data-i18n="nav.mp">Multiplayer</a>
-        <a href="#photo" data-i18n="a.nav.photo">Photo mode</a>
-        <a href="#mods" data-i18n="nav.mods">Mods</a>
-        <a href="#install" data-i18n="nav.install">Install</a>
-        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#game" data-i18n="h.navGame">The game</a>
+        <a href="#fixed" data-i18n="h.navFixed">What we fixed</a>
+        <a href="#multiplayer" data-i18n="h.navMp">Multiplayer</a>
+        <a href="#quests" data-i18n="h.navQuests">Quest editor</a>
+        <a href="#method" data-i18n="h.navMethod">How</a>
+        <a href="#news" data-i18n="h.navNews">Releases</a>
+        <a href="#install" data-i18n="h.navInstall">Install</a>
         <a href="analysis.html" data-i18n="nav.analysis">Analysis</a>
       </nav>
       <div class="top-right">
@@ -53,355 +52,332 @@
           <button type="button" class="lang-btn" data-set-lang="en">EN</button>
           <button type="button" class="lang-btn" data-set-lang="uk">UK</button>
         </div>
-        <a class="btn-white" id="download-btn-top" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest" data-i18n="nav.download">Download</a>
+        <a class="btn btn-accent btn-small" id="download-btn-top" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest" data-i18n="h.download">Download</a>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero-a wrap" id="top">
-      <div class="hero-a-frame">
-        <img class="hero-a-img" src="photo-emily.jpg" alt="" width="1600" height="900">
-        <div class="hero-a-shade" aria-hidden="true"></div>
-        <div class="hero-a-text">
-          <a class="pill" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest"><span class="dot"></span><span data-i18n="hero.pill">Version 0.8.8 · the Xbox 360 camera is back</span><span class="pill-arrow">→</span></a>
-          <img class="hero-logo" src="logo-wide.png" alt="Deadly Premonition UltimateFix" width="1100" height="315">
-          <h1 data-i18n="a.hero.title">Deadly Premonition, the way it should have been on PC</h1>
-          <p class="lead" data-i18n="a.hero.lead">One file in the game folder instead of four fixes. Stability, real resolution, the gamepad, a photo mode, multiplayer for two and quests of your own. All of it in the menu on F10.</p>
-          <div class="actions">
-        <a class="btn-accent" id="download-btn" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
-          <span data-i18n="hero.dl">Download for Windows</span>
-        </a>
-            <a class="btn-line btn-glass" href="#install" data-i18n="a.hero.how">How to install</a>
-          </div>
-          <p class="meta"><span data-i18n="hero.meta">Steam or GOG, 1.01b · free, MIT · UA + EN</span> · <span id="download-meta">v0.7.0</span><span id="downloads" hidden> · <span id="downloads-count"></span> <span data-i18n="hero.downloads">downloads</span></span></p>
-          <p class="meta" data-i18n="a.hero.shot">The picture was made in the mod's photo mode.</p>
+  <main id="top">
+    <section class="wrap hero">
+      <div class="hero-text">
+        <p class="eyebrow muted" data-i18n="h.heroEyebrow">Version 0.8.8 · for Steam and GOG, game version 1.01b</p>
+        <h1 data-i18n="h.heroTitle">Deadly Premonition, repaired for the PC</h1>
+        <p class="lead" data-i18n="h.heroLead">One file in the game folder that replaces four separate fixes. Stability, the resolution of your monitor, up to 180 frames a second, a proper controller layout, and every setting in a menu on F10.</p>
+        <div class="actions">
+          <a class="btn btn-accent btn-big" id="download-btn" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span data-i18n="h.heroDownload">Download the fix</span></a>
+          <a class="btn btn-line btn-big" href="#install" data-i18n="h.heroHow">How to install</a>
         </div>
+        <p class="meta"><span data-i18n="h.heroMeta">Windows · Steam Deck and Linux through Proton · free, MIT licence</span> · <span id="download-meta">v0.8.8</span><span id="downloads-sep" hidden> · </span><span id="downloads" hidden><span id="downloads-count"></span> <span data-i18n="hero.downloads">downloads</span></span></p>
+        <p class="origin"><svg class="flag" role="img" aria-label="Flag of Ukraine" width="24" height="16" viewBox="0 0 24 16"><rect width="24" height="8" fill="#0057b7"/><rect y="8" width="24" height="8" fill="#ffd700"/></svg><span>Made in Ukraine · <span data-i18n="h.footBy">by</span> «Little Bit»</span></p>
       </div>
-    </section>
-
-    <section class="wrap stats-a" aria-label="In numbers">
-      <div class="reveal"><div class="stats-a-n">45 → 180</div><p data-i18n="a.st.1">frames a second in our test on a PC where the game sat at 45</p></div>
-      <div class="reveal"><div class="stats-a-n" data-i18n="a.st.2n">11.3 → 1.7 s</div><p data-i18n="a.st.2">the same loading screen before and after version 0.7.18, from a player's log</p></div>
-      <div class="reveal"><div class="stats-a-n" data-i18n="a.st.3n">2 players</div><p data-i18n="a.st.3">in one Greenvale: your own server or joining by address</p></div>
-      <div class="reveal"><div class="stats-a-n" data-i18n="a.st.4n">1 file</div><p data-i18n="a.st.4">no installer: copy it into the game folder and press F10</p></div>
-    </section>
-
-    <section class="wrap block" id="news">
-      <div class="news-head">
-        <div class="head">
-          <div class="eyebrow" data-i18n="nw.eyebrow">What's new</div>
-          <h2 data-i18n="nw.title">The last three versions</h2>
-        </div>
-        <a class="news-all" href="https://github.com/LittleBitUA/UltimateFIXDP/releases" target="_blank" rel="noopener" data-i18n="nw.all">All versions on GitHub →</a>
-      </div>
-      <div class="news-a">
-        <article class="news-a-card news-a-latest reveal"><div class="news-a-top"><span class="news-a-v">0.8.8</span><span class="news-a-tag" data-i18n="nw.latest">latest</span></div><p data-i18n="nw.84.t">The Xbox 360 camera, and fixes found by comparing the two versions.</p><ul><li data-i18n="nw.84.1">Fixed scene cameras from the Xbox 360, confirmed in the game</li><li data-i18n="nw.84.2">Street lamp light from twice as far, confirmed by a player</li><li data-i18n="nw.84.3">An Experimental tab: six more fixes waiting for testers</li><li data-i18n="nw.84.4">The objective's light pillar, second try (not checked yet)</li><li data-i18n="nw.84.5">Your processor, video card and temperatures in the frame statistics</li></ul></article>
-        <article class="news-a-card reveal"><div class="news-a-top"><span class="news-a-v">0.8.0</span></div><p data-i18n="nw.80.t">A new settings panel and tools for players and mod makers.</p><ul><li data-i18n="nw.80.1">A new F10 panel: sections, presets, search, a description under every setting</li><li data-i18n="nw.80.2">Interface languages as files anyone can add</li><li data-i18n="nw.80.3">A mod library with covers and updates from GitHub; only game files are accepted</li><li data-i18n="nw.80.4">DPQuest Studio: a separate program for making quests, with the game's map</li><li data-i18n="nw.80.5">Before / after view, photo mode from a gamepad, characters dragged with the mouse</li></ul></article>
-        <article class="news-a-card reveal"><div class="news-a-top"><span class="news-a-v">0.7.22</span></div><p data-i18n="nw.22.t">The GOG version of the game.</p><ul><li data-i18n="nw.22.1">One DLL for both Steam and GOG (not played through on GOG yet)</li><li data-i18n="nw.22.2">Experimental: the storeroom job seen from above, off by default</li></ul></article>
-      </div>
-    </section>
-
-    <section class="wrap block" id="gog">
-      <div class="head">
-        <div>
-          <div class="eyebrow" data-i18n="gog.eyebrow">New in 0.7.22</div>
-          <h2 data-i18n="gog.title">Now for the GOG version too</h2>
-        </div>
-      </div>
-      <ol class="cards cards-3 steps">
-        <li class="card step reveal"><h3 data-i18n="gog.c1.t">One download</h3><p data-i18n-html="gog.c1.d">The same archive as for Steam. The mod looks at <code>DP.exe</code> and picks what fits it.</p></li>
-        <li class="card step reveal"><h3 data-i18n="gog.c2.t">Same install</h3><p data-i18n-html="gog.c2.d">Put the files next to <code>DP.exe</code> of the GOG game and press <strong>F10</strong>. The quick start replaces the launcher window; hold Shift to open the old one.</p></li>
-        <li class="card step reveal"><h3 data-i18n="gog.c3.t">Tell us how it goes</h3><p data-i18n-html="gog.c3.d">Support is new: every patched place is checked against GOG's file, but it has not been played through. If something fails, send <code>UltimateFix\ufx.log</code>.</p></li>
-      </ol>
-    </section>
-    <section class="wrap block" id="features">
-      <div class="head">
-        <h2 data-i18n="a.f.title">Everything the PC version was missing</h2>
-        <p data-i18n="a.f.lead">Every fix comes from taking the game's code apart and comparing it with the Xbox 360 original.</p>
-      </div>
-      <div class="fa-grid">
-        <article class="fa-cell reveal"><span class="fa-num">01</span><h3 data-i18n="a.f1.t">Stability and speed</h3><p data-i18n="a.f1.d">The crash after cutscenes, the Alt+Tab hang and the "45 frames" are fixed. Loading screens are several times shorter. Physics and timers run right at 120–180 FPS.</p></article>
-        <article class="fa-cell reveal"><span class="fa-num">02</span><h3 data-i18n="a.f2.t">Picture</h3><p data-i18n="a.f2.d">Your monitor's resolution instead of 1280×720, supersampling, HBAO, SMAA, the Xbox 360 look. The river has water again, and the prologue's smoke is smoke again.</p></article>
-        <article class="fa-cell reveal"><span class="fa-num">03</span><h3 data-i18n="a.f3.t">Controls</h3><p data-i18n="a.f3.d">A DualSense without Steam Input with adaptive triggers, the rumble the port never sent, aim on L2 and fire on R2.</p></article>
-        <article class="fa-cell reveal"><span class="fa-num">04</span><h3 data-i18n="a.f4.t">Map, story and residents</h3><p data-i18n="a.f4.d">The full pause map, waypoints on F7, the story's current goal and the timetable of every resident.</p></article>
-        <article class="fa-cell reveal"><span class="fa-num">05</span><h3 data-i18n="a.f5.t">Cheats and a spawner</h3><p data-i18n="a.f5.d">Money, time, weather, flying. Play as other characters, 16 cars and any item by name.</p></article>
-        <article class="fa-cell reveal"><span class="fa-num">06</span><h3 data-i18n="a.f6.t">Mods and updates</h3><p data-i18n="a.f6.d">A mod manager with pictures and descriptions, the Fix texture mod included. The mod installs a new version itself: F9 on the start card.</p></article>
-      </div>
-    </section>
-
-    <section class="wrap block" id="mp">
-      <div class="panel-a reveal">
-        <div class="panel-a-text">
-          <div class="eyebrow" data-i18n="mp.eyebrow">Multiplayer · experimental</div>
-          <h2 data-i18n="mp.title">Greenvale for two</h2>
-          <p data-i18n="mp.lead">Each of you plays your own game with your own story, and the other player is seen as a second York: with a name over the head, in his suit, with the weapon in his hand and at the wheel of his car.</p>
-          <ul class="ticks">
-            <li><span data-i18n="mp.1">Your own server, joining by address, or the list of servers in your network</span></li>
-            <li><span data-i18n="mp.2">Chat on the T key with commands, the player's mark on the pause map</span></li>
-            <li><span data-i18n="mp.3">Aiming, the flash and the sound of shots; they hurt nobody</span></li>
-          </ul>
-          <p class="mp-note" data-i18n="mp.note">A first version: two players, no shared cars, enemies or time. Between two computers it is still being tried by players.</p>
-        </div>
-        <div class="mp-mock" aria-hidden="true">
-          <div class="mp-mock-title" data-i18n="nav.mp">Multiplayer</div>
-          <div class="mp-mock-status"><span class="mp-dot"></span><span data-i18n="mp.m.status">Playing with Emily (192.168.1.24). Chat: the T key.</span></div>
-          <div class="mp-mock-fields">
-            <div><div class="mp-mock-label" data-i18n="mp.m.name">Your name</div><div class="mp-mock-field">York</div></div>
-            <div><div class="mp-mock-label" data-i18n="mp.m.server">Server name</div><div class="mp-mock-field">Greenvale</div></div>
-          </div>
-          <div class="mp-mock-label" data-i18n="mp.m.list">Servers</div>
-          <div class="mp-mock-row mp-mock-sel"><strong>Greenvale</strong><span>Emily · 192.168.1.24</span><span data-i18n="mp.m.full">2 of 2</span></div>
-          <div class="mp-mock-row"><strong>Red Room</strong><span>George · 10.0.0.7</span><span class="mp-free" data-i18n="mp.m.free">1 of 2</span></div>
-          <div class="mp-mock-chat"><span class="mp-chat-in" data-i18n="mp.m.c1">Emily: meet me at the diner</span><span data-i18n="mp.m.c2">York: on my way</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap block split-a" id="photo">
-      <div class="split-a-text reveal">
-        <div class="eyebrow" data-i18n="a.p.eyebrow">Photo mode</div>
-        <h2 data-i18n="a.p.title">A whole scene, not only York</h2>
-        <p class="lead-left" data-i18n="a.p.lead">Put any resident next to York, turn them, give them a pose and an expression. The camera flies free and time stands still.</p>
-        <ul class="ticks">
-          <li><span data-i18n="a.p.1">13 filters, grain, letterbox, your own presets</span></li>
-          <li><span data-i18n="a.p.2">A face from named parts: emotion, brows, lids, mouth</span></li>
-          <li><span data-i18n="a.p.3">30 suits, worn as you scroll</span></li>
-        </ul>
-      </div>
-      <figure class="split-a-fig reveal">
-        <a href="screenshots/menu-graphics.jpg" class="zoom"><img src="screenshots/menu-graphics.jpg" alt="" loading="lazy" width="1600" height="900"></a>
-        <figcaption data-i18n="a.p.cap">The menu on F10: in Ukrainian and English, on a gamepad too.</figcaption>
+      <figure class="hero-shot">
+        <img src="bg.jpg" alt="Artwork of Deadly Premonition: the main characters under a tree" width="1341" height="1800">
       </figure>
     </section>
-
-    <section class="wrap block" id="new">
-      <div class="panel-a reveal">
-        <div class="panel-a-text">
-          <div class="eyebrow" data-i18n="a.e.eyebrow">Quest editor · experimental</div>
-          <h2 data-i18n="a.e.title">Quests of your own, in a browser</h2>
-          <p data-i18n="a.e.lead">A page beside the running game: the steps on the left, the game's own map in the middle, the properties on the right. The talk runs in the game's own dialogue mode, with your text.</p>
+    <section class="band" aria-label="In numbers">
+      <div class="wrap nums">
+<div class="num">
+<div class="num-value"><span class="num-from" data-i18n="h.numbers.0.from">45</span><svg aria-hidden="true" width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h31"/><path d="M26 1.5l6 5.5-6 5.5"/></svg><span data-i18n="h.numbers.0.value">180</span></div>
+<p data-i18n="h.numbers.0.label">frames a second in our test on a PC where the game sat at 45</p>
+</div>
+<div class="num">
+<div class="num-value"><span class="num-from" data-i18n="h.numbers.1.from">11.3</span><svg aria-hidden="true" width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h31"/><path d="M26 1.5l6 5.5-6 5.5"/></svg><span data-i18n="h.numbers.1.value">1.7 s</span></div>
+<p data-i18n="h.numbers.1.label">the same loading screen before and after version 0.7.18, from a player's log</p>
+</div>
+<div class="num">
+<div class="num-value"><span data-i18n="h.numbers.2.value">28</span></div>
+<p data-i18n="h.numbers.2.label">defects taken apart on the analysis page: symptom, cause, fix, status</p>
+</div>
+<div class="num">
+<div class="num-value"><span data-i18n="h.numbers.3.value">1 file</span></div>
+<p data-i18n="h.numbers.3.label">no installer: copy it next to the game and press F10</p>
+</div>
+      </div>
+    </section>
+    <section class="wrap block split" id="game">
+      <div class="split-head"><p class="eyebrow" data-i18n="h.gameEyebrow">The game</p><h2 data-i18n="h.gameTitle">A cult mystery with a broken port</h2></div>
+      <div class="split-body prose"><p data-i18n="h.gameP1">Deadly Premonition is an open-world mystery from 2010. An FBI agent arrives in the small town of Greenvale to investigate a murder, and stays for the coffee, the residents and their daily routines. It is loved for its writing and its strangeness, not for its polish.</p><p data-i18n="h.gameP2">The Director's Cut reached the PC in 2013 in poor shape: a picture locked at 720p, crashes and freezes, a game clock tied to the frame rate, no real controller options.</p><p class="strong" data-i18n="h.gameP3">UltimateFIXDP is our attempt to make that version play the way the game deserves, without changing what the game is.</p></div>
+    </section>
+    <section class="rule" id="fixed">
+      <div class="wrap block stack">
+        <div class="intro"><p class="eyebrow" data-i18n="h.fixedEyebrow">What we fixed</p><h2 data-i18n="h.fixedTitle">Six areas, one file</h2><p class="lead" data-i18n="h.fixedLead">Each group names what was wrong in the port and what the mod does about it. Every option can be switched off in the menu.</p></div>
+        <div class="groups">
+<article class="group reveal">
+<div class="group-head"><span class="mono">01</span><h3 data-i18n="h.groups.0.title">Stability</h3></div>
+<p class="was" data-i18n="h.groups.0.was">The port crashed, froze on loading screens and could lose a save.</p>
+<ul class="dots">
+<li><span data-i18n="h.groups.0.items.0">Guards for the crashes players reported, found from their crash dumps</span></li>
+<li><span data-i18n="h.groups.0.items.1">Saves written safely, with backups by date and story progress</span></li>
+<li><span data-i18n="h.groups.0.items.2">A freeze watchdog and a crash report that say where the game stood</span></li>
+</ul>
+</article>
+<article class="group reveal">
+<div class="group-head"><span class="mono">02</span><h3 data-i18n="h.groups.1.title">Speed and timing</h3></div>
+<p class="was" data-i18n="h.groups.1.was">The game ran its logic by the frame, so a faster PC meant a faster game.</p>
+<ul class="dots">
+<li><span data-i18n="h.groups.1.items.0">A frame limit and pacing that keep the game's clock right</span></li>
+<li><span data-i18n="h.groups.1.items.1">Loading several times shorter</span></li>
+<li><span data-i18n="h.groups.1.items.2">Counters and timers that stood still above 120 frames a second</span></li>
+</ul>
+</article>
+<article class="group reveal">
+<div class="group-head"><span class="mono">03</span><h3 data-i18n="h.groups.2.title">Picture</h3></div>
+<p class="was" data-i18n="h.groups.2.was">Locked to 1280×720, with shimmering textures and hard shadow edges.</p>
+<ul class="dots">
+<li><span data-i18n="h.groups.2.items.0">The resolution of your monitor, with a sharp interface and text</span></li>
+<li><span data-i18n="h.groups.2.items.1">Anti-aliasing, ambient occlusion, sharper far textures and shadows</span></li>
+<li><span data-i18n="h.groups.2.items.2">An optional look of the Xbox 360 version, taken from the console's own shader</span></li>
+</ul>
+</article>
+<article class="group reveal">
+<div class="group-head"><span class="mono">04</span><h3 data-i18n="h.groups.3.title">Controller</h3></div>
+<p class="was" data-i18n="h.groups.3.was">One fixed layout, no vibration, a DualSense only through other tools.</p>
+<ul class="dots">
+<li><span data-i18n="h.groups.3.items.0">Aim and fire on the triggers, gas and brake behind the wheel</span></li>
+<li><span data-i18n="h.groups.3.items.1">DualSense read directly: adaptive triggers and haptics</span></li>
+<li><span data-i18n="h.groups.3.items.2">Stick response of the console version, quick turn, sidestep</span></li>
+</ul>
+</article>
+<article class="group reveal">
+<div class="group-head"><span class="mono">05</span><h3 data-i18n="h.groups.4.title">World and camera</h3></div>
+<p class="was" data-i18n="h.groups.4.was">Things the console version had and the port lost.</p>
+<ul class="dots">
+<li><span data-i18n="h.groups.4.items.0">The fixed scene cameras of the Xbox 360 version</span></li>
+<li><span data-i18n="h.groups.4.items.1">Street lamp light seen from twice as far</span></li>
+<li><span data-i18n="h.groups.4.items.2">Day and night lighting inside buildings</span></li>
+</ul>
+</article>
+<article class="group reveal">
+<div class="group-head"><span class="mono">06</span><h3 data-i18n="h.groups.5.title">Tools</h3></div>
+<p class="was" data-i18n="h.groups.5.was">Nothing for players who want more than the game shipped with.</p>
+<ul class="dots">
+<li><span data-i18n="h.groups.5.items.0">A photo mode with free camera, filters and poses</span></li>
+<li><span data-i18n="h.groups.5.items.1">A mod library: translations, textures, game files, nothing written into the game's archives</span></li>
+<li><span data-i18n="h.groups.5.items.2">A panel on F10 with a search and a description under every setting</span></li>
+</ul>
+</article>
         </div>
-        <ol class="steps-a">
-          <li><span class="steps-a-n">1</span><span data-i18n="a.e.1">Put together up to 16 steps: a talk with a choice, a line, a place to reach, an hour to wait for.</span></li>
-          <li><span class="steps-a-n">2</span><span data-i18n="a.e.2">Drag the marks of characters and cars over the map of Greenvale, link the steps in the Nodes view.</span></li>
-          <li><span class="steps-a-n">3</span><span data-i18n="a.e.3">Press Run and walk up to the character in the game. The reward: an item and money.</span></li>
+      </div>
+    </section>
+    <section class="wrap shots" aria-label="Screenshots">
+      <figure class="reveal"><a class="zoom" href="screenshots/scene-camera-prologue.jpg"><img src="screenshots/scene-camera-prologue.jpg" alt="The forest path of the prologue seen from a fixed camera above" width="1920" height="1080" loading="lazy"></a><figcaption><strong data-i18n="h.shot1Title">The console's scene cameras.</strong> <span data-i18n="h.shot1Text">The port dropped the fixed views the Xbox 360 version uses in some places. They are back.</span></figcaption></figure>
+      <figure class="reveal"><a class="zoom" href="screenshots/river-water.jpg"><img src="screenshots/river-water.jpg" alt="A river in the game with waves and reflections" width="1920" height="1080" loading="lazy"></a><figcaption><strong data-i18n="h.shot2Title">River water.</strong> <span data-i18n="h.shot2Text">The port draws it flat blue. The mod applies the wave map the game ships but never uses.</span></figcaption></figure>
+    </section>
+    <section class="rule" id="more">
+      <div class="wrap block stack wide-gap">
+        <div class="intro"><p class="eyebrow" data-i18n="h.moreEyebrow">More than a fix</p><h2 data-i18n="h.moreTitle">Play together, write your own cases</h2><p class="lead" data-i18n="h.moreLead">Three things the game never had. They add to it and change nothing of its story.</p></div>
+
+        <article class="feature" id="multiplayer">
+          <div class="feature-text">
+            <span class="tag" data-i18n="h.mpTag">Multiplayer · experimental</span><h3 class="h-feature" data-i18n="h.mpTitle">Greenvale for two</h3><p class="lead-s" data-i18n="h.mpLead">Each of you plays your own game with your own story, and sees the other as a second York: with a name over his head, in his suit, with his weapon in hand and at the wheel of his car.</p>
+            <ul class="dots">
+<li><span data-i18n="h.mpItems.0">Your own server, joining by address, or a list of the servers on your network</span></li>
+<li><span data-i18n="h.mpItems.1">Chat on the T key with commands, and the other player's mark on the pause map</span></li>
+<li><span data-i18n="h.mpItems.2">Aiming, muzzle flash and the sound of shots; they hurt nobody</span></li>
+            </ul>
+            <p class="note" data-i18n="h.mpNote">A first version: two players, no shared cars, enemies or time. Between two computers it is still being tested by players.</p>
+          </div>
+          <div class="panel reveal" aria-hidden="true">
+            <div class="panel-status"><span class="live"></span><span data-i18n="h.mpStatus">In a game with Emily (192.168.1.24). Chat: the T key.</span></div>
+            <div class="panel-two">
+              <div class="field"><span class="mono up" data-i18n="h.mpName">Your name</span><span class="box">York</span></div>
+              <div class="field"><span class="mono up" data-i18n="h.mpServer">Server name</span><span class="box">Greenvale</span></div>
+            </div>
+            <div class="field"><span class="mono up" data-i18n="h.mpList">Servers</span>
+              <div class="row"><span>Greenvale</span><span class="dim" data-i18n="h.mpFull">2 of 2</span></div>
+              <div class="row"><span>A&amp;G Diner</span><span class="dim" data-i18n="h.mpFree">1 of 2</span></div>
+            </div>
+            <div class="chat"><span data-i18n="h.mpChat1">Emily: meet me at the diner</span><span data-i18n="h.mpChat2">York: on my way</span></div>
+          </div>
+        </article>
+
+        <article class="feature flip" id="quests">
+          <div class="panel reveal" aria-hidden="true">
+<div class="qb"><div class="qb-card"><span class="mono up" data-i18n="h.qBlocks.0.kind">Talk · choice</span><span class="qb-text" data-i18n="h.qBlocks.0.text">A resident asks for help</span><span class="qb-sub" data-i18n="h.qBlocks.0.sub">Yes → step 2 · No → the quest ends</span></div><span class="qb-link"></span></div>
+<div class="qb"><div class="qb-card"><span class="mono up" data-i18n="h.qBlocks.1.kind">Reach a place</span><span class="qb-text" data-i18n="h.qBlocks.1.text">The lumber mill, 10 m</span><span class="qb-sub" data-i18n="h.qBlocks.1.sub">The hour set to 22:00, rain</span></div><span class="qb-link"></span></div>
+<div class="qb"><div class="qb-card"><span class="mono up" data-i18n="h.qBlocks.2.kind">Wait for an hour</span><span class="qb-text" data-i18n="h.qBlocks.2.text">Until 6:00</span></div><span class="qb-link"></span></div>
+<div class="qb"><div class="qb-card"><span class="mono up" data-i18n="h.qBlocks.3.kind">Line</span><span class="qb-text" data-i18n="h.qBlocks.3.text">Thanks and a reward</span><span class="qb-sub" data-i18n="h.qBlocks.3.sub">An item and money</span></div></div>
+          </div>
+          <div class="feature-text">
+            <span class="tag" data-i18n="h.qTag">Quest editor · DPQuest Studio</span><h3 class="h-feature" data-i18n="h.qTitle">Your own cases in Greenvale</h3><p class="lead-s" data-i18n="h.qLead">A separate program that comes with the mod. A quest is a chain of blocks on a canvas, placed on the game's own map of the town, and one button runs it in the game.</p>
+            <ul class="dots">
+<li><span data-i18n="h.qItems.0">Steps: a talk with a choice of two answers, a single line, reaching a place, waiting for an hour</span></li>
+<li><span data-i18n="h.qItems.1">Up to 16 steps with branches: each answer can lead to its own step</span></li>
+<li><span data-i18n="h.qItems.2">A step can set the hour and the weather, move York, bring a car, and reward with an item or money</span></li>
+<li><span data-i18n="h.qItems.3">Quests are .dpquest files with data only: they can be shared and shipped inside a mod</span></li>
+            </ul>
+            <p class="note" data-i18n="h.qNote">Progress is kept in a file of the mod, never in the game's save.</p>
+          </div>
+        </article>
+
+        <article class="feature" id="photo">
+          <div class="feature-text">
+            <span class="tag" data-i18n="h.phTag">Photo mode</span><h3 class="h-feature" data-i18n="h.phTitle">A camera of your own</h3><p class="lead-s" data-i18n="h.phLead">Stop the game at any moment and take the picture you want. The one beside this text was made this way.</p>
+            <ul class="dots">
+<li><span data-i18n="h.phItems.0">A free camera, filters and your own presets</span></li>
+<li><span data-i18n="h.phItems.1">York and a placed character can be posed and dragged with the mouse</span></li>
+<li><span data-i18n="h.phItems.2">Works from a gamepad</span></li>
+            </ul>
+          </div>
+          <figure class="feature-shot reveal"><a class="zoom" href="photo-emily.jpg"><img src="photo-emily.jpg" alt="A character of the game photographed in the mod's photo mode" width="1920" height="1080" loading="lazy"></a></figure>
+        </article>
+      </div>
+    </section>
+    <section class="tint rule" id="method">
+      <div class="wrap block split">
+        <div class="split-head"><p class="eyebrow" data-i18n="h.methodEyebrow">How we fix it</p><h2 data-i18n="h.methodTitle">Read the code, change as little as possible, say what is unproven</h2><p class="lead-s" data-i18n="h.methodLead">There is no source code for the game. Every fix starts from the game's own machine code and ends with a note on whether it has been seen working.</p><a class="btn btn-line" href="analysis.html" data-i18n="h.methodLink">Read the analysis</a></div>
+        <ol class="split-body steps">
+<li class="reveal"><span class="mono">01</span><div><h3 data-i18n="h.steps.0.title">Find the cause in the game's code</h3><p data-i18n="h.steps.0.text">The executable is disassembled and the faulty function is read until the cause is clear. A symptom alone is never patched.</p></div></li>
+<li class="reveal"><span class="mono">02</span><div><h3 data-i18n="h.steps.1.title">Compare with the Xbox 360 version</h3><p data-i18n="h.steps.1.text">Where the port differs from the console, the console's code shows what the game was meant to do. The scene cameras, lamp light and the final colour shader came from there.</p></div></li>
+<li class="reveal"><span class="mono">03</span><div><h3 data-i18n="h.steps.2.title">Change memory, not files</h3><p data-i18n="h.steps.2.text">The mod loads next to the game and patches it in memory. Before each change it checks that the bytes are the ones it expects; on an unknown build it does nothing.</p></div></li>
+<li class="reveal"><span class="mono">04</span><div><h3 data-i18n="h.steps.3.title">Learn from players' logs</h3><p data-i18n="h.steps.3.text">The mod writes a log and, after a crash or a freeze, a small dump. Most of the crash guards were found from files players attached to their reports.</p></div></li>
+<li class="reveal"><span class="mono">05</span><div><h3 data-i18n="h.steps.4.title">Mark what is not confirmed</h3><p data-i18n="h.steps.4.text">Features nobody has seen working yet are off by default and sit on an Experimental tab. Release notes say plainly what was checked in the game and what was not.</p></div></li>
         </ol>
       </div>
     </section>
-
-    <section class="wrap block" id="engine">
-      <div class="head">
-        <h2 data-i18n="e2.title">Fixed at the root</h2>
-        <p data-i18n="engine.lead">Every fix comes from taking the game's code apart and comparing the PC port with the Xbox 360 original.</p>
-        <p class="an-link"><a href="analysis.html" data-i18n="an.link">How each fix was found: symptom, cause, fix and proof →</a></p>
-      </div>
-      <div class="cards cards-3">
-      <article class="glass-card feature engine reveal">
-        <h3 data-i18n-html="e.smoke.t">The black blob in the prologue</h3>
-        <p data-i18n-html="e.smoke.d">On the console the smoke is multiplied by a mask and comes out in wisps. The port draws it as two black sheets that add up to a blob. The mod makes the smoke sheet again; the Xbox 360 texture was found by Darkanioid1997.</p>
-      </article>
-      <article class="glass-card feature engine reveal">
-        <h3 data-i18n-html="e.load.t">Long loading screens</h3>
-        <p data-i18n-html="e.load.d">The smaller copies of textures were made level by level through the video card, each step waiting for the frame. The mod now builds them itself in memory.</p>
-      </article>
-      <article class="glass-card feature engine reveal">
-        <h3 data-i18n-html="e.reset.t">The endless device reset</h3>
-        <p data-i18n-html="e.reset.d">After the video device is lost the game tries to reset it every 50 ms forever if anything was left on it. The mod now releases its own before every try.</p>
-      </article>
-      <article class="glass-card feature engine reveal">
-        <h3 data-i18n-html="e.time.t">The "only a reboot helps" slowdown</h3>
-        <p data-i18n-html="e.time.d">The game counted time from the Windows uptime in single-precision floats: after days without a reboot the frame time lost precision. The mod hands it a counter that starts with the game.</p>
-      </article>
-      <article class="glass-card feature engine reveal">
-        <h3 data-i18n-html="e.fps.t">The 45 FPS mystery</h3>
-        <p data-i18n-html="e.fps.d">Every frame the game asked Windows about a WinMM gamepad, even with none connected, and on some systems that call takes milliseconds.</p>
-      </article>
-      <article class="glass-card feature engine reveal">
-        <h3 data-i18n-html="e.depth.t">Flicker in the distance</h3>
-        <p data-i18n-html="e.depth.d">The play camera's near plane sat at 1.0, so the 24-bit depth buffer had almost no precision far away. At 20.0 far roads, roofs and decals stop fighting.</p>
-      </article>
-      <article class="glass-card feature engine reveal">
-        <h3 data-i18n-html="e.ticks.t">Above 120 FPS</h3>
-        <p data-i18n-html="e.ticks.d">About 80 timers turned the frame time into whole ticks: above 120 FPS they stood still or ran double. They now share whole steps.</p>
-      </article>
-      <article class="glass-card feature engine reveal">
-        <h3 data-i18n-html="e.house.t">Day and night in buildings</h3>
-        <p data-i18n-html="e.house.d">The port read the building list with a wrong byte-order key: 64 of 81 entries were misread and interiors got the wrong light.</p>
-      </article>
-      <article class="glass-card feature engine reveal">
-        <h3 data-i18n-html="e.crash.t">The crash after cutscenes</h3>
-        <p data-i18n-html="e.crash.d">An NPC sent to waypoint -1 read the navigation table out of bounds. Guarded at the lookup, together with a divide-by-zero freeze and a NaN hang.</p>
-      </article>
+    <section class="wrap block stack" id="news">
+      <div class="head-row"><div class="intro"><p class="eyebrow" data-i18n="h.newsEyebrow">Releases</p><h2 data-i18n="h.newsTitle">The last three versions</h2></div><a href="https://github.com/LittleBitUA/UltimateFIXDP/releases" data-i18n="h.newsAll">All versions on GitHub</a></div>
+      <div class="cards">
+<article class="card reveal">
+<div class="card-top"><span class="ver">0.8.8</span><span class="pill" data-i18n="h.newsLatest">latest</span></div>
+<h3 data-i18n="h.releases.0.title">The Xbox 360 camera, and fixes found by comparing the two versions.</h3>
+<ul class="dots dim-dots">
+<li><span data-i18n="h.releases.0.items.0">The fixed scene cameras of the Xbox 360, confirmed in the game</span></li>
+<li><span data-i18n="h.releases.0.items.1">Street lamp light from twice as far, confirmed by a player</span></li>
+<li><span data-i18n="h.releases.0.items.2">The Xbox 360 look corrected against the console's own shader (not checked yet)</span></li>
+<li><span data-i18n="h.releases.0.items.3">Fire on R2 while aiming with L2 on more gamepads; no light blue hair and road markings (not checked yet)</span></li>
+<li><span data-i18n="h.releases.0.items.4">An Experimental tab: six more fixes wait for testers</span></li>
+</ul>
+</article>
+<article class="card reveal">
+<div class="card-top"><span class="ver">0.8.0</span></div>
+<h3 data-i18n="h.releases.1.title">A new settings panel and tools for players and mod authors.</h3>
+<ul class="dots dim-dots">
+<li><span data-i18n="h.releases.1.items.0">The new F10 panel: sections, ready presets, a search, a description under every setting</span></li>
+<li><span data-i18n="h.releases.1.items.1">Interface languages as files anyone can add</span></li>
+<li><span data-i18n="h.releases.1.items.2">A mod library with covers and updates from GitHub; only game files are accepted</span></li>
+<li><span data-i18n="h.releases.1.items.3">DPQuest Studio: a separate program for making quests, with the game's map</span></li>
+<li><span data-i18n="h.releases.1.items.4">Before / after view, photo mode from a gamepad, characters dragged with the mouse</span></li>
+</ul>
+</article>
+<article class="card reveal">
+<div class="card-top"><span class="ver">0.7.22</span></div>
+<h3 data-i18n="h.releases.2.title">The GOG version of the game.</h3>
+<ul class="dots dim-dots">
+<li><span data-i18n="h.releases.2.items.0">One DLL for Steam and GOG (not played through on GOG yet)</span></li>
+<li><span data-i18n="h.releases.2.items.1">Experimental: the storeroom seen from above</span></li>
+</ul>
+</article>
       </div>
     </section>
-    <section class="wrap block" id="mods">
-      <div class="split split-center">
-        <div class="split-side">
-          <h2 data-i18n="m2.title">Mods without instructions</h2>
-          <p data-i18n-html="m2.lead">Put a folder into <code>UltimateFix\mods\</code> and switch it on in F10 → Mods. The game's files stay as they are: everything is replaced in memory.</p>
-          <div class="mods-points">
-            <div><h3 data-i18n="mods.c1.t">Game files by name</h3><p data-i18n-html="mods.c1.d">Any file of the game's archives right in the mod folder: by its name when it is unique, or by its path (<code>UPDATA\…</code>). A <code>.dds</code> with an XPC's name replaces the picture inside it.</p></div>
-            <div><h3 data-i18n="mods.c2.t">Translations</h3><p data-i18n-html="mods.c2.d"><code>text\mes_all.json</code> and <code>glyphmap.json</code> of the SWERY Localization Tool are laid over the game's text, record by record.</p></div>
-            <div><h3 data-i18n="mods.c3.t">Textures</h3><p data-i18n-html="mods.c3.d"><code>textures\&lt;hash&gt;.dds</code> or <code>.png</code>, compatible with the packs for DPfix. <code>[Debug] DumpTextures=1</code> dumps every texture named by its hash.</p></div>
+    <section class="rule" id="install">
+      <div class="wrap block split">
+        <div class="split-head"><p class="eyebrow" data-i18n="h.installEyebrow">Install</p><h2 data-i18n="h.installTitle">A minute, no installer</h2><p class="lead-s" data-i18n="h.installLead">The mod is one DLL and one folder, the same download for Windows, Steam Deck and Linux. To remove it, delete them.</p><a class="btn btn-accent" id="download-btn-2" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest" data-i18n="h.heroDownload">Download the fix</a></div>
+        <div class="split-body stack-s">
+          <ol class="install">
+<li><span class="step-n">1</span><p data-i18n="h.win.0.text">Back up savedata\dp.sav in the game's folder.</p></li>
+<li><span class="step-n">2</span><p data-i18n="h.win.1.text">Download the latest UltimateFIXDP zip.</p></li>
+<li><span class="step-n">3</span><p data-i18n="h.win.2.text">Copy X3DAudio1_7.dll and the UltimateFix folder next to DP.exe.</p></li>
+<li><span class="step-n">4</span><p data-i18n="h.win.3.text">Start the game and press F10.</p></li>
+          </ol>
+          <p class="note" data-i18n="h.winNote">Do not combine it with DPfix, ZachFix or DPStabilityFix: the mod replaces them. For a DualSense, turn Steam Input off for the game. F9 in the menu updates the mod.</p>
+          <div class="proton">
+            <h3 data-i18n="h.protonTitle">On Steam Deck and Linux: the same files, two settings more</h3>
+            <p data-i18n="h.protonLaunch">Proton has its own copy of the file the mod uses, so tell it to load the mod's. In Steam: Properties → General → Launch Options.</p>
+            <code>WINEDLLOVERRIDES="x3daudio1_7=n,b" %command%</code>
+            <p data-i18n="h.protonGe">And pick GE-Proton under Properties → Compatibility: with Valve's Proton the game's videos do not play. On a Deck, bind a back button to F10 for the menu.</p>
+            <p class="small" data-i18n="h.protonNote">Players report that it works; the author tests on Windows only. If the menu does not open, look for UltimateFix/ufx.log in the game's folder: no such file means the mod was not loaded.</p>
           </div>
         </div>
-        <div class="tree-box reveal"><pre class="tree"><span class="t-dim">Deadly Premonition The Director's Cut\</span>
-├─ DP.exe
-├─ X3DAudio1_7.dll        <span class="t-red">← UltimateFIXDP</span>
-└─ UltimateFix\
-   └─ mods\
-      ├─ UA\
-      │  ├─ fontwide.xpc
-      │  └─ mes_all.mes
-      └─ HD Textures\
-         ├─ mod.ini
-         └─ textures\
-            └─ 1a2b3c4d.dds</pre></div>
       </div>
     </section>
-    <section class="wrap block" id="install">
-      <div class="head">
-        <h2 data-i18n="i2.title">Install in a minute</h2>
-      </div>
-      <ol class="cards cards-3 steps">
-        <li class="card step reveal"><span class="num">1</span><h3 data-i18n="install.s1.t">Download</h3><p data-i18n-html="install.s1.d">Take the latest <code>UltimateFIXDP-*.zip</code> from Releases and back up <code>savedata\dp.sav</code>.</p></li>
-        <li class="card step reveal"><span class="num">2</span><h3 data-i18n="install.s2.t">Copy</h3><p data-i18n-html="install.s2.d">Put <code>X3DAudio1_7.dll</code> and the <code>UltimateFix</code> folder next to <code>DP.exe</code>.</p></li>
-        <li class="card step reveal"><span class="num">3</span><h3 data-i18n="install.s3.t">Play</h3><p data-i18n-html="install.s3.d">Start the game as usual and press <strong>F10</strong>. To remove the mod, delete the DLL.</p></li>
-      </ol>
-      <p class="note" data-i18n="install.note">Version 1.01b from Steam or GOG. Do not combine with DPfix, ZachFix or DPStabilityFix: UltimateFIXDP replaces them. For a DualSense turn Steam Input off for the game.</p>
-    </section>
-    <section class="wrap block" id="deck">
-      <div class="head">
-        <div>
-          <div class="eyebrow" data-i18n="deck.eyebrow">Proton</div>
-          <h2 data-i18n="deck.title">On a Steam Deck and Linux</h2>
+    <section class="rule" id="faq">
+      <div class="wrap block split">
+        <div class="split-head"><p class="eyebrow" data-i18n="faq.eyebrow">QUESTIONS</p><h2 data-i18n="faq.title">Before you ask</h2>
+          <div class="keys-list">
+<div class="key-row"><span class="keys"><kbd>F10</kbd></span><span class="key-what" data-i18n="k.f10">Settings menu</span></div>
+<div class="key-row"><span class="keys"><kbd>F7</kbd></span><span class="key-what" data-i18n="k.f7">Waypoint on the map or in the world</span></div>
+<div class="key-row"><span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>F7</kbd></span><span class="key-what" data-i18n="k.sf7">Remove the waypoint</span></div>
+<div class="key-row"><span class="keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>F7</kbd></span><span class="key-what" data-i18n="k.cf7">Waypoint to the game's objective</span></div>
+<div class="key-row"><span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="key-what" data-i18n="k.ss">Quick turn</span></div>
+<div class="key-row"><span class="keys"><kbd>F6</kbd></span><span class="key-what" data-i18n="k.f6">Photo mode</span></div>
+<div class="key-row"><span class="keys"><kbd>F5</kbd></span><span class="key-what" data-i18n="k.f5">Free camera</span></div>
+<div class="key-row"><span class="keys"><kbd>F11</kbd></span><span class="key-what" data-i18n="k.f11">Screenshot (PNG, without the menu)</span></div>
+          </div>
         </div>
-      </div>
-      <ol class="cards cards-3 steps">
-        <li class="card step reveal"><span class="num">1</span><h3 data-i18n="deck.s1.t">Copy the files</h3><p data-i18n-html="deck.s1.d">In Desktop Mode open the game's folder (Steam: Manage → Browse local files) and put what is inside the archive's <code>UltimateFIXDP</code> folder next to <code>DP.exe</code>.</p></li>
-        <li class="card step reveal"><span class="num">2</span><h3 data-i18n="deck.s2.t">Set the launch options</h3><p data-i18n-html="deck.s2.d">Properties → General → Launch Options: <code>WINEDLLOVERRIDES="x3daudio1_7=n,b" %command%</code>. Without this line Proton loads its own file and the mod stays off.</p></li>
-        <li class="card step reveal"><span class="num">3</span><h3 data-i18n="deck.s3.t">Pick GE-Proton and play</h3><p data-i18n-html="deck.s3.d">Properties → Compatibility → GE-Proton: with Valve's Proton the game's videos do not play. Bind a back button to <strong>F10</strong> for the mod's menu.</p></li>
-      </ol>
-      <p class="note" data-i18n-html="deck.note">Players report that it works; the author tests on Windows only. If the menu does not open, look for <code>UltimateFix/ufx.log</code> in the game's folder: no such file means the mod was not loaded. The full steps are in the <a href="https://github.com/LittleBitUA/UltimateFIXDP#steam-deck-and-linux">README</a>.</p>
-    </section>
-    <section class="wrap block" id="keys">
-      <div class="head">
-        <h2 data-i18n="k2.title">Keys</h2>
-      </div>
-      <div class="keys reveal">
-      <div class="key-row"><span class="keys"><kbd>F10</kbd></span><span class="key-what" data-i18n="k.f10">Settings menu</span></div>
-      <div class="key-row"><span class="keys"><kbd>F7</kbd></span><span class="key-what" data-i18n="k.f7">Waypoint on the map or in the world</span></div>
-      <div class="key-row"><span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>F7</kbd></span><span class="key-what" data-i18n="k.sf7">Remove the waypoint</span></div>
-      <div class="key-row"><span class="keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>F7</kbd></span><span class="key-what" data-i18n="k.cf7">Waypoint to the game's objective</span></div>
-      <div class="key-row"><span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="key-what" data-i18n="k.ss">Quick turn</span></div>
-      <div class="key-row"><span class="keys"><kbd>F6</kbd></span><span class="key-what" data-i18n="k.f6">Photo mode</span></div>
-      <div class="key-row"><span class="keys"><kbd>F5</kbd></span><span class="key-what" data-i18n="k.f5">Free camera</span></div>
-      <div class="key-row"><span class="keys"><kbd>F11</kbd></span><span class="key-what" data-i18n="k.f11">Screenshot (PNG, without the menu)</span></div>
-      </div>
-    </section>
-    <section class="wrap block" id="faq">
-      <div class="split">
-        <div class="split-side"><h2 data-i18n="q2.title">Questions</h2></div>
-        <div class="faq-list">
-      <details class="glass-card faq reveal"><summary><span data-i18n="q1">Is it safe for my saves?</span></summary><p data-i18n-html="a1">Yes. The mod writes <code>dp.sav</code> through a temporary file and keeps 60 backups in <code>UltimateFix\savebackups</code>, each named by episode, chapter and play time. A damaged save is restored from the newest good copy by itself. Still, back up your save before the first start.</p></details>
-      <details class="glass-card faq reveal"><summary><span data-i18n="q2">Which version of the game?</span></summary><p data-i18n-html="a2">Version 1.01b from Steam or GOG of <em>The Director's Cut</em>. Every patch checks the game's bytes first: on another build it switches itself off and says so in <code>ufx.log</code>.</p></details>
-      <details class="glass-card faq reveal"><summary><span data-i18n="q3">Can I keep DPfix, ZachFix or DP1 Launcher?</span></summary><p data-i18n-html="a3">No, UltimateFIXDP replaces them. Remove DPfix (<code>d3d9.dll</code>, <code>DPfix.ini</code>) and the other fixes first.</p></details>
-      <details class="glass-card faq reveal"><summary><span data-i18n="q4">How do I install a translation?</span></summary><p data-i18n-html="a4">Make a folder in <code>UltimateFix\mods\</code> and put the game files there (<code>fontwide.xpc</code>, <code>mes_all.mes</code>), or the <code>text\</code> folder of the SWERY Localization Tool. Switch it on in F10 → Mods and restart the game.</p></details>
-      <details class="glass-card faq reveal"><summary><span data-i18n="q5">The DualSense does not work</span></summary><p data-i18n-html="a5">Turn Steam Input off for the game (Properties → Controller). Then the mod reads the DualSense directly over USB or Bluetooth.</p></details>
-      <details class="glass-card faq reveal"><summary><span data-i18n="q6">Something broke. What do I send?</span></summary><p data-i18n-html="a6"><code>UltimateFix\ufx.log</code> and any <code>crash_*.dmp</code> / <code>hang_*.dmp</code>, through GitHub Issues or Telegram. Every feature can be switched off in F10; <code>[Debug] SafeMode=1</code> starts with fewer hooks.</p></details>
-      <details class="glass-card faq reveal"><summary><span data-i18n="q7">How do I remove it?</span></summary><p data-i18n-html="a7">Delete <code>X3DAudio1_7.dll</code> from the game folder. Nothing else of the game is changed; to undo the 4 GB flag, put <code>DP.exe.bak</code> back as <code>DP.exe</code> or let Steam verify the files.</p></details>
+        <div class="split-body faq-list">
+<details class="faq"><summary><span data-i18n="q1">Is it safe for my saves?</span></summary><p data-i18n-html="a1">Yes. The mod writes <code>dp.sav</code> through a temporary file and keeps 60 backups in <code>UltimateFix\savebackups</code>, each named by episode, chapter and play time. A damaged save is restored from the newest good copy by itself. Still, back up your save before the first start.</p></details>
+<details class="faq"><summary><span data-i18n="q2">Which version of the game?</span></summary><p data-i18n-html="a2">Version 1.01b from Steam or GOG of <em>The Director's Cut</em>. Every patch checks the game's bytes first: on another build it switches itself off and says so in <code>ufx.log</code>.</p></details>
+<details class="faq"><summary><span data-i18n="q3">Can I keep DPfix, ZachFix or DP1 Launcher?</span></summary><p data-i18n-html="a3">No, UltimateFIXDP replaces them. Remove DPfix (<code>d3d9.dll</code>, <code>DPfix.ini</code>) and the other fixes first.</p></details>
+<details class="faq"><summary><span data-i18n="q4">How do I install a translation?</span></summary><p data-i18n-html="a4">Make a folder in <code>UltimateFix\mods\</code> and put the game files there (<code>fontwide.xpc</code>, <code>mes_all.mes</code>), or the <code>text\</code> folder of the SWERY Localization Tool. Switch it on in F10 → Mods and restart the game.</p></details>
+<details class="faq"><summary><span data-i18n="q5">The DualSense does not work</span></summary><p data-i18n-html="a5">Turn Steam Input off for the game (Properties → Controller). Then the mod reads the DualSense directly over USB or Bluetooth.</p></details>
+<details class="faq"><summary><span data-i18n="q6">Something broke. What do I send?</span></summary><p data-i18n-html="a6"><code>UltimateFix\ufx.log</code> and any <code>crash_*.dmp</code> / <code>hang_*.dmp</code>, through GitHub Issues or Telegram. Every feature can be switched off in F10; <code>[Debug] SafeMode=1</code> starts with fewer hooks.</p></details>
+<details class="faq"><summary><span data-i18n="q7">How do I remove it?</span></summary><p data-i18n-html="a7">Delete <code>X3DAudio1_7.dll</code> from the game folder. Nothing else of the game is changed; to undo the 4 GB flag, put <code>DP.exe.bak</code> back as <code>DP.exe</code> or let Steam verify the files.</p></details>
         </div>
       </div>
     </section>
-    <section class="wrap block" id="reports">
-      <div class="panel-a reports-a reveal">
-        <div class="panel-a-text">
-          <h2 data-i18n="rp.title">Found a bug? It gets read</h2>
-          <p data-i18n="rp.text">The mod writes a readable log and a dump when the game crashes or hangs. From such reports seven problems were fixed in versions 0.7.18 and 0.7.19, and each got an answer explaining the cause.</p>
-        </div>
-        <a class="btn-line" href="https://github.com/LittleBitUA/UltimateFIXDP/issues" target="_blank" rel="noopener" data-i18n="rp.btn">Report a bug</a>
+    <section class="rule" id="reports">
+      <div class="wrap report">
+        <div><h2 class="h-feature" data-i18n="h.repTitle">Found a bug? It gets read</h2><p class="lead-s" data-i18n="h.repText">The mod writes a readable log, and a dump when the game crashes or freezes. Send them with a few words on what happened: each report gets an answer that explains the cause.</p></div>
+        <a class="btn btn-line" href="https://github.com/LittleBitUA/UltimateFIXDP/issues" target="_blank" rel="noopener" data-i18n="h.footReport">Report a problem</a>
       </div>
     </section>
-    <section class="wrap block" id="credits">
-      <div class="head">
-        <h2 data-i18n="cr2.title">Thanks to</h2>
-        <p data-i18n="credits.lead">The code is our own (MIT). The ideas, facts and addresses came from earlier community work.</p>
-      </div>
-      <div class="cards cards-3 credits">
-      <div class="glass-card credit reveal">
-        <h3>Fix</h3>
-        <p class="credit-by">Darkanioid1997</p>
-        <p data-i18n-html="c.dark">The prologue's smoke texture and the Greenvale signs from the Xbox 360 version</p>
-      </div>
-      <a class="glass-card credit reveal" href="https://github.com/h714je/ZachFix" target="_blank" rel="noopener">
-        <h3>ZachFix</h3>
-        <p class="credit-by">h714je</p>
-        <p data-i18n-html="c.zach">Research of the port, many ideas</p>
-      </a>
-      <a class="glass-card credit reveal" href="https://github.com/PeterTh/dpfix" target="_blank" rel="noopener">
-        <h3>DPfix</h3>
-        <p class="credit-by">Peter «Durante» Thoman</p>
-        <p data-i18n-html="c.dpfix">Resolution, shadows, texture replacement</p>
-      </a>
-      <a class="glass-card credit reveal" href="https://github.com/Cesario67/DeadlyPremonitionFix" target="_blank" rel="noopener">
-        <h3>DPStabilityFix</h3>
-        <p class="credit-by">Cesario67</p>
-        <p data-i18n-html="c.stab">Saves, timing, DualSense layout</p>
-      </a>
-      <a class="glass-card credit reveal" href="https://github.com/Behelit09" target="_blank" rel="noopener">
-        <h3>CrashFix · MapFix · FreeCam</h3>
-        <p class="credit-by">Behelit09</p>
-        <p data-i18n-html="c.beh">Navigation crash, the full map, free camera</p>
-      </a>
-      <a class="glass-card credit reveal" href="https://github.com/LittleBitUA/DPRecomp" target="_blank" rel="noopener">
-        <h3>DPRecomp</h3>
-        <p class="credit-by">«Little Bit»</p>
-        <p data-i18n-html="c.recomp">Our Xbox 360 recompilation: the reference the PC port is compared with</p>
-      </a>
-      <a class="glass-card credit reveal" href="https://kenney.nl/assets/input-prompts" target="_blank" rel="noopener">
-        <h3>Kenney Input Prompts</h3>
-        <p class="credit-by">Kenney</p>
-        <p data-i18n-html="c.kenney">Gamepad button icons (CC0)</p>
-      </a>
-      </div>
-      <p class="note" data-i18n-html="credits.testers">Testers: <strong>Gold flin</strong>, <strong>Tree Fan</strong>, <strong>EliParker</strong> and everyone who sent a report with a log. Thank you for playing the unfinished builds.</p>
-    </section>
-    <section class="wrap block">
-      <div class="cta reveal">
-        <h2 data-i18n="cta2.title">Greenvale is waiting</h2>
-        <p data-i18n="cta2.text">Free, open source, one file.</p>
-        <div class="actions">
-          <a class="btn-accent" id="download-btn-2" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest" data-i18n="nav.download">Download</a>
-          <a class="btn-line" href="https://github.com/LittleBitUA/UltimateFIXDP/issues" target="_blank" rel="noopener" data-i18n="cta.issue">Report a problem</a>
+
+    <section class="tint rule" id="credits">
+      <div class="wrap block split">
+        <div class="split-head"><p class="eyebrow" data-i18n="h.crEyebrow">Standing on the shoulders</p><h2 data-i18n="h.crTitle">Thanks to</h2><p class="lead-s" data-i18n="h.crLead">The code is our own. The ideas, facts and addresses came from earlier work of the community.</p></div>
+        <div class="split-body credits">
+<a class="credit" href="https://github.com/h714je/ZachFix" target="_blank" rel="noopener"><span class="credit-name">ZachFix</span><span class="mono">h714je</span><span class="credit-what" data-i18n="h.credits.0.what">Research of the port, many ideas</span></a>
+<a class="credit" href="https://github.com/PeterTh/dpfix" target="_blank" rel="noopener"><span class="credit-name">DPfix</span><span class="mono">Peter «Durante» Thoman</span><span class="credit-what" data-i18n="h.credits.1.what">Resolution, shadows, texture replacement</span></a>
+<a class="credit" href="https://github.com/Cesario67/DeadlyPremonitionFix" target="_blank" rel="noopener"><span class="credit-name">DPStabilityFix</span><span class="mono">Cesario67</span><span class="credit-what" data-i18n="h.credits.2.what">Saves, timing, DualSense layout</span></a>
+<a class="credit" href="https://github.com/Behelit09" target="_blank" rel="noopener"><span class="credit-name">CrashFix · MapFix · FreeCam</span><span class="mono">Behelit09</span><span class="credit-what" data-i18n="h.credits.3.what">Navigation crash, the full map, free camera</span></a>
+<a class="credit" href="https://github.com/LittleBitUA/UltimateFIXDP" target="_blank" rel="noopener"><span class="credit-name">Fix</span><span class="mono">Darkanioid1997</span><span class="credit-what" data-i18n="h.credits.4.what">The prologue's smoke texture and the Greenvale signs from the Xbox 360 version</span></a>
+<a class="credit" href="https://github.com/LittleBitUA/DPRecomp" target="_blank" rel="noopener"><span class="credit-name">DPRecomp</span><span class="mono">«Little Bit»</span><span class="credit-what" data-i18n="h.credits.5.what">Our Xbox 360 recompilation: the reference the PC port is compared with</span></a>
+<a class="credit" href="https://kenney.nl/assets/input-prompts" target="_blank" rel="noopener"><span class="credit-name">Kenney Input Prompts</span><span class="mono">Kenney</span><span class="credit-what" data-i18n="h.credits.6.what">Gamepad button icons (CC0)</span></a>
+          <p class="note" data-i18n="h.crTesters">Testers: Gold flin, Tree Fan, EliParker and everyone who sent a report with a log. Thank you for playing the unfinished builds.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="rule">
+      <div class="wrap cta">
+        <h2 class="h-cta" data-i18n="h.ctaTitle">Greenvale is waiting</h2>
+        <p class="lead" data-i18n="h.ctaText">Free, open source, one file.</p>
+        <a class="btn btn-accent btn-big" id="download-btn-3" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span data-i18n="h.heroDownload">Download the fix</span></a>
       </div>
     </section>
   </main>
 
   <footer class="foot">
     <div class="wrap foot-row">
-      <div class="foot-text">
-        <p data-i18n-html="footer.line">Created by <strong>Dmytro Bidlov</strong> with love from <a href="https://t.me/LittleBitUA" target="_blank" rel="noopener">«Little Bit»</a> 🇺🇦</p>
-        <p class="small" data-i18n="footer.disclaimer">Not affiliated with Access Games / Rising Star Games / Toybox Inc. All rights to the game belong to their respective owners.</p>
+      <div class="foot-main">
+        <div class="brand"><img src="logo.png" alt="" width="30" height="30"><span>UltimateFIXDP</span></div>
+        <p class="origin big"><svg class="flag" role="img" aria-label="Flag of Ukraine" width="24" height="16" viewBox="0 0 24 16"><rect width="24" height="8" fill="#0057b7"/><rect y="8" width="24" height="8" fill="#ffd700"/></svg><span><strong>Made in Ukraine</strong> · <span data-i18n="h.footBy">by</span> <a href="https://t.me/LittleBitUA" target="_blank" rel="noopener">«Little Bit»</a></span></p>
+        <p data-i18n="h.footAuthor">Created by Dmytro Bidlov, with love from «Little Bit».</p>
+        <p data-i18n="h.footAbout">A free, open fix for the PC version of Deadly Premonition: The Director's Cut. You need your own copy of the game.</p>
       </div>
       <nav class="foot-links" aria-label="Links">
+        <a href="https://github.com/LittleBitUA/UltimateFIXDP" target="_blank" rel="noopener" data-i18n="h.footCode">Source code on GitHub</a>
+        <a href="https://github.com/LittleBitUA/UltimateFIXDP/issues" target="_blank" rel="noopener" data-i18n="h.footReport">Report a problem</a>
+        <a href="analysis.html" data-i18n="h.methodLink">Read the analysis</a>
+        <a href="https://github.com/LittleBitUA/UltimateFIXDP/tree/main/docs/technical" target="_blank" rel="noopener" data-i18n="h.footDocs">Technical documents</a>
+      </nav>
+      <nav class="foot-links" aria-label="Little Bit">
         <a href="https://t.me/LittleBitUA" target="_blank" rel="noopener">Telegram</a>
-        <a href="https://github.com/LittleBitUA/UltimateFIXDP" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.youtube.com/@UA_LittleBit" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://github.com/LittleBitUA" target="_blank" rel="noopener">GitHub</a>
         <a href="https://steamcommunity.com/id/bidlochuk/" target="_blank" rel="noopener">Steam</a>
       </nav>
     </div>
+    <div class="wrap legal"><p data-i18n="h.footLegal">Not affiliated with Access Games / Rising Star Games / Toybox Inc. All rights to the game belong to their respective owners. The mod's code is under the MIT licence.</p></div>
   </footer>
-
   <div class="lightbox" id="lightbox" hidden><img alt=""><button class="lightbox-close" type="button" aria-label="Close">×</button></div>
 
   <button class="scroll-top" id="scroll-top" type="button" aria-label="Scroll to top" data-i18n-title="ui.scrollTop" title="Scroll to top">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
 
-  <script src="i18n.js?v=0881"></script>
-  <script src="app.js?v=0881"></script>
+  <script src="i18n.js?v=0900"></script>
+  <script src="app.js?v=0900"></script>
 </body>
 </html>
