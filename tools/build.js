@@ -8,7 +8,7 @@ global.window = {};
 require('../i18n.js');
 const D = window.SITE_I18N;
 const SITE = 'https://ultimatefixdp.github.io/';
-const IMG = SITE + 'og-image.jpg?v=0907';
+const IMG = SITE + 'og-image.jpg?v=0908';
 const META = {
   en: {
     url: SITE, locale: 'en_US', other: 'uk_UA',
