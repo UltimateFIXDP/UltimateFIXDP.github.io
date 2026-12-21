@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=Onest:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="home.css?v=0929">
+  <link rel="stylesheet" href="home.css?v=0930">
 </head>
 <body data-lang="en">
 
@@ -51,6 +51,7 @@
         <a href="#method" data-i18n="h.navMethod">How</a>
         <a href="#news" data-i18n="h.navNews">Releases</a>
         <a href="#install" data-i18n="h.navInstall">Install</a>
+        <a href="#dp2" data-i18n="h.navDp2">DP2</a>
         <a href="analysis.html" data-i18n="nav.analysis">Analysis</a>
       </nav>
       <div class="top-right">
@@ -74,6 +75,7 @@
           <a class="btn btn-line btn-big" href="#install" data-i18n="h.heroHow">How to install</a>
         </div>
         <a class="code-link" href="https://github.com/LittleBitUA/UltimateFIXDP" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span data-i18n="h.heroCode">Open source on GitHub</span></a>
+        <a class="code-link" href="#dp2"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><span data-i18n="h.heroDp2">New: a fix for Deadly Premonition 2, public test</span></a>
         <p class="meta"><span data-i18n="h.heroMeta">Windows · Steam Deck and Linux through Proton · free, MIT licence</span> · <span id="download-meta">v0.8.32</span><span id="downloads-sep" hidden> · </span><span id="downloads" hidden><span id="downloads-count"></span> <span data-i18n="hero.downloads">downloads</span></span></p>
         <p class="origin"><svg class="flag" role="img" aria-label="Flag of Ukraine" width="24" height="16" viewBox="0 0 24 16"><rect width="24" height="8" fill="#0057b7"/><rect y="8" width="24" height="8" fill="#ffd700"/></svg><span>Made in Ukraine · <span data-i18n="h.footBy">by</span> «Little Bit»</span></p>
       </div>
@@ -230,6 +232,25 @@
         </article>
       </div>
     </section>
+    <section class="rule" id="dp2">
+      <div class="wrap block split">
+        <div class="split-head"><p class="eyebrow" data-i18n="h.dp2Eyebrow">The second game · public test</p><h2 data-i18n="h.dp2Title">Deadly Premonition 2 has a fix of its own</h2><p class="lead-s" data-i18n="h.dp2Lead">UltimateFIXDP2 is the same idea for A Blessing in Disguise: one archive extracted into the game's folder, and every setting in the game's own Settings menu.</p>
+          <div class="actions"><a class="btn btn-accent" href="https://github.com/LittleBitUA/UltimateFIXDP2/releases/latest" target="_blank" rel="noopener" data-i18n="h.dp2Download">Download the test version</a><a class="btn btn-line" href="https://github.com/LittleBitUA/UltimateFIXDP2" target="_blank" rel="noopener" data-i18n="h.dp2Page">Its page on GitHub</a></div>
+        </div>
+        <div class="split-body stack-s">
+          <ul class="dots">
+<li><span data-i18n="h.dp2Items.0">Keyboard and mouse without a gamepad, key rebinding, and the keys you press shown in the game's prompts</span></li>
+<li><span data-i18n="h.dp2Items.1">Gamepad vibration, stick tuning, DualSense with adaptive triggers</span></li>
+<li><span data-i18n="h.dp2Items.2">Resolution and window mode, frame limit, anti-aliasing, shadows, reflections, detail distance</span></li>
+<li><span data-i18n="h.dp2Items.3">World fixes: building shadows, power lines, passers-by detail, lamp shadows, corrected terrain</span></li>
+<li><span data-i18n="h.dp2Items.4">Photo mode, cheats that are off by default, custom quests with an editor, data-only mods</span></li>
+          </ul>
+          <p class="note" data-i18n="h.dp2Status">Version 0.12.1 is a public test. Part of it has been seen working in the game; what is new in 0.12, Steam Deck and AMD graphics cards have not. Its page on GitHub lists which is which.</p>
+          <p class="note"><span data-i18n="h.dp2Help">We need testers. Play for 10–20 minutes, then open Settings → UltimateFIX → Saves and updates → "Report for a bug" in the game and send us the file it writes; personal data is already removed from it. "Everything works on my system" is a useful report too.</span> <a href="https://github.com/LittleBitUA/UltimateFIXDP2/issues/new" target="_blank" rel="noopener" data-i18n="h.dp2Report">Send a report</a></p>
+          <p class="note"><span data-i18n="h.dp2Credits">It began from Sui's hack by Sui, the first fix for this game: his corrected terrain files are shipped unchanged, under his licence. The mod loader is BepInEx.</span> <a href="https://github.com/LittleBitUA/UltimateFIXDP2/blob/main/CREDITS.md" target="_blank" rel="noopener" data-i18n="h.dp2CreditsLink">All authors and licences</a></p>
+        </div>
+      </div>
+    </section>
     <section class="tint rule" id="method">
       <div class="wrap block split">
         <div class="split-head"><p class="eyebrow" data-i18n="h.methodEyebrow">How we fix it</p><h2 data-i18n="h.methodTitle">Read the code, change as little as possible, say what is unproven</h2><p class="lead-s" data-i18n="h.methodLead">There is no source code for the game. Every fix starts from the game's own machine code and ends with a note on whether it has been seen working.</p><a class="btn btn-line" href="analysis.html" data-i18n="h.methodLink">Read the analysis</a></div>
@@ -367,6 +388,7 @@
       <nav class="foot-links" aria-label="Links">
         <a href="https://github.com/LittleBitUA/UltimateFIXDP" target="_blank" rel="noopener" data-i18n="h.footCode">Source code on GitHub</a>
         <a href="https://github.com/LittleBitUA/UltimateFIXDP/issues" target="_blank" rel="noopener" data-i18n="h.footReport">Report a problem</a>
+        <a href="https://github.com/LittleBitUA/UltimateFIXDP2" target="_blank" rel="noopener" data-i18n="h.footDp2">The fix for Deadly Premonition 2</a>
         <a href="analysis.html" data-i18n="h.methodLink">Read the analysis</a>
         <a href="https://github.com/LittleBitUA/UltimateFIXDP/tree/main/docs/technical" target="_blank" rel="noopener" data-i18n="h.footDocs">Technical documents</a>
       </nav>
@@ -385,7 +407,7 @@
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
 
-  <script src="i18n.js?v=0929"></script>
-  <script src="app.js?v=0929"></script>
+  <script src="i18n.js?v=0930"></script>
+  <script src="app.js?v=0930"></script>
 </body>
 </html>
