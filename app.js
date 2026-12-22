@@ -5,9 +5,49 @@
  *   2. Pulls the latest release tag from GitHub and updates the download buttons
  *   3. Persists language choice via localStorage
  *   4. Shows the total download count of every release
+ *   5. Two games on one page: body[data-game] says whose sections are shown; the switch under the top bar, the two cards and
+ *      the address (#dp2, or any section of a game) choose it
  */
 
-const REPO = 'LittleBitUA/UltimateFIXDP';
+const REPOS = { dp1: 'LittleBitUA/UltimateFIXDP', dp2: 'LittleBitUA/UltimateFIXDP2' };
+
+// The game a section belongs to, by its id; null for the shared parts of the page.
+function gameOfId(id) {
+  const el = id && document.getElementById(id);
+  const body = el && el.closest('.game');
+  return body ? body.dataset.body : null;
+}
+
+function setGame(game) {
+  if (game !== 'dp1' && game !== 'dp2') return;
+  document.body.dataset.game = game;
+  document.querySelectorAll('.pick-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === game ? 'true' : 'false'));
+  try { localStorage.setItem('game', game); } catch {}
+}
+
+// The address names a section of a game that is hidden now: show that game, then go to the section.
+function followHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const game = gameOfId(id);
+  if (!game) return;
+  const hidden = document.body.dataset.game !== game;
+  setGame(game);
+  if (hidden) document.getElementById(id).scrollIntoView();
+}
+
+function setupGames() {
+  setGame(document.body.dataset.game === 'dp2' ? 'dp2' : 'dp1');
+  followHash();
+  window.addEventListener('hashchange', followHash);
+  document.querySelectorAll('[data-pick]').forEach(el => el.addEventListener('click', e => {
+    const game = el.dataset.pick;
+    setGame(game);
+    if (!el.dataset.go) return;  // the switch itself: the reader stays where they are
+    e.preventDefault();
+    history.replaceState(null, '', '#' + game);
+    document.getElementById(game).scrollIntoView({ behavior: 'smooth' });
+  }));
+}
 
 // The home page has an address per language ("/" and "/uk/", so that search engines find both): there the page's own language
 // wins and the language buttons lead to the other address. Pages without the mark (the analysis) switch in place as before.
@@ -48,9 +88,9 @@ function applyLang(lang) {
   try { localStorage.setItem('lang', lang); } catch {}
 }
 
-async function fetchLatestRelease() {
+async function fetchLatestRelease(repo) {
   try {
-    const r = await fetch('https://api.github.com/repos/' + REPO + '/releases/latest', {
+    const r = await fetch('https://api.github.com/repos/' + repo + '/releases/latest', {
       headers: { 'Accept': 'application/vnd.github+json' },
     });
     if (!r.ok) return null;
@@ -64,26 +104,23 @@ async function fetchLatestRelease() {
   } catch { return null; }
 }
 
-function setDownloadMeta(release) {
-  const metaEl = document.getElementById('download-meta');
-  const btnEls = document.querySelectorAll('[id^="download-btn"]');
-
-  if (!release) {
-    if (metaEl) metaEl.textContent = '— · Latest';
-    return;
-  }
+// Every download button of a game leads straight to the newest archive, and the version beside it is the newest tag.
+function setDownloadMeta(game, release) {
+  if (!release) return;
+  document.querySelectorAll('[data-download="' + game + '"]').forEach(btn => {
+    btn.href = release.asset ? release.asset.browser_download_url : release.url;
+  });
+  document.querySelectorAll('[data-version="' + game + '"]').forEach(el => { el.textContent = release.tag; });
+  const metaEl = game === 'dp1' && document.getElementById('download-meta');
   if (metaEl) {
     const sizeMb = release.asset ? (release.asset.size / 1024 / 1024).toFixed(0) + ' MB · ' : '';
     metaEl.textContent = sizeMb + release.tag;
   }
-  btnEls.forEach(btn => {
-    btn.href = release.asset ? release.asset.browser_download_url : release.url;
-  });
 }
 
-async function fetchDownloads() {
+async function fetchDownloads(repo) {
   try {
-    const r = await fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=100', {
+    const r = await fetch('https://api.github.com/repos/' + repo + '/releases?per_page=100', {
       headers: { 'Accept': 'application/vnd.github+json' },
     });
     if (!r.ok) return null;
@@ -94,8 +131,15 @@ async function fetchDownloads() {
   } catch { return null; }
 }
 
-function setDownloads(total) {
+function setDownloads(game, total) {
   if (total === null || total === undefined) return;
+  if (game === 'dp2') {
+    const wrap = document.querySelector('[data-downloads-wrap="dp2"]'), count = document.querySelector('[data-downloads="dp2"]');
+    if (!wrap || !count || total < 100) return;  // a young count says nothing yet
+    count.textContent = total.toLocaleString();
+    wrap.hidden = false;
+    return;
+  }
   const el = document.getElementById('downloads');
   const sep = document.getElementById('downloads-sep');
   const count = document.getElementById('downloads-count');
@@ -177,7 +221,7 @@ function setupScrollTop() {
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch {}
   const wantsUk = saved ? saved === 'uk' : (navigator.language || '').toLowerCase().startsWith('uk');
-  if (wantsUk) location.replace('uk/' + location.hash);
+  if (wantsUk) location.replace('uk/' + location.hash);  // the address keeps its #dp2, so the game is kept too
 })();
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -193,12 +237,16 @@ document.addEventListener('DOMContentLoaded', async () => {
       applyLang(lang);
     });
   });
+  setupGames();
   setupScrollTop();
   setupReveal();
   setupActiveNav();
   setupLightbox();
   setupMenu();
-  const [release, downloads] = await Promise.all([fetchLatestRelease(), fetchDownloads()]);
-  setDownloadMeta(release);
-  setDownloads(downloads);
+  const games = Object.keys(REPOS);
+  const got = await Promise.all(games.map(g => Promise.all([fetchLatestRelease(REPOS[g]), fetchDownloads(REPOS[g])])));
+  games.forEach((g, i) => {
+    setDownloadMeta(g, got[i][0]);
+    setDownloads(g, got[i][1]);
+  });
 });

@@ -1,413 +1,486 @@
 <!DOCTYPE html>
-<html lang="en" data-page-lang="en">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Deadly Premonition PC fix: crashes, resolution, FPS, controller | UltimateFIXDP</title>
-  <meta name="description" content="Free fix for Deadly Premonition: The Director's Cut on PC (Steam and GOG). Stops crashes, unlocks resolution and frame rate, adds controller options. Windows, Steam Deck, Linux.">
-  <meta name="keywords" content="Deadly Premonition PC fix, Deadly Premonition Director's Cut fix, Deadly Premonition crash fix, Deadly Premonition resolution fix, Deadly Premonition 60 fps, Deadly Premonition widescreen, Deadly Premonition controller fix, Deadly Premonition DualSense, Deadly Premonition Steam Deck, Deadly Premonition GOG fix, Deadly Premonition mod, Deadly Premonition multiplayer, DPfix alternative, UltimateFIXDP, Greenvale, Little Bit">
-  <meta name="author" content="Dmytro Bidlov (Little Bit)">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#0d0c0b">
-  <link rel="canonical" href="https://ultimatefixdp.github.io/">
-  <link rel="alternate" hreflang="en" href="https://ultimatefixdp.github.io/">
-  <link rel="alternate" hreflang="uk" href="https://ultimatefixdp.github.io/uk/">
-  <link rel="alternate" hreflang="x-default" href="https://ultimatefixdp.github.io/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ultimatefixdp.github.io/">
-  <meta property="og:site_name" content="UltimateFIXDP">
-  <meta property="og:title" content="Deadly Premonition, repaired for the PC">
-  <meta property="og:description" content="Free fix for Deadly Premonition: The Director's Cut on PC (Steam and GOG). Stops crashes, unlocks resolution and frame rate, adds controller options. Windows, Steam Deck, Linux.">
-  <meta property="og:image" content="https://ultimatefixdp.github.io/og-image.jpg?v=0929">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="UltimateFIXDP: Deadly Premonition, repaired for the PC">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:locale:alternate" content="uk_UA">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Deadly Premonition, repaired for the PC">
-  <meta name="twitter:description" content="Free fix for Deadly Premonition: The Director's Cut on PC (Steam and GOG). Stops crashes, unlocks resolution and frame rate, adds controller options. Windows, Steam Deck, Linux.">
-  <meta name="twitter:image" content="https://ultimatefixdp.github.io/og-image.jpg?v=0929">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"UltimateFIXDP","alternateName":"Deadly Premonition PC fix","description":"Free fix for Deadly Premonition: The Director's Cut on PC (Steam and GOG). Stops crashes, unlocks resolution and frame rate, adds controller options. Windows, Steam Deck, Linux.","applicationCategory":"GameApplication","applicationSubCategory":"Game mod","operatingSystem":"Windows, SteamOS, Linux (Proton)","url":"https://ultimatefixdp.github.io/","inLanguage":"en","downloadUrl":"https://github.com/LittleBitUA/UltimateFIXDP/releases/latest","softwareVersion":"0.8.32","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"image":"https://ultimatefixdp.github.io/og-image.jpg?v=0929","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Dmytro Bidlov"},"publisher":{"@type":"Organization","name":"Little Bit","url":"https://t.me/LittleBitUA"},"about":{"@type":"VideoGame","name":"Deadly Premonition: The Director's Cut","gamePlatform":"PC"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is it safe for my saves?","acceptedAnswer":{"@type":"Answer","text":"Yes. The mod writes dp.sav through a temporary file and keeps 60 backups in UltimateFix\\savebackups, each named by episode, chapter and play time. A damaged save is restored from the newest good copy by itself. Still, back up your save before the first start."}},{"@type":"Question","name":"Which version of the game?","acceptedAnswer":{"@type":"Answer","text":"Version 1.01b from Steam or GOG of The Director's Cut. Every patch checks the game's bytes first: on another build it switches itself off and says so in ufx.log."}},{"@type":"Question","name":"Can I keep DPfix, ZachFix or DP1 Launcher?","acceptedAnswer":{"@type":"Answer","text":"No, UltimateFIXDP replaces them. Remove DPfix (d3d9.dll, DPfix.ini) and the other fixes first."}},{"@type":"Question","name":"How do I install a translation?","acceptedAnswer":{"@type":"Answer","text":"Make a folder in UltimateFix\\mods\\ and put the game files there (fontwide.xpc, mes_all.mes), or the text\\ folder of the SWERY Localization Tool. Switch it on in F10 → Mods and restart the game."}},{"@type":"Question","name":"The DualSense does not work","acceptedAnswer":{"@type":"Answer","text":"Turn Steam Input off for the game (Properties → Controller). Then the mod reads the DualSense directly over USB or Bluetooth."}},{"@type":"Question","name":"Something broke. What do I send?","acceptedAnswer":{"@type":"Answer","text":"UltimateFix\\ufx.log and any crash_*.dmp / hang_*.dmp, through GitHub Issues or Telegram. Every feature can be switched off in F10; [Debug] SafeMode=1 starts with fewer hooks."}},{"@type":"Question","name":"How do I remove it?","acceptedAnswer":{"@type":"Answer","text":"Delete X3DAudio1_7.dll from the game folder. Nothing else of the game is changed; to undo the 4 GB flag, put DP.exe.bak back as DP.exe or let Steam verify the files."}}]}</script>
-  <link rel="icon" href="logo.png" type="image/png">
-  <link rel="apple-touch-icon" href="logo.png">
-  <link rel="preconnect" href="https://api.github.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=Onest:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="home.css?v=0930">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deadly Premonition 1 and 2 PC fixes: crashes, resolution, FPS, controls | UltimateFIX</title>
+<meta name="description" content="Free fixes for both Deadly Premonition games on PC. The Director's Cut (Steam and GOG): crashes, resolution, frame rate, controller. Deadly Premonition 2 (Steam): keyboard and mouse, display settings, world fixes; a public test.">
+<meta name="keywords" content="Deadly Premonition PC fix, Deadly Premonition Director's Cut fix, Deadly Premonition crash fix, Deadly Premonition resolution fix, Deadly Premonition 60 fps, Deadly Premonition widescreen, Deadly Premonition controller fix, Deadly Premonition DualSense, Deadly Premonition Steam Deck, Deadly Premonition GOG fix, Deadly Premonition mod, Deadly Premonition multiplayer, DPfix alternative, Deadly Premonition 2 PC fix, Deadly Premonition 2 keyboard and mouse, Deadly Premonition 2 mod, A Blessing in Disguise fix, UltimateFIXDP, UltimateFIXDP2, UltimateFIX, Greenvale, Little Bit">
+<meta name="author" content="Dmytro Bidlov (Little Bit)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0d10">
+<link rel="canonical" href="https://ultimatefixdp.github.io/">
+<link rel="alternate" hreflang="en" href="https://ultimatefixdp.github.io/">
+<link rel="alternate" hreflang="uk" href="https://ultimatefixdp.github.io/uk/">
+<link rel="alternate" hreflang="x-default" href="https://ultimatefixdp.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ultimatefixdp.github.io/">
+<meta property="og:site_name" content="UltimateFIX">
+<meta property="og:title" content="Both Deadly Premonition games, repaired for the PC">
+<meta property="og:description" content="Free fixes for both Deadly Premonition games on PC. The Director's Cut (Steam and GOG): crashes, resolution, frame rate, controller. Deadly Premonition 2 (Steam): keyboard and mouse, display settings, world fixes; a public test.">
+<meta property="og:image" content="https://ultimatefixdp.github.io/og-image.jpg?v=0931">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="UltimateFIX: Deadly Premonition, repaired for the PC">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Both Deadly Premonition games, repaired for the PC">
+<meta name="twitter:description" content="Free fixes for both Deadly Premonition games on PC. The Director's Cut (Steam and GOG): crashes, resolution, frame rate, controller. Deadly Premonition 2 (Steam): keyboard and mouse, display settings, world fixes; a public test.">
+<meta name="twitter:image" content="https://ultimatefixdp.github.io/og-image.jpg?v=0931">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"UltimateFIXDP","alternateName":"Deadly Premonition PC fix","description":"Free fixes for both Deadly Premonition games on PC. The Director's Cut (Steam and GOG): crashes, resolution, frame rate, controller. Deadly Premonition 2 (Steam): keyboard and mouse, display settings, world fixes; a public test.","applicationCategory":"GameApplication","applicationSubCategory":"Game mod","operatingSystem":"Windows, SteamOS, Linux (Proton)","url":"https://ultimatefixdp.github.io/","inLanguage":"en","downloadUrl":"https://github.com/LittleBitUA/UltimateFIXDP/releases/latest","softwareVersion":"0.8.33","isAccessibleForFree":true,"image":"https://ultimatefixdp.github.io/og-image.jpg?v=0931","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Dmytro Bidlov"},"publisher":{"@type":"Organization","name":"Little Bit","url":"https://t.me/LittleBitUA"},"about":{"@type":"VideoGame","name":"Deadly Premonition: The Director's Cut","gamePlatform":"PC"},"license":"https://opensource.org/licenses/MIT"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"UltimateFIXDP2","alternateName":"Deadly Premonition 2 PC fix","description":"A free mod for Deadly Premonition 2: A Blessing in Disguise on PC (Steam): keyboard and mouse controls, resolution and frame limit, world fixes, settings inside the game's own menu. A public test version.","applicationCategory":"GameApplication","applicationSubCategory":"Game mod","operatingSystem":"Windows, SteamOS, Linux (Proton)","url":"https://ultimatefixdp.github.io/#dp2","inLanguage":"en","downloadUrl":"https://github.com/LittleBitUA/UltimateFIXDP2/releases/latest","softwareVersion":"0.12.1","isAccessibleForFree":true,"image":"https://ultimatefixdp.github.io/og-image.jpg?v=0931","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Dmytro Bidlov"},"publisher":{"@type":"Organization","name":"Little Bit","url":"https://t.me/LittleBitUA"},"about":{"@type":"VideoGame","name":"Deadly Premonition 2: A Blessing in Disguise","gamePlatform":"PC"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which version of the game do I need?","acceptedAnswer":{"@type":"Answer","text":"1.01b from Steam or GOG. The fix recognises which one you have."}},{"@type":"Question","name":"Do I need DPfix or other fixes?","acceptedAnswer":{"@type":"Answer","text":"No. Do not combine it with DPfix or DPStabilityFix: UltimateFIXDP replaces them."}},{"@type":"Question","name":"What happens to my saves?","acceptedAnswer":{"@type":"Answer","text":"They stay yours and keep working. Before the first start, make a copy of savedata\\dp.sav."}},{"@type":"Question","name":"How do I remove the fix?","acceptedAnswer":{"@type":"Answer","text":"Delete X3DAudio1_7.dll from the game's folder. The fix does not change the game's files."}},{"@type":"Question","name":"What does \"public test\" mean?","acceptedAnswer":{"@type":"Answer","text":"Part of the features has been seen in the game, part has not yet. The list above is honest, and a report from your system helps to shorten it."}},{"@type":"Question","name":"I had Sui's hack installed","acceptedAnswer":{"@type":"Answer","text":"Delete BepInEx\\plugins\\SuisHack.dll: the two fixes steer the same things."}},{"@type":"Question","name":"A black screen at the first start","acceptedAnswer":{"@type":"Answer","text":"That is expected: the first start takes a few minutes while the mod loader prepares its files."}},{"@type":"Question","name":"Something went wrong","acceptedAnswer":{"@type":"Answer","text":"Start the game holding the left Shift: the fix is off for that start. To remove it, delete BepInEx\\plugins\\UltimateFIXDP2."}}]}</script>
+<script>(function(){try{var s=localStorage.getItem('lang');var uk=s?s==='uk':(navigator.language||'').toLowerCase().indexOf('uk')===0;if(uk)location.replace('uk/'+location.hash)}catch(e){}})();</script>
+<script>document.documentElement.className='js'</script>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Unbounded:wght@600;700&amp;display=swap">
+<link rel="stylesheet" href="landing.css?v=1001">
+<link rel="preload" as="image" href="screenshots/web/river-water.jpg">
 </head>
-<body data-lang="en">
-
-  <header class="top">
-    <div class="wrap top-row">
-      <a class="brand" href="#top"><img src="logo.png" alt="" width="34" height="34"><span class="brand-text"><span>UltimateFIXDP</span><span class="brand-sub">«Little Bit» · Made in Ukraine</span></span></a>
-      <nav class="nav" aria-label="Sections">
-        <a href="#game" data-i18n="h.navGame">The game</a>
-        <a href="#fixed" data-i18n="h.navFixed">What we fixed</a>
-        <a href="#multiplayer" data-i18n="h.navMp">Multiplayer</a>
-        <a href="#quests" data-i18n="h.navQuests">Quest editor</a>
-        <a href="#method" data-i18n="h.navMethod">How</a>
-        <a href="#news" data-i18n="h.navNews">Releases</a>
-        <a href="#install" data-i18n="h.navInstall">Install</a>
-        <a href="#dp2" data-i18n="h.navDp2">DP2</a>
-        <a href="analysis.html" data-i18n="nav.analysis">Analysis</a>
-      </nav>
-      <div class="top-right">
-        <div class="lang" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-set-lang="uk">UK</button>
-        </div>
-        <a class="btn btn-accent btn-small" id="download-btn-top" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest" data-i18n="h.download">Download</a>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="wrap hero">
-      <div class="hero-text">
-        <p class="eyebrow muted" data-i18n="h.heroEyebrow">Version 0.8.32 · for Steam and GOG, game version 1.01b</p>
-        <h1 data-i18n="h.heroTitle">Deadly Premonition, repaired for the PC</h1>
-        <p class="lead" data-i18n="h.heroLead">One file in the game folder that replaces four separate fixes. Stability, the resolution of your monitor, up to 180 frames a second, a proper controller layout, and every setting in a menu on F10.</p>
-        <div class="actions">
-          <a class="btn btn-accent btn-big" id="download-btn" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span data-i18n="h.heroDownload">Download the fix</span></a>
-          <a class="btn btn-line btn-big" href="#install" data-i18n="h.heroHow">How to install</a>
-        </div>
-        <a class="code-link" href="https://github.com/LittleBitUA/UltimateFIXDP" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span data-i18n="h.heroCode">Open source on GitHub</span></a>
-        <a class="code-link" href="#dp2"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><span data-i18n="h.heroDp2">New: a fix for Deadly Premonition 2, public test</span></a>
-        <p class="meta"><span data-i18n="h.heroMeta">Windows · Steam Deck and Linux through Proton · free, MIT licence</span> · <span id="download-meta">v0.8.32</span><span id="downloads-sep" hidden> · </span><span id="downloads" hidden><span id="downloads-count"></span> <span data-i18n="hero.downloads">downloads</span></span></p>
-        <p class="origin"><svg class="flag" role="img" aria-label="Flag of Ukraine" width="24" height="16" viewBox="0 0 24 16"><rect width="24" height="8" fill="#0057b7"/><rect y="8" width="24" height="8" fill="#ffd700"/></svg><span>Made in Ukraine · <span data-i18n="h.footBy">by</span> «Little Bit»</span></p>
-      </div>
-      <figure class="hero-shot">
-        <img src="bg.jpg" alt="Artwork of Deadly Premonition: the main characters under a tree" width="1341" height="1800">
-      </figure>
-    </section>
-    <section class="band" aria-label="In numbers">
-      <div class="wrap nums">
-<div class="num">
-<div class="num-value"><span class="num-from" data-i18n="h.numbers.0.from">45</span><svg aria-hidden="true" width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h31"/><path d="M26 1.5l6 5.5-6 5.5"/></svg><span data-i18n="h.numbers.0.value">180</span></div>
-<p data-i18n="h.numbers.0.label">frames a second in our test on a PC where the game sat at 45</p>
+<body data-game="dp1">
+<div id="top" style="position: relative; background: #0b0d10; color: #f2f4f6; font-family: 'Inter', system-ui, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.5">
+<nav aria-label="Main navigation" style="position: absolute; top: 0; left: 0; right: 0; z-index: 2">
+<div style="max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: 18px clamp(20px, 5vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; color: #f2f4f6; text-decoration: none"><img src="logo.png" alt="" width="40" height="40" style="width: 40px; height: 40px; border-radius: 9px"><span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 18px">UltimateFIX</span></a>
+<div class="needs-js" role="group" aria-label="The game this page shows" style="display: flex; gap: 4px; padding: 4px; border-radius: 13px; background: rgba(11, 13, 16, 0.72); border: 1px solid #4a525e">
+<button type="button" class="tab" data-pick="dp1" aria-pressed="true" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 48px; box-sizing: border-box; padding: 7px 18px; border-radius: 9px; border: 0; cursor: pointer; font-family: inherit; text-align: left"><span style="font-size: 15px; font-weight: 600; line-height: 1.2">Deadly Premonition</span><span style="font-size: 12px; line-height: 1.2; opacity: 0.86">The Director's Cut</span></button>
+<button type="button" class="tab" data-pick="dp2" aria-pressed="false" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 48px; box-sizing: border-box; padding: 7px 18px; border-radius: 9px; border: 0; cursor: pointer; font-family: inherit; text-align: left"><span style="font-size: 15px; font-weight: 600; line-height: 1.2">Deadly Premonition 2</span><span style="font-size: 12px; line-height: 1.2; opacity: 0.86">A Blessing in Disguise</span></button>
 </div>
-<div class="num">
-<div class="num-value"><span class="num-from" data-i18n="h.numbers.1.from">11.3</span><svg aria-hidden="true" width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h31"/><path d="M26 1.5l6 5.5-6 5.5"/></svg><span data-i18n="h.numbers.1.value">1.7 s</span></div>
-<p data-i18n="h.numbers.1.label">the same loading screen before and after version 0.7.18, from a player's log</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px">
+<a href="#features" data-sec="features" style="color: #f2f4f6; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 2px">Features</a>
+<a href="#shots" data-sec="shots" style="color: #f2f4f6; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 2px">Screenshots</a>
+<a href="#install" data-sec="install" style="color: #f2f4f6; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 2px">Install</a>
+<a href="#faq" data-sec="faq" style="color: #f2f4f6; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 2px">Questions</a>
+<span style="font-size: 14px; font-weight: 600; color: #f2f4f6; padding-left: 6px"><a href="uk/" data-lang-link="uk" hreflang="uk" lang="uk" style="color: #f2f4f6">UA</a> · EN</span>
 </div>
-<div class="num">
-<div class="num-value"><span data-i18n="h.numbers.2.value">28</span></div>
-<p data-i18n="h.numbers.2.label">defects taken apart on the analysis page: symptom, cause, fix, status</p>
 </div>
-<div class="num">
-<div class="num-value"><span data-i18n="h.numbers.3.value">1 file</span></div>
-<p data-i18n="h.numbers.3.label">no installer: copy it next to the game and press F10</p>
+</nav>
+<main>
+<div class="game" id="dp1" data-body="dp1">
+<header style="position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 780px; overflow: hidden">
+<img src="screenshots/web/river-water.jpg" alt="The river and the forest of Greenvale in the game" width="1920" height="1080" fetchpriority="high" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 62%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11, 13, 16, 0.66) 0, rgba(11, 13, 16, 0.66) 520px, rgba(11, 13, 16, 0) 1150px), linear-gradient(180deg, rgba(11, 13, 16, 0.88) 0%, rgba(11, 13, 16, 0.4) 24%, rgba(11, 13, 16, 0.6) 58%, #0b0d10 96%)"></div>
+<div style="position: relative; width: 100%; max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: max(150px, calc(360px - 20vw)) clamp(20px, 5vw, 72px) 0; display: flex; flex-direction: column; gap: 22px">
+<div style="align-self: flex-start; display: flex; align-items: center; gap: 10px; background: rgba(11, 13, 16, 0.7); border: 1px solid #4a525e; border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 500">
+<span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent)"></span><span>Version <span data-version="dp1">0.8.33</span> · stable · Steam and GOG</span>
 </div>
-      </div>
-    </section>
-    <section class="wrap block split" id="game">
-      <div class="split-head"><p class="eyebrow" data-i18n="h.gameEyebrow">The game</p><h2 data-i18n="h.gameTitle">A cult mystery with a broken port</h2></div>
-      <div class="split-body prose"><p data-i18n="h.gameP1">Deadly Premonition is an open-world mystery from 2010. An FBI agent arrives in the small town of Greenvale to investigate a murder, and stays for the coffee, the residents and their daily routines. It is loved for its writing and its strangeness, not for its polish.</p><p data-i18n="h.gameP2">The Director's Cut reached the PC in 2013 in poor shape: a picture locked at 720p, crashes and freezes, a game clock tied to the frame rate, no real controller options.</p><p class="strong" data-i18n="h.gameP3">UltimateFIXDP is our attempt to make that version play the way the game deserves, without changing what the game is.</p></div>
-    </section>
-    <section class="rule" id="fixed">
-      <div class="wrap block stack">
-        <div class="intro"><p class="eyebrow" data-i18n="h.fixedEyebrow">What we fixed</p><h2 data-i18n="h.fixedTitle">Six areas, one file</h2><p class="lead" data-i18n="h.fixedLead">Each group names what was wrong in the port and what the mod does about it. Every option can be switched off in the menu.</p></div>
-        <div class="groups">
-<article class="group reveal">
-<div class="group-head"><span class="mono">01</span><h3 data-i18n="h.groups.0.title">Stability</h3></div>
-<p class="was" data-i18n="h.groups.0.was">The port crashed, froze on loading screens and could lose a save.</p>
-<ul class="dots">
-<li><span data-i18n="h.groups.0.items.0">Guards for the crashes players reported, found from their crash dumps</span></li>
-<li><span data-i18n="h.groups.0.items.1">Saves written safely, with backups by date and story progress</span></li>
-<li><span data-i18n="h.groups.0.items.2">A freeze watchdog and a crash report that say where the game stood</span></li>
+<h1 style="margin: 0; max-width: 16em; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: clamp(32px, 4.6vw, 66px); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance">Deadly Premonition as it should have been</h1>
+<p style="margin: 0; max-width: 34em; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: #e3e7ec">One archive in the game's folder instead of five separate mods. Stability, up to 180 frames a second, your monitor's resolution and a full settings menu on F10.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; padding-top: 6px">
+<a class="btn" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest" data-download="dp1" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border-radius: 10px; font-size: 17px; font-weight: 600; text-decoration: none; background: var(--accent); color: #ffffff; border: 1px solid var(--accent)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 4v12"></path><path d="M6.500 11.500l5.500 5.500 5.500-5.500"></path><path d="M5 21h14"></path></svg><span>Download <span data-version="dp1">0.8.33</span></span></a>
+<a class="btn" href="https://github.com/LittleBitUA/UltimateFIXDP" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border-radius: 10px; font-size: 17px; font-weight: 600; text-decoration: none; background: rgba(11, 13, 16, 0.55); color: #f2f4f6; border: 1px solid #5a6370"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M8 16l8-8"></path><path d="M9 8h7v7"></path></svg><span>Source on GitHub</span></a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #d0d6dd">Windows, Steam Deck and Linux · game version 1.01b · free, open source (MIT)</p>
+<div class="needs-js" style="display: flex; flex-direction: column; gap: 12px; margin-top: 18px">
+<span style="font-size: 15px; font-weight: 600">The fix exists for both games. Choose yours:</span>
+<div role="group" aria-label="Choose the game" style="display: flex; flex-wrap: wrap; gap: 14px">
+<button type="button" class="tile" data-pick="dp1" aria-pressed="true" style="flex: 1 1 340px; min-width: 0; display: flex; align-items: center; gap: clamp(10px, 1.100vw, 16px); padding: 12px; border-radius: 14px; background: rgba(11, 13, 16, 0.8); color: #f2f4f6; font-family: inherit; text-align: left; cursor: pointer">
+<img src="screenshots/web/thumb-dp1.jpg" alt="" width="280" height="158" style="flex: none; width: clamp(84px, 9.200vw, 132px); height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; line-height: 1.3; color: #d0d6dd">First game · stable version <span data-version="dp1">0.8.33</span></span>
+<span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(14px, 1.150vw, 16px); line-height: 1.25">Deadly Premonition: The Director's Cut</span>
+</span>
+<span class="chip" style="flex: none; display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600"><span class="on">Chosen</span><span class="off">Open</span></span>
+</button>
+<button type="button" class="tile" data-pick="dp2" aria-pressed="false" style="flex: 1 1 340px; min-width: 0; display: flex; align-items: center; gap: clamp(10px, 1.100vw, 16px); padding: 12px; border-radius: 14px; background: rgba(11, 13, 16, 0.8); color: #f2f4f6; font-family: inherit; text-align: left; cursor: pointer">
+<img src="screenshots/web/thumb-dp2.jpg" alt="" width="280" height="158" style="flex: none; width: clamp(84px, 9.200vw, 132px); height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; line-height: 1.3; color: #d0d6dd">Second game · public test <span data-version="dp2">0.12.1</span></span>
+<span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(14px, 1.150vw, 16px); line-height: 1.25">Deadly Premonition 2: A Blessing in Disguise</span>
+</span>
+<span class="chip" style="flex: none; display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600"><span class="on">Chosen</span><span class="off">Open</span></span>
+</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 0 32px; margin-top: 18px; border-top: 1px solid rgba(242, 244, 246, 0.22)">
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 22px 0"><span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(24px, 2.25vw, 32px); line-height: 1.1">180</span><span style="font-size: 14px; line-height: 1.45; color: #b4bcc7">frames a second, with the game at its right speed</span></div>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 22px 0"><span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(24px, 2.25vw, 32px); line-height: 1.1">F10</span><span style="font-size: 14px; line-height: 1.45; color: #b4bcc7">every setting right inside the game</span></div>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 22px 0"><span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(24px, 2.25vw, 32px); line-height: 1.1">Steam and GOG</span><span style="font-size: 14px; line-height: 1.45; color: #b4bcc7">the fix recognises your version by itself</span></div>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 22px 0"><span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(24px, 2.25vw, 32px); line-height: 1.1">UA · EN</span><span style="font-size: 14px; line-height: 1.45; color: #b4bcc7">the menu in Ukrainian and English</span></div>
+</div>
+</div>
+</header>
+<section id="features" style="width: 100%; max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6.700vw, 96px) clamp(20px, 5vw, 72px) 0; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #b4bcc7"><span aria-hidden="true" style="width: 28px; height: 3px; background: var(--accent)"></span><span>Features</span></div>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(26px, 2.9vw, 42px); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance">Everything the PC version lacked</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #b4bcc7">Every fix was made after reading the game's code and comparing it with the Xbox 360 original.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: clamp(40px, 5vw, 72px)">
+<div style="display: flex; flex-wrap: wrap; flex-direction: row; align-items: center; gap: clamp(24px, 4.4vw, 64px)">
+<div style="flex: 1.35 1 440px; min-width: 0">
+<a class="zoom" href="screenshots/scene-camera-prologue.jpg" style="display: block"><img src="screenshots/web/scene-camera-prologue.jpg" alt="The game with its counter: 180 frames a second" width="1440" height="810" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 1px solid #262b33; background: #13161b"></a>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(21px, 1.95vw, 28px); line-height: 1.2">Stable and smooth</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #b4bcc7">The known crashes and freezes of the PC version are fixed. Physics, animation and timers are made ready for a high frame rate, so the game does not speed up.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5">
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>Crashes and freezes</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>Up to 180 frames a second</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>A counter of frames and frame time</span></li>
 </ul>
-</article>
-<article class="group reveal">
-<div class="group-head"><span class="mono">02</span><h3 data-i18n="h.groups.1.title">Speed and timing</h3></div>
-<p class="was" data-i18n="h.groups.1.was">The game ran its logic by the frame, so a faster PC meant a faster game.</p>
-<ul class="dots">
-<li><span data-i18n="h.groups.1.items.0">A frame limit and pacing that keep the game's clock right</span></li>
-<li><span data-i18n="h.groups.1.items.1">Loading several times shorter</span></li>
-<li><span data-i18n="h.groups.1.items.2">Counters and timers that stood still above 120 frames a second</span></li>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; flex-direction: row-reverse; align-items: center; gap: clamp(24px, 4.4vw, 64px)">
+<div style="flex: 1.35 1 440px; min-width: 0">
+<a class="zoom" href="screenshots/menu-graphics.jpg" style="display: block"><img src="screenshots/web/menu-graphics.jpg" alt="The graphics section of the menu" width="1440" height="810" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 1px solid #262b33; background: #13161b"></a>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(21px, 1.95vw, 28px); line-height: 1.2">A picture for your monitor</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #b4bcc7">Any resolution, a borderless window with instant Alt+Tab, sharp distant textures without shimmer.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5">
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>Your monitor's resolution, a borderless window</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>HBAO, SMAA, sharpening</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>The look and the scene cameras of the Xbox 360</span></li>
 </ul>
-</article>
-<article class="group reveal">
-<div class="group-head"><span class="mono">03</span><h3 data-i18n="h.groups.2.title">Picture</h3></div>
-<p class="was" data-i18n="h.groups.2.was">Locked to 1280×720, with shimmering textures and hard shadow edges.</p>
-<ul class="dots">
-<li><span data-i18n="h.groups.2.items.0">The resolution of your monitor, with a sharp interface and text</span></li>
-<li><span data-i18n="h.groups.2.items.1">Anti-aliasing, ambient occlusion, sharper far textures and shadows</span></li>
-<li><span data-i18n="h.groups.2.items.2">An optional look of the Xbox 360 version, taken from the console's own shader</span></li>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; flex-direction: row; align-items: center; gap: clamp(24px, 4.4vw, 64px)">
+<div style="flex: 1.35 1 440px; min-width: 0">
+<a class="zoom" href="screenshots/menu-controls.jpg" style="display: block"><img src="screenshots/web/menu-controls.jpg" alt="The Controls section of the menu" width="1440" height="810" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 1px solid #262b33; background: #13161b"></a>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(21px, 1.95vw, 28px); line-height: 1.2">Controls that listen</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #b4bcc7">The game switches between keyboard and gamepad by itself, and the layout can be tuned to your taste.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5">
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>Xbox, DualSense and DualShock gamepads</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>Aim on L2, fire on R2</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>Vibration and stick settings</span></li>
 </ul>
-</article>
-<article class="group reveal">
-<div class="group-head"><span class="mono">04</span><h3 data-i18n="h.groups.3.title">Controller</h3></div>
-<p class="was" data-i18n="h.groups.3.was">One fixed layout, no vibration, a DualSense only through other tools.</p>
-<ul class="dots">
-<li><span data-i18n="h.groups.3.items.0">Aim and fire on the triggers, gas and brake behind the wheel</span></li>
-<li><span data-i18n="h.groups.3.items.1">DualSense read directly: adaptive triggers and haptics</span></li>
-<li><span data-i18n="h.groups.3.items.2">Stick response of the console version, quick turn, sidestep</span></li>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; flex-direction: row-reverse; align-items: center; gap: clamp(24px, 4.4vw, 64px)">
+<div style="flex: 1.35 1 440px; min-width: 0">
+<a class="zoom" href="screenshots/menu-world.jpg" style="display: block"><img src="screenshots/web/menu-world.jpg" alt="The Game and world section of the menu" width="1440" height="810" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 1px solid #262b33; background: #13161b"></a>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(21px, 1.95vw, 28px); line-height: 1.2">A world that does not vanish round the corner</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #b4bcc7">The draw distance of buildings, objects and models is set with sliders, and the change shows at once.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5">
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>Draw distance</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>Detail of distant models</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>Difficulty, combat and the map</span></li>
 </ul>
-</article>
-<article class="group reveal">
-<div class="group-head"><span class="mono">05</span><h3 data-i18n="h.groups.4.title">World and camera</h3></div>
-<p class="was" data-i18n="h.groups.4.was">Things the console version had and the port lost.</p>
-<ul class="dots">
-<li><span data-i18n="h.groups.4.items.0">The fixed scene cameras of the Xbox 360 version</span></li>
-<li><span data-i18n="h.groups.4.items.1">Street lamp light seen from twice as far</span></li>
-<li><span data-i18n="h.groups.4.items.2">Day and night lighting inside buildings</span></li>
+</div>
+</div>
+</div>
+</section>
+<section style="width: 100%; max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6.700vw, 96px) clamp(20px, 5vw, 72px) 0; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #b4bcc7"><span aria-hidden="true" style="width: 28px; height: 3px; background: var(--accent)"></span><span>And more</span></div>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(26px, 2.9vw, 42px); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance">More than fixes</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
+<div style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="display: flex; color: var(--accent-text)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.500"></circle></svg></span></div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3">Photo mode</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bcc7">A free camera, tilt and field of view for a shot of your own from Greenvale.</p>
+</div>
+<div style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="display: flex; color: var(--accent-text)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg></span></div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3">Mod manager</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bcc7">Every folder in UltimateFix\mods becomes a mod: translations, textures, game files. Texture mods switch on and off without restarting the game, and nothing is written into the game's files.</p>
+</div>
+<div style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="display: flex; color: var(--accent-text)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="9" cy="8" r="3.500"></circle><path d="M2.500 20c.600-3.600 3.200-5.500 6.500-5.500s5.900 1.900 6.500 5.500"></path><circle cx="17.500" cy="9" r="2.500"></circle><path d="M18 14.500c2.200.300 3.500 1.700 3.800 4"></path></svg></span><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #b4bcc7; border: 1px solid #262b33; border-radius: 999px; padding: 3px 10px">experimental</span></div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3">Multiplayer for two</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bcc7">Each plays in their own game and sees the other player nearby: in their suit and at the wheel of their car.</p>
+</div>
+<div style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="display: flex; color: var(--accent-text)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19z"></path><path d="M14 6.500l3.500 3.500"></path></svg></span></div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3">Quest editor</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bcc7">Your own quests as data files, with no third-party code.</p>
+</div>
+<div style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="display: flex; color: var(--accent-text)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M10 9.500v5l4.500-2.500z"></path></svg></span><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #b4bcc7; border: 1px solid #262b33; border-radius: 999px; padding: 3px 10px">experimental</span></div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3">Scene cameras of the Xbox 360</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bcc7">Scenes get back the camera angles of the console version.</p>
+</div>
+<div style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="display: flex; color: var(--accent-text)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M9 21h6"></path><path d="M12 17v4"></path></svg></span></div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3">Steam Deck and Linux</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bcc7">Works through Proton just as on Windows.</p>
+</div>
+</div>
+</section>
+<section id="shots" style="width: 100%; max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6.700vw, 96px) clamp(20px, 5vw, 72px) 0; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #b4bcc7"><span aria-hidden="true" style="width: 28px; height: 3px; background: var(--accent)"></span><span>Screenshots</span></div>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(26px, 2.9vw, 42px); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance">How it looks in the game</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a class="zoom" href="photo-emily.jpg" style="display: block"><img src="screenshots/web/photo-emily.jpg" alt="A shot from the photo mode" width="1440" height="810" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 1px solid #262b33; background: #13161b"></a><figcaption style="font-size: 14px; color: #b4bcc7">Photo mode: a shot taken in the game</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a class="zoom" href="screenshots/river-water.jpg" style="display: block"><img src="screenshots/web/river-water.jpg" alt="The river and the forest in the game" width="1440" height="810" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 1px solid #262b33; background: #13161b"></a><figcaption style="font-size: 14px; color: #b4bcc7">Water and the distant forest</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a class="zoom" href="screenshots/menu-fixes.jpg" style="display: block"><img src="screenshots/web/menu-fixes.jpg" alt="The Fixes section of the menu" width="1440" height="810" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 1px solid #262b33; background: #13161b"></a><figcaption style="font-size: 14px; color: #b4bcc7">The Fixes section of the F10 menu</figcaption></figure>
+</div>
+</section>
+<section id="install" style="width: 100%; max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6.700vw, 96px) clamp(20px, 5vw, 72px) 0; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #b4bcc7"><span aria-hidden="true" style="width: 28px; height: 3px; background: var(--accent)"></span><span>Install</span></div>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(26px, 2.9vw, 42px); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance">A minute, and you can play</h2>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px">
+<li style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 15px; color: var(--accent-text)">01</span>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600">Download</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bcc7">Take the newest UltimateFIXDP archive and make a copy of <code style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; background: #1c2027; border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere">savedata\dp.sav</code>.</p>
+</li>
+<li style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 15px; color: var(--accent-text)">02</span>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600">Copy</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bcc7">Put <code style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; background: #1c2027; border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere">X3DAudio1_7.dll</code> and the <code style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; background: #1c2027; border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere">UltimateFix</code> folder next to <code style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; background: #1c2027; border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere">DP.exe</code>.</p>
+</li>
+<li style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 15px; color: var(--accent-text)">03</span>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600">Play</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bcc7">Start the game as usual and press F10: every setting is there.</p>
+</li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px"><a class="btn" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest" data-download="dp1" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border-radius: 10px; font-size: 17px; font-weight: 600; text-decoration: none; background: var(--accent); color: #ffffff; border: 1px solid var(--accent)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 4v12"></path><path d="M6.500 11.500l5.500 5.500 5.500-5.500"></path><path d="M5 21h14"></path></svg><span>Download <span data-version="dp1">0.8.33</span></span></a><span style="font-size: 15px; color: #b4bcc7; max-width: 40em">For DualSense, turn Steam Input off for the game.</span></div>
+</section>
+<section id="faq" style="width: 100%; max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6.700vw, 96px) clamp(20px, 5vw, 72px) 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #b4bcc7"><span aria-hidden="true" style="width: 28px; height: 3px; background: var(--accent)"></span><span>Questions</span></div>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(26px, 2.9vw, 42px); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance">The main things in brief</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 20px">
+<div style="border-top: 1px solid #262b33; padding: 22px 0 6px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.35">Which version of the game do I need?</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #b4bcc7">1.01b from Steam or GOG. The fix recognises which one you have.</p>
+</div>
+<div style="border-top: 1px solid #262b33; padding: 22px 0 6px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.35">Do I need DPfix or other fixes?</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #b4bcc7">No. Do not combine it with DPfix or DPStabilityFix: UltimateFIXDP replaces them.</p>
+</div>
+<div style="border-top: 1px solid #262b33; padding: 22px 0 6px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.35">What happens to my saves?</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #b4bcc7">They stay yours and keep working. Before the first start, make a copy of <code style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; background: #1c2027; border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere">savedata\dp.sav</code>.</p>
+</div>
+<div style="border-top: 1px solid #262b33; padding: 22px 0 6px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.35">How do I remove the fix?</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #b4bcc7">Delete <code style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; background: #1c2027; border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere">X3DAudio1_7.dll</code> from the game's folder. The fix does not change the game's files.</p>
+</div>
+</div>
+</section>
+<section class="needs-js" style="width: 100%; max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6.700vw, 96px) clamp(20px, 5vw, 72px) 0">
+<div style="background: #13161b; border: 1px solid #262b33; border-radius: 18px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: stretch">
+<img src="screenshots/web/dp2-menu-hub.jpg" alt="The menu of Deadly Premonition 2 with the UltimateFIX section" width="1440" height="810" loading="lazy" decoding="async" style="flex: 1 1 360px; min-width: 0; width: 100%; height: auto; max-height: 300px; object-fit: cover; display: block">
+<div style="flex: 1.200 1 380px; min-width: 0; box-sizing: border-box; padding: clamp(24px, 3.300vw, 48px); display: flex; flex-direction: column; justify-content: center; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #b4bcc7"><span aria-hidden="true" style="width: 28px; height: 3px; background: var(--accent)"></span><span>One project, both games</span></div>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(22px, 2.100vw, 30px); line-height: 1.2">There is a fix for Deadly Premonition 2 too</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #b4bcc7">Keyboard and mouse, display settings, world fixes. A public test, version <span data-version="dp2">0.12.1</span>.</p>
+<button type="button" class="btn" data-pick="dp2" data-go="top" style="align-self: flex-start; min-height: 50px; padding: 0 24px; border-radius: 10px; border: 1px solid #5a6370; background: transparent; color: #f2f4f6; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Show the second game</button>
+</div>
+</div>
+</section>
+</div>
+<div class="game" id="dp2" data-body="dp2">
+<header style="position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 780px; overflow: hidden">
+<img src="screenshots/web/dp2-keyboard-prompts.jpg" alt="Playing from the keyboard: the prompt shows your key" width="1920" height="1080" loading="lazy" style="position: absolute; left: 0; top: -16%; width: 100%; height: 116%; object-fit: cover; object-position: center">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11, 13, 16, 0.66) 0, rgba(11, 13, 16, 0.66) 520px, rgba(11, 13, 16, 0) 1150px), linear-gradient(180deg, rgba(11, 13, 16, 0.88) 0%, rgba(11, 13, 16, 0.4) 24%, rgba(11, 13, 16, 0.6) 58%, #0b0d10 96%)"></div>
+<div style="position: relative; width: 100%; max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: max(150px, calc(360px - 20vw)) clamp(20px, 5vw, 72px) 0; display: flex; flex-direction: column; gap: 22px">
+<div style="align-self: flex-start; display: flex; align-items: center; gap: 10px; background: rgba(11, 13, 16, 0.7); border: 1px solid #4a525e; border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 500">
+<span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent)"></span><span>Version <span data-version="dp2">0.12.1</span> · public test · Steam</span>
+</div>
+<h1 style="margin: 0; max-width: 16em; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: clamp(32px, 4.6vw, 66px); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance">Deadly Premonition 2 with keyboard and mouse</h1>
+<p style="margin: 0; max-width: 34em; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: #e3e7ec">One archive extracted into the game's folder. Keyboard controls, resolution and a frame limit, world fixes, and every setting lives in the game's own menu.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; padding-top: 6px">
+<a class="btn" href="https://github.com/LittleBitUA/UltimateFIXDP2/releases/latest" data-download="dp2" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border-radius: 10px; font-size: 17px; font-weight: 600; text-decoration: none; background: var(--accent); color: #ffffff; border: 1px solid var(--accent)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 4v12"></path><path d="M6.500 11.500l5.500 5.500 5.500-5.500"></path><path d="M5 21h14"></path></svg><span>Download <span data-version="dp2">0.12.1</span></span></a>
+<a class="btn" href="https://github.com/LittleBitUA/UltimateFIXDP2" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border-radius: 10px; font-size: 17px; font-weight: 600; text-decoration: none; background: rgba(11, 13, 16, 0.55); color: #f2f4f6; border: 1px solid #5a6370"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M8 16l8-8"></path><path d="M9 8h7v7"></path></svg><span>Source on GitHub</span></a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #d0d6dd">Windows, Steam · free · the fix does not change the game's files</p>
+<div class="needs-js" style="display: flex; flex-direction: column; gap: 12px; margin-top: 18px">
+<span style="font-size: 15px; font-weight: 600">The fix exists for both games. Choose yours:</span>
+<div role="group" aria-label="Choose the game" style="display: flex; flex-wrap: wrap; gap: 14px">
+<button type="button" class="tile" data-pick="dp1" aria-pressed="true" style="flex: 1 1 340px; min-width: 0; display: flex; align-items: center; gap: clamp(10px, 1.100vw, 16px); padding: 12px; border-radius: 14px; background: rgba(11, 13, 16, 0.8); color: #f2f4f6; font-family: inherit; text-align: left; cursor: pointer">
+<img src="screenshots/web/thumb-dp1.jpg" alt="" width="280" height="158" style="flex: none; width: clamp(84px, 9.200vw, 132px); height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; line-height: 1.3; color: #d0d6dd">First game · stable version <span data-version="dp1">0.8.33</span></span>
+<span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(14px, 1.150vw, 16px); line-height: 1.25">Deadly Premonition: The Director's Cut</span>
+</span>
+<span class="chip" style="flex: none; display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600"><span class="on">Chosen</span><span class="off">Open</span></span>
+</button>
+<button type="button" class="tile" data-pick="dp2" aria-pressed="false" style="flex: 1 1 340px; min-width: 0; display: flex; align-items: center; gap: clamp(10px, 1.100vw, 16px); padding: 12px; border-radius: 14px; background: rgba(11, 13, 16, 0.8); color: #f2f4f6; font-family: inherit; text-align: left; cursor: pointer">
+<img src="screenshots/web/thumb-dp2.jpg" alt="" width="280" height="158" style="flex: none; width: clamp(84px, 9.200vw, 132px); height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; line-height: 1.3; color: #d0d6dd">Second game · public test <span data-version="dp2">0.12.1</span></span>
+<span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(14px, 1.150vw, 16px); line-height: 1.25">Deadly Premonition 2: A Blessing in Disguise</span>
+</span>
+<span class="chip" style="flex: none; display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600"><span class="on">Chosen</span><span class="off">Open</span></span>
+</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 0 32px; margin-top: 18px; border-top: 1px solid rgba(242, 244, 246, 0.22)">
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 22px 0"><span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(24px, 2.25vw, 32px); line-height: 1.1">WASD</span><span style="font-size: 14px; line-height: 1.45; color: #b4bcc7">keyboard and mouse without a gamepad</span></div>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 22px 0"><span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(24px, 2.25vw, 32px); line-height: 1.1">F4</span><span style="font-size: 14px; line-height: 1.45; color: #b4bcc7">photo mode with a free camera</span></div>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 22px 0"><span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(24px, 2.25vw, 32px); line-height: 1.1">F8</span><span style="font-size: 14px; line-height: 1.45; color: #b4bcc7">compare the picture with the original</span></div>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 22px 0"><span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(24px, 2.25vw, 32px); line-height: 1.1">UA · EN</span><span style="font-size: 14px; line-height: 1.45; color: #b4bcc7">the fix's texts in two languages</span></div>
+</div>
+</div>
+</header>
+<section id="dp2-features" style="width: 100%; max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6.700vw, 96px) clamp(20px, 5vw, 72px) 0; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #b4bcc7"><span aria-hidden="true" style="width: 28px; height: 3px; background: var(--accent)"></span><span>Features</span></div>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(26px, 2.9vw, 42px); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance">Four areas, one archive</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #b4bcc7">Everything is switched on in the game's own settings menu. Cheats and experimental parts are off by default.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: clamp(40px, 5vw, 72px)">
+<div style="display: flex; flex-wrap: wrap; flex-direction: row; align-items: center; gap: clamp(24px, 4.4vw, 64px)">
+<div style="flex: 1.35 1 440px; min-width: 0">
+<a class="zoom" href="screenshots/dp2-menu-hub.jpg" style="display: block"><img src="screenshots/web/dp2-menu-hub.jpg" alt="The UltimateFIX diamond in the game's settings" width="1440" height="810" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 1px solid #262b33; background: #13161b"></a>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(21px, 1.95vw, 28px); line-height: 1.2">Settings in the game's own menu</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #b4bcc7">The fix adds a section of its own to the game's settings: six pages of native rows, with no separate windows.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5">
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>Six sections in the game's menu</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>Presets of settings</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>An update check that downloads nothing by itself</span></li>
 </ul>
-</article>
-<article class="group reveal">
-<div class="group-head"><span class="mono">06</span><h3 data-i18n="h.groups.5.title">Tools</h3></div>
-<p class="was" data-i18n="h.groups.5.was">Nothing for players who want more than the game shipped with.</p>
-<ul class="dots">
-<li><span data-i18n="h.groups.5.items.0">A photo mode with free camera, filters and poses</span></li>
-<li><span data-i18n="h.groups.5.items.1">A mod library: translations, textures, game files, nothing written into the game's archives</span></li>
-<li><span data-i18n="h.groups.5.items.2">A panel on F10 with a search and a description under every setting</span></li>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; flex-direction: row-reverse; align-items: center; gap: clamp(24px, 4.4vw, 64px)">
+<div style="flex: 1.35 1 440px; min-width: 0">
+<a class="zoom" href="screenshots/dp2-menu-screen.jpg" style="display: block"><img src="screenshots/web/dp2-menu-screen.jpg" alt="The Display and graphics section in the game" width="1440" height="810" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 1px solid #262b33; background: #13161b"></a>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(21px, 1.95vw, 28px); line-height: 1.2">Display and graphics</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #b4bcc7">The port gives almost no picture settings. Now they are there.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5">
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>Resolution and window mode with a confirmation</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>Frame limit, V-Sync, field of view</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="display: flex; color: var(--accent-text); margin-top: 3px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></span><span>Anti-aliasing, shadows, filtering, reflections</span></li>
 </ul>
-</article>
-        </div>
-      </div>
-    </section>
-    <section class="wrap shots" aria-label="Screenshots">
-      <figure class="reveal"><a class="zoom" href="screenshots/scene-camera-prologue.jpg"><img src="screenshots/scene-camera-prologue.jpg" alt="The forest path of the prologue seen from a fixed camera above" width="1920" height="1080" loading="lazy"></a><figcaption><strong data-i18n="h.shot1Title">The console's scene cameras.</strong> <span data-i18n="h.shot1Text">The port dropped the fixed views the Xbox 360 version uses in some places. They are back.</span></figcaption></figure>
-      <figure class="reveal"><a class="zoom" href="screenshots/river-water.jpg"><img src="screenshots/river-water.jpg" alt="A river in the game with waves and reflections" width="1920" height="1080" loading="lazy"></a><figcaption><strong data-i18n="h.shot2Title">River water.</strong> <span data-i18n="h.shot2Text">The port draws it flat blue. The mod applies the wave map the game ships but never uses.</span></figcaption></figure>
-    </section>
-    <section class="rule" id="more">
-      <div class="wrap block stack wide-gap">
-        <div class="intro"><p class="eyebrow" data-i18n="h.moreEyebrow">More than a fix</p><h2 data-i18n="h.moreTitle">Play together, write your own cases</h2><p class="lead" data-i18n="h.moreLead">Three things the game never had. They add to it and change nothing of its story.</p></div>
-
-        <article class="feature" id="multiplayer">
-          <div class="feature-text">
-            <span class="tag" data-i18n="h.mpTag">Multiplayer · experimental</span><h3 class="h-feature" data-i18n="h.mpTitle">Greenvale for two</h3><p class="lead-s" data-i18n="h.mpLead">Each of you plays your own game with your own story, and sees the other as a second York: with a name over his head, in his suit, with his weapon in hand and at the wheel of his car.</p>
-            <ul class="dots">
-<li><span data-i18n="h.mpItems.0">Your own server, joining by address, or a list of the servers on your network</span></li>
-<li><span data-i18n="h.mpItems.1">Chat on the T key with commands, and the other player's mark on the pause map</span></li>
-<li><span data-i18n="h.mpItems.2">Aiming, muzzle flash and the sound of shots; they hurt nobody</span></li>
-            </ul>
-            <p class="note" data-i18n="h.mpNote">A first version: two players, no shared cars, enemies or time. Between two computers it is still being tested by players.</p>
-          </div>
-          <div class="panel reveal" aria-hidden="true">
-            <div class="panel-status"><span class="live"></span><span data-i18n="h.mpStatus">In a game with Emily (192.168.1.24). Chat: the T key.</span></div>
-            <div class="panel-two">
-              <div class="field"><span class="mono up" data-i18n="h.mpName">Your name</span><span class="box">York</span></div>
-              <div class="field"><span class="mono up" data-i18n="h.mpServer">Server name</span><span class="box">Greenvale</span></div>
-            </div>
-            <div class="field"><span class="mono up" data-i18n="h.mpList">Servers</span>
-              <div class="row"><span>Greenvale</span><span class="dim" data-i18n="h.mpFull">2 of 2</span></div>
-              <div class="row"><span>A&amp;G Diner</span><span class="dim" data-i18n="h.mpFree">1 of 2</span></div>
-            </div>
-            <div class="chat"><span data-i18n="h.mpChat1">Emily: meet me at the diner</span><span data-i18n="h.mpChat2">York: on my way</span></div>
-          </div>
-        </article>
-
-        <article class="feature flip" id="quests">
-          <div class="panel reveal" aria-hidden="true">
-<div class="qb"><div class="qb-card"><span class="mono up" data-i18n="h.qBlocks.0.kind">Talk · choice</span><span class="qb-text" data-i18n="h.qBlocks.0.text">A resident asks for help</span><span class="qb-sub" data-i18n="h.qBlocks.0.sub">Yes → step 2 · No → the quest ends</span></div><span class="qb-link"></span></div>
-<div class="qb"><div class="qb-card"><span class="mono up" data-i18n="h.qBlocks.1.kind">Reach a place</span><span class="qb-text" data-i18n="h.qBlocks.1.text">The lumber mill, 10 m</span><span class="qb-sub" data-i18n="h.qBlocks.1.sub">The hour set to 22:00, rain</span></div><span class="qb-link"></span></div>
-<div class="qb"><div class="qb-card"><span class="mono up" data-i18n="h.qBlocks.2.kind">Wait for an hour</span><span class="qb-text" data-i18n="h.qBlocks.2.text">Until 6:00</span></div><span class="qb-link"></span></div>
-<div class="qb"><div class="qb-card"><span class="mono up" data-i18n="h.qBlocks.3.kind">Line</span><span class="qb-text" data-i18n="h.qBlocks.3.text">Thanks and a reward</span><span class="qb-sub" data-i18n="h.qBlocks.3.sub">An item and money</span></div></div>
-          </div>
-          <div class="feature-text">
-            <span class="tag" data-i18n="h.qTag">Quest editor · DPQuest Studio</span><h3 class="h-feature" data-i18n="h.qTitle">Your own cases in Greenvale</h3><p class="lead-s" data-i18n="h.qLead">A separate program that comes with the mod. A quest is a chain of blocks on a canvas, placed on the game's own map of the town, and one button runs it in the game.</p>
-            <ul class="dots">
-<li><span data-i18n="h.qItems.0">Steps: a talk with a choice of two answers, a single line, reaching a place, waiting for an hour</span></li>
-<li><span data-i18n="h.qItems.1">Up to 16 steps with branches: each answer can lead to its own step</span></li>
-<li><span data-i18n="h.qItems.2">A step can set the hour and the weather, move York, bring a car, and reward with an item or money</span></li>
-<li><span data-i18n="h.qItems.3">Quests are .dpquest files with data only: they can be shared and shipped inside a mod</span></li>
-            </ul>
-            <p class="note" data-i18n="h.qNote">Progress is kept in a file of the mod, never in the game's save.</p>
-          </div>
-        </article>
-
-        <article class="feature" id="photo">
-          <div class="feature-text">
-            <span class="tag" data-i18n="h.phTag">Photo mode</span><h3 class="h-feature" data-i18n="h.phTitle">A camera of your own</h3><p class="lead-s" data-i18n="h.phLead">Stop the game at any moment and take the picture you want. The one beside this text was made this way.</p>
-            <ul class="dots">
-<li><span data-i18n="h.phItems.0">A free camera, filters and your own presets</span></li>
-<li><span data-i18n="h.phItems.1">York and a placed character can be posed and dragged with the mouse</span></li>
-<li><span data-i18n="h.phItems.2">Works from a gamepad</span></li>
-            </ul>
-          </div>
-          <figure class="feature-shot reveal"><a class="zoom" href="photo-emily.jpg"><img src="photo-emily.jpg" alt="A character of the game photographed in the mod's photo mode" width="1920" height="1080" loading="lazy"></a></figure>
-        </article>
-      </div>
-    </section>
-    <section class="rule" id="dp2">
-      <div class="wrap block split">
-        <div class="split-head"><p class="eyebrow" data-i18n="h.dp2Eyebrow">The second game · public test</p><h2 data-i18n="h.dp2Title">Deadly Premonition 2 has a fix of its own</h2><p class="lead-s" data-i18n="h.dp2Lead">UltimateFIXDP2 is the same idea for A Blessing in Disguise: one archive extracted into the game's folder, and every setting in the game's own Settings menu.</p>
-          <div class="actions"><a class="btn btn-accent" href="https://github.com/LittleBitUA/UltimateFIXDP2/releases/latest" target="_blank" rel="noopener" data-i18n="h.dp2Download">Download the test version</a><a class="btn btn-line" href="https://github.com/LittleBitUA/UltimateFIXDP2" target="_blank" rel="noopener" data-i18n="h.dp2Page">Its page on GitHub</a></div>
-        </div>
-        <div class="split-body stack-s">
-          <ul class="dots">
-<li><span data-i18n="h.dp2Items.0">Keyboard and mouse without a gamepad, key rebinding, and the keys you press shown in the game's prompts</span></li>
-<li><span data-i18n="h.dp2Items.1">Gamepad vibration, stick tuning, DualSense with adaptive triggers</span></li>
-<li><span data-i18n="h.dp2Items.2">Resolution and window mode, frame limit, anti-aliasing, shadows, reflections, detail distance</span></li>
-<li><span data-i18n="h.dp2Items.3">World fixes: building shadows, power lines, passers-by detail, lamp shadows, corrected terrain</span></li>
-<li><span data-i18n="h.dp2Items.4">Photo mode, cheats that are off by default, custom quests with an editor, data-only mods</span></li>
-          </ul>
-          <p class="note" data-i18n="h.dp2Status">Version 0.12.1 is a public test. Part of it has been seen working in the game; what is new in 0.12, Steam Deck and AMD graphics cards have not. Its page on GitHub lists which is which.</p>
-          <p class="note"><span data-i18n="h.dp2Help">We need testers. Play for 10–20 minutes, then open Settings → UltimateFIX → Saves and updates → "Report for a bug" in the game and send us the file it writes; personal data is already removed from it. "Everything works on my system" is a useful report too.</span> <a href="https://github.com/LittleBitUA/UltimateFIXDP2/issues/new" target="_blank" rel="noopener" data-i18n="h.dp2Report">Send a report</a></p>
-          <p class="note"><span data-i18n="h.dp2Credits">It began from Sui's hack by Sui, the first fix for this game: his corrected terrain files are shipped unchanged, under his licence. The mod loader is BepInEx.</span> <a href="https://github.com/LittleBitUA/UltimateFIXDP2/blob/main/CREDITS.md" target="_blank" rel="noopener" data-i18n="h.dp2CreditsLink">All authors and licences</a></p>
-        </div>
-      </div>
-    </section>
-    <section class="tint rule" id="method">
-      <div class="wrap block split">
-        <div class="split-head"><p class="eyebrow" data-i18n="h.methodEyebrow">How we fix it</p><h2 data-i18n="h.methodTitle">Read the code, change as little as possible, say what is unproven</h2><p class="lead-s" data-i18n="h.methodLead">There is no source code for the game. Every fix starts from the game's own machine code and ends with a note on whether it has been seen working.</p><a class="btn btn-line" href="analysis.html" data-i18n="h.methodLink">Read the analysis</a></div>
-        <ol class="split-body steps">
-<li class="reveal"><span class="mono">01</span><div><h3 data-i18n="h.steps.0.title">Find the cause in the game's code</h3><p data-i18n="h.steps.0.text">The executable is disassembled and the faulty function is read until the cause is clear. A symptom alone is never patched.</p></div></li>
-<li class="reveal"><span class="mono">02</span><div><h3 data-i18n="h.steps.1.title">Compare with the Xbox 360 version</h3><p data-i18n="h.steps.1.text">Where the port differs from the console, the console's code shows what the game was meant to do. The scene cameras, lamp light and the final colour shader came from there.</p></div></li>
-<li class="reveal"><span class="mono">03</span><div><h3 data-i18n="h.steps.2.title">Change memory, not files</h3><p data-i18n="h.steps.2.text">The mod loads next to the game and patches it in memory. Before each change it checks that the bytes are the ones it expects; on an unknown build it does nothing.</p></div></li>
-<li class="reveal"><span class="mono">04</span><div><h3 data-i18n="h.steps.3.title">Learn from players' logs</h3><p data-i18n="h.steps.3.text">The mod writes a log and, after a crash or a freeze, a small dump. Most of the crash guards were found from files players attached to their reports.</p></div></li>
-<li class="reveal"><span class="mono">05</span><div><h3 data-i18n="h.steps.4.title">Mark what is not confirmed</h3><p data-i18n="h.steps.4.text">Features nobody has seen working yet are off by default and sit on an Experimental tab. Release notes say plainly what was checked in the game and what was not.</p></div></li>
-        </ol>
-      </div>
-    </section>
-    <section class="wrap block stack" id="news">
-      <div class="head-row"><div class="intro"><p class="eyebrow" data-i18n="h.newsEyebrow">Releases</p><h2 data-i18n="h.newsTitle">The last three versions</h2></div><a href="https://github.com/LittleBitUA/UltimateFIXDP/releases" data-i18n="h.newsAll">All versions on GitHub</a></div>
-      <div class="cards">
-<article class="card reveal">
-<div class="card-top"><span class="ver">0.8.32</span><span class="pill" data-i18n="h.newsLatest">latest</span></div>
-<h3 data-i18n="h.releases.0.title">The Xbox 360 camera, and fixes found by comparing the two versions.</h3>
-<ul class="dots dim-dots">
-<li><span data-i18n="h.releases.0.items.0">The fixed scene cameras of the Xbox 360, confirmed in the game</span></li>
-<li><span data-i18n="h.releases.0.items.1">Street lamp light from twice as far, confirmed by a player</span></li>
-<li><span data-i18n="h.releases.0.items.2">The Xbox 360 look corrected against the console's own shader (not checked yet)</span></li>
-<li><span data-i18n="h.releases.0.items.3">Fire on R2 while aiming with L2 on more gamepads; no light blue hair and road markings (not checked yet)</span></li>
-<li><span data-i18n="h.releases.0.items.4">An Experimental tab: six more fixes wait for testers</span></li>
-</ul>
-</article>
-<article class="card reveal">
-<div class="card-top"><span class="ver">0.8.0</span></div>
-<h3 data-i18n="h.releases.1.title">A new settings panel and tools for players and mod authors.</h3>
-<ul class="dots dim-dots">
-<li><span data-i18n="h.releases.1.items.0">The new F10 panel: sections, ready presets, a search, a description under every setting</span></li>
-<li><span data-i18n="h.releases.1.items.1">Interface languages as files anyone can add</span></li>
-<li><span data-i18n="h.releases.1.items.2">A mod library with covers and updates from GitHub; only game files are accepted</span></li>
-<li><span data-i18n="h.releases.1.items.3">DPQuest Studio: a separate program for making quests, with the game's map</span></li>
-<li><span data-i18n="h.releases.1.items.4">Before / after view, photo mode from a gamepad, characters dragged with the mouse</span></li>
-</ul>
-</article>
-<article class="card reveal">
-<div class="card-top"><span class="ver">0.7.22</span></div>
-<h3 data-i18n="h.releases.2.title">The GOG version of the game.</h3>
-<ul class="dots dim-dots">
-<li><span data-i18n="h.releases.2.items.0">One DLL for Steam and GOG (not played through on GOG yet)</span></li>
-<li><span data-i18n="h.releases.2.items.1">Experimental: the storeroom seen from above</span></li>
-</ul>
-</article>
-      </div>
-    </section>
-    <section class="rule" id="install">
-      <div class="wrap block split">
-        <div class="split-head"><p class="eyebrow" data-i18n="h.installEyebrow">Install</p><h2 data-i18n="h.installTitle">A minute, no installer</h2><p class="lead-s" data-i18n="h.installLead">The mod is one DLL and one folder, the same download for Windows, Steam Deck and Linux. To remove it, delete them.</p><a class="btn btn-accent" id="download-btn-2" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest" data-i18n="h.heroDownload">Download the fix</a></div>
-        <div class="split-body stack-s">
-          <ol class="install">
-<li><span class="step-n">1</span><p data-i18n="h.win.0.text">Back up savedata\dp.sav in the game's folder.</p></li>
-<li><span class="step-n">2</span><p data-i18n="h.win.1.text">Download the latest UltimateFIXDP zip.</p></li>
-<li><span class="step-n">3</span><p data-i18n="h.win.2.text">Copy X3DAudio1_7.dll and the UltimateFix folder next to DP.exe.</p></li>
-<li><span class="step-n">4</span><p data-i18n="h.win.3.text">Start the game and press F10.</p></li>
-          </ol>
-          <p class="note" data-i18n="h.winNote">Do not combine it with DPfix, ZachFix or DPStabilityFix: the mod replaces them. For a DualSense, turn Steam Input off for the game. F9 in the menu updates the mod.</p>
-          <div class="proton">
-            <h3 data-i18n="h.protonTitle">On Steam Deck and Linux: the same files, two settings more</h3>
-            <p data-i18n="h.protonLaunch">Proton has its own copy of the file the mod uses, so tell it to load the mod's. In Steam: Properties → General → Launch Options.</p>
-            <code>WINEDLLOVERRIDES="x3daudio1_7=n,b" %command%</code>
-            <p data-i18n="h.protonGe">And pick GE-Proton under Properties → Compatibility: with Valve's Proton the game's videos do not play. On a Deck, bind a back button to F10 for the menu.</p>
-            <p class="small" data-i18n="h.protonNote">Players report that it works; the author tests on Windows only. If the menu does not open, look for UltimateFix/ufx.log in the game's folder: no such file means the mod was not loaded.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="rule" id="faq">
-      <div class="wrap block split">
-        <div class="split-head"><p class="eyebrow" data-i18n="faq.eyebrow">QUESTIONS</p><h2 data-i18n="faq.title">Before you ask</h2>
-          <div class="keys-list">
-<div class="key-row"><span class="keys"><kbd>F10</kbd></span><span class="key-what" data-i18n="k.f10">Settings menu</span></div>
-<div class="key-row"><span class="keys"><kbd>F7</kbd></span><span class="key-what" data-i18n="k.f7">Waypoint on the map or in the world</span></div>
-<div class="key-row"><span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>F7</kbd></span><span class="key-what" data-i18n="k.sf7">Remove the waypoint</span></div>
-<div class="key-row"><span class="keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>F7</kbd></span><span class="key-what" data-i18n="k.cf7">Waypoint to the game's objective</span></div>
-<div class="key-row"><span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="key-what" data-i18n="k.ss">Quick turn</span></div>
-<div class="key-row"><span class="keys"><kbd>F6</kbd></span><span class="key-what" data-i18n="k.f6">Photo mode</span></div>
-<div class="key-row"><span class="keys"><kbd>F5</kbd></span><span class="key-what" data-i18n="k.f5">Free camera</span></div>
-<div class="key-row"><span class="keys"><kbd>F11</kbd></span><span class="key-what" data-i18n="k.f11">Screenshot (PNG, without the menu)</span></div>
-          </div>
-        </div>
-        <div class="split-body faq-list">
-<details class="faq"><summary><span data-i18n="q1">Is it safe for my saves?</span></summary><p data-i18n-html="a1">Yes. The mod writes <code>dp.sav</code> through a temporary file and keeps 60 backups in <code>UltimateFix\savebackups</code>, each named by episode, chapter and play time. A damaged save is restored from the newest good copy by itself. Still, back up your save before the first start.</p></details>
-<details class="faq"><summary><span data-i18n="q2">Which version of the game?</span></summary><p data-i18n-html="a2">Version 1.01b from Steam or GOG of <em>The Director's Cut</em>. Every patch checks the game's bytes first: on another build it switches itself off and says so in <code>ufx.log</code>.</p></details>
-<details class="faq"><summary><span data-i18n="q3">Can I keep DPfix, ZachFix or DP1 Launcher?</span></summary><p data-i18n-html="a3">No, UltimateFIXDP replaces them. Remove DPfix (<code>d3d9.dll</code>, <code>DPfix.ini</code>) and the other fixes first.</p></details>
-<details class="faq"><summary><span data-i18n="q4">How do I install a translation?</span></summary><p data-i18n-html="a4">Make a folder in <code>UltimateFix\mods\</code> and put the game files there (<code>fontwide.xpc</code>, <code>mes_all.mes</code>), or the <code>text\</code> folder of the SWERY Localization Tool. Switch it on in F10 → Mods and restart the game.</p></details>
-<details class="faq"><summary><span data-i18n="q5">The DualSense does not work</span></summary><p data-i18n-html="a5">Turn Steam Input off for the game (Properties → Controller). Then the mod reads the DualSense directly over USB or Bluetooth.</p></details>
-<details class="faq"><summary><span data-i18n="q6">Something broke. What do I send?</span></summary><p data-i18n-html="a6"><code>UltimateFix\ufx.log</code> and any <code>crash_*.dmp</code> / <code>hang_*.dmp</code>, through GitHub Issues or Telegram. Every feature can be switched off in F10; <code>[Debug] SafeMode=1</code> starts with fewer hooks.</p></details>
-<details class="faq"><summary><span data-i18n="q7">How do I remove it?</span></summary><p data-i18n-html="a7">Delete <code>X3DAudio1_7.dll</code> from the game folder. Nothing else of the game is changed; to undo the 4 GB flag, put <code>DP.exe.bak</code> back as <code>DP.exe</code> or let Steam verify the files.</p></details>
-        </div>
-      </div>
-    </section>
-    <section class="rule" id="reports">
-      <div class="wrap report">
-        <div><h2 class="h-feature" data-i18n="h.repTitle">Found a bug? It gets read</h2><p class="lead-s" data-i18n="h.repText">The mod writes a readable log, and a dump when the game crashes or freezes. Send them with a few words on what happened: each report gets an answer that explains the cause.</p></div>
-        <a class="btn btn-line" href="https://github.com/LittleBitUA/UltimateFIXDP/issues" target="_blank" rel="noopener" data-i18n="h.footReport">Report a problem</a>
-      </div>
-    </section>
-
-    <section class="tint rule" id="credits">
-      <div class="wrap block split">
-        <div class="split-head"><p class="eyebrow" data-i18n="h.crEyebrow">Standing on the shoulders</p><h2 data-i18n="h.crTitle">Thanks to</h2><p class="lead-s" data-i18n="h.crLead">The code is our own. The ideas, facts and addresses came from earlier work of the community.</p></div>
-        <div class="split-body credits">
-<a class="credit" href="https://github.com/h714je/ZachFix" target="_blank" rel="noopener"><span class="credit-name">ZachFix</span><span class="mono">h714je</span><span class="credit-what" data-i18n="h.credits.0.what">Research of the port, many ideas</span></a>
-<a class="credit" href="https://github.com/PeterTh/dpfix" target="_blank" rel="noopener"><span class="credit-name">DPfix</span><span class="mono">Peter «Durante» Thoman</span><span class="credit-what" data-i18n="h.credits.1.what">Resolution, shadows, texture replacement</span></a>
-<a class="credit" href="https://github.com/Cesario67/DeadlyPremonitionFix" target="_blank" rel="noopener"><span class="credit-name">DPStabilityFix</span><span class="mono">Cesario67</span><span class="credit-what" data-i18n="h.credits.2.what">Saves, timing, DualSense layout</span></a>
-<a class="credit" href="https://github.com/Behelit09" target="_blank" rel="noopener"><span class="credit-name">CrashFix · MapFix · FreeCam</span><span class="mono">Behelit09</span><span class="credit-what" data-i18n="h.credits.3.what">Navigation crash, the full map, free camera</span></a>
-<a class="credit" href="https://github.com/LittleBitUA/UltimateFIXDP" target="_blank" rel="noopener"><span class="credit-name">Fix</span><span class="mono">Darkanioid1997</span><span class="credit-what" data-i18n="h.credits.4.what">The prologue's smoke texture and the Greenvale signs from the Xbox 360 version</span></a>
-<a class="credit" href="https://github.com/LittleBitUA/DPRecomp" target="_blank" rel="noopener"><span class="credit-name">DPRecomp</span><span class="mono">«Little Bit»</span><span class="credit-what" data-i18n="h.credits.5.what">Our Xbox 360 recompilation: the reference the PC port is compared with</span></a>
-<a class="credit" href="https://kenney.nl/assets/input-prompts" target="_blank" rel="noopener"><span class="credit-name">Kenney Input Prompts</span><span class="mono">Kenney</span><span class="credit-what" data-i18n="h.credits.6.what">Gamepad button icons (CC0)</span></a>
-          <p class="note" data-i18n="h.crTesters">Testers: Gold flin, Tree Fan, EliParker and everyone who sent a report with a log. Thank you for playing the unfinished builds.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="rule">
-      <div class="wrap cta">
-        <img class="cta-logo" src="logo-wide.png" alt="Deadly Premonition UltimateFix" width="1100" height="315" loading="lazy">
-        <h2 class="h-cta" data-i18n="h.ctaTitle">Greenvale is waiting</h2>
-        <p class="lead" data-i18n="h.ctaText">Free, open source, one file.</p>
-        <a class="btn btn-accent btn-big" id="download-btn-3" href="https://github.com/LittleBitUA/UltimateFIXDP/releases/latest"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span data-i18n="h.heroDownload">Download the fix</span></a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap foot-row">
-      <div class="foot-main">
-        <div class="brand"><img src="logo.png" alt="" width="30" height="30"><span>UltimateFIXDP</span></div>
-        <p class="origin big"><svg class="flag" role="img" aria-label="Flag of Ukraine" width="24" height="16" viewBox="0 0 24 16"><rect width="24" height="8" fill="#0057b7"/><rect y="8" width="24" height="8" fill="#ffd700"/></svg><span><strong>Made in Ukraine</strong> · <span data-i18n="h.footBy">by</span> <a href="https://t.me/LittleBitUA" target="_blank" rel="noopener">«Little Bit»</a></span></p>
-        <p data-i18n="h.footAuthor">Created by Dmytro Bidlov, with love from «Little Bit».</p>
-        <p data-i18n="h.footAbout">A free, open fix for the PC version of Deadly Premonition: The Director's Cut. You need your own copy of the game.</p>
-      </div>
-      <nav class="foot-links" aria-label="Links">
-        <a href="https://github.com/LittleBitUA/UltimateFIXDP" target="_blank" rel="noopener" data-i18n="h.footCode">Source code on GitHub</a>
-        <a href="https://github.com/LittleBitUA/UltimateFIXDP/issues" target="_blank" rel="noopener" data-i18n="h.footReport">Report a problem</a>
-        <a href="https://github.com/LittleBitUA/UltimateFIXDP2" target="_blank" rel="noopener" data-i18n="h.footDp2">The fix for Deadly Premonition 2</a>
-        <a href="analysis.html" data-i18n="h.methodLink">Read the analysis</a>
-        <a href="https://github.com/LittleBitUA/UltimateFIXDP/tree/main/docs/technical" target="_blank" rel="noopener" data-i18n="h.footDocs">Technical documents</a>
-      </nav>
-      <nav class="foot-links" aria-label="Little Bit">
-        <a href="https://t.me/LittleBitUA" target="_blank" rel="noopener">Telegram</a>
-        <a href="https://www.youtube.com/@UA_LittleBit" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://github.com/LittleBitUA" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://steamcommunity.com/id/bidlochuk/" target="_blank" rel="noopener">Steam</a>
-      </nav>
-    </div>
-    <div class="wrap legal"><p data-i18n="h.footLegal">Not affiliated with Access Games / Rising Star Games / Toybox Inc. All rights to the game belong to their respective owners. The mod's code is under the MIT licence.</p></div>
-  </footer>
-  <div class="lightbox" id="lightbox" hidden><img alt=""><button class="lightbox-close" type="button" aria-label="Close">×</button></div>
-
-  <button class="scroll-top" id="scroll-top" type="button" aria-label="Scroll to top" data-i18n-title="ui.scrollTop" title="Scroll to top">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-  </button>
-
-  <script src="i18n.js?v=0930"></script>
-  <script src="app.js?v=0930"></script>
+</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
+<div style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="display: flex; color: var(--accent-text)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3" y="7" width="18" height="10" rx="5"></rect><path d="M8 10.500v3"></path><path d="M6.500 12h3"></path><circle cx="16" cy="12" r="1"></circle></svg></span></div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3">Controls</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bcc7">Every key can be rebound; the game's prompts show what you really press: keyboard, Xbox, PlayStation or Switch. DualSense with adaptive triggers.</p>
+</div>
+<div style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="display: flex; color: var(--accent-text)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c3 3.200 3 14.800 0 18"></path><path d="M12 3c-3 3.200-3 14.800 0 18"></path></svg></span></div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3">World and game</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bcc7">Shadows of buildings, power lines between poles that no longer vanish, corrected terrain, dialogue text speed, skipping the logos.</p>
+</div>
+<div style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="display: flex; color: var(--accent-text)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M14.500 5.500a4 4 0 0 0 5 5L11 19l-4 1 1-4z"></path></svg></span><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #b4bcc7; border: 1px solid #262b33; border-radius: 999px; padding: 3px 10px">partly experimental</span></div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3">More than a fix</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bcc7">Photo mode on F4, your own quests with an editor on F6, and data-only mods: texts and pictures, with no third-party code.</p>
+</div>
+</div>
+</section>
+<section style="width: 100%; max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6.700vw, 96px) clamp(20px, 5vw, 72px) 0; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #b4bcc7"><span aria-hidden="true" style="width: 28px; height: 3px; background: var(--accent)"></span><span>Honestly</span></div>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(26px, 2.9vw, 42px); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance">What has been seen in the game and what has not</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #b4bcc7">"Seen in the game" means a person saw it in the running game. Everything else needs checking; that is what the test is for.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
+<div style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600"><span aria-hidden="true" style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: #f2f4f6"></span><span>Seen in the game</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #b4bcc7">Starting with the fix, keyboard and mouse, button pictures, the UltimateFIX menu, DualSense and adaptive triggers, photo mode filters, the performance panel, lamp shadows, save copies.</p>
+</div>
+<div style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600"><span aria-hidden="true" style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: #7d8693"></span><span>Not yet seen in the game</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #b4bcc7">Picture effects (sun rays, bloom, auto exposure), tree detail, custom quests and how the game's interface shows them.</p>
+</div>
+<div style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600"><span aria-hidden="true" style="flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #7d8693; box-sizing: border-box"></span><span>Nobody has tried</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #b4bcc7">Steam Deck and Proton; AMD graphics cards. There are no reports, good or bad.</p>
+</div>
+</div>
+</section>
+<section id="dp2-shots" style="width: 100%; max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6.700vw, 96px) clamp(20px, 5vw, 72px) 0; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #b4bcc7"><span aria-hidden="true" style="width: 28px; height: 3px; background: var(--accent)"></span><span>Screenshots</span></div>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(26px, 2.9vw, 42px); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance">How it looks in the game</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a class="zoom" href="screenshots/dp2-keyboard-prompts.jpg" style="display: block"><img src="screenshots/web/dp2-keyboard-prompts.jpg" alt="Playing from the keyboard" width="1440" height="810" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 1px solid #262b33; background: #13161b"></a><figcaption style="font-size: 14px; color: #b4bcc7">Prompts show the keys you press</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a class="zoom" href="screenshots/dp2-menu-hub.jpg" style="display: block"><img src="screenshots/web/dp2-menu-hub.jpg" alt="The fix's menu in the game's settings" width="1440" height="810" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 1px solid #262b33; background: #13161b"></a><figcaption style="font-size: 14px; color: #b4bcc7">The UltimateFIX diamond in the game's settings</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a class="zoom" href="screenshots/dp2-menu-screen.jpg" style="display: block"><img src="screenshots/web/dp2-menu-screen.jpg" alt="The Display and graphics section" width="1440" height="810" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 1px solid #262b33; background: #13161b"></a><figcaption style="font-size: 14px; color: #b4bcc7">Display and graphics in the game's native rows</figcaption></figure>
+</div>
+<p style="margin: 0; font-size: 14px; color: #b4bcc7">The game in the screenshots runs with a Ukrainian fan translation; the fix's own texts come in English and Ukrainian.</p>
+</section>
+<section id="dp2-install" style="width: 100%; max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6.700vw, 96px) clamp(20px, 5vw, 72px) 0; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #b4bcc7"><span aria-hidden="true" style="width: 28px; height: 3px; background: var(--accent)"></span><span>Install</span></div>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(26px, 2.9vw, 42px); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance">Extract one archive</h2>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px">
+<li style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 15px; color: var(--accent-text)">01</span>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600">Download</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bcc7">Take the newest UltimateFIXDP2 archive. The mod loader is already inside.</p>
+</li>
+<li style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 15px; color: var(--accent-text)">02</span>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600">Extract</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bcc7">Everything into the game's folder, where <code style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; background: #1c2027; border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere">DeadlyPremonition2.exe</code> is, and agree to replace files.</p>
+</li>
+<li style="background: #13161b; border: 1px solid #262b33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<span style="font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 15px; color: var(--accent-text)">03</span>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600">Play</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bcc7">The first start takes a few minutes. Then: the game's menu, Settings, the UltimateFIX diamond.</p>
+</li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px"><a class="btn" href="https://github.com/LittleBitUA/UltimateFIXDP2/releases/latest" data-download="dp2" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 0 28px; border-radius: 10px; font-size: 17px; font-weight: 600; text-decoration: none; background: var(--accent); color: #ffffff; border: 1px solid var(--accent)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 4v12"></path><path d="M6.500 11.500l5.500 5.500 5.500-5.500"></path><path d="M5 21h14"></path></svg><span>Download <span data-version="dp2">0.12.1</span></span></a><span style="font-size: 15px; color: #b4bcc7; max-width: 40em">To remove the fix, delete one folder.</span></div>
+</section>
+<section id="dp2-faq" style="width: 100%; max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6.700vw, 96px) clamp(20px, 5vw, 72px) 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #b4bcc7"><span aria-hidden="true" style="width: 28px; height: 3px; background: var(--accent)"></span><span>Questions</span></div>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(26px, 2.9vw, 42px); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance">The main things in brief</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 20px">
+<div style="border-top: 1px solid #262b33; padding: 22px 0 6px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.35">What does "public test" mean?</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #b4bcc7">Part of the features has been seen in the game, part has not yet. The list above is honest, and a report from your system helps to shorten it.</p>
+</div>
+<div style="border-top: 1px solid #262b33; padding: 22px 0 6px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.35">I had Sui's hack installed</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #b4bcc7">Delete <code style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; background: #1c2027; border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere">BepInEx\plugins\SuisHack.dll</code>: the two fixes steer the same things.</p>
+</div>
+<div style="border-top: 1px solid #262b33; padding: 22px 0 6px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.35">A black screen at the first start</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #b4bcc7">That is expected: the first start takes a few minutes while the mod loader prepares its files.</p>
+</div>
+<div style="border-top: 1px solid #262b33; padding: 22px 0 6px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.35">Something went wrong</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #b4bcc7">Start the game holding the left Shift: the fix is off for that start. To remove it, delete <code style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; background: #1c2027; border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere">BepInEx\plugins\UltimateFIXDP2</code>.</p>
+</div>
+</div>
+</section>
+<section class="needs-js" style="width: 100%; max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6.700vw, 96px) clamp(20px, 5vw, 72px) 0">
+<div style="background: #13161b; border: 1px solid #262b33; border-radius: 18px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: stretch">
+<img src="screenshots/web/river-water.jpg" alt="The river and the forest in the first game" width="1440" height="810" loading="lazy" decoding="async" style="flex: 1 1 360px; min-width: 0; width: 100%; height: auto; max-height: 300px; object-fit: cover; display: block">
+<div style="flex: 1.200 1 380px; min-width: 0; box-sizing: border-box; padding: clamp(24px, 3.300vw, 48px); display: flex; flex-direction: column; justify-content: center; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #b4bcc7"><span aria-hidden="true" style="width: 28px; height: 3px; background: var(--accent)"></span><span>One project, both games</span></div>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: clamp(22px, 2.100vw, 30px); line-height: 1.2">There is a fix for the first Deadly Premonition too</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #b4bcc7">Stability, up to 180 frames a second, your monitor's resolution. Stable version <span data-version="dp1">0.8.33</span>.</p>
+<button type="button" class="btn" data-pick="dp1" data-go="top" style="align-self: flex-start; min-height: 50px; padding: 0 24px; border-radius: 10px; border: 1px solid #5a6370; background: transparent; color: #f2f4f6; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Show the first game</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer style="margin-top: clamp(64px, 7.800vw, 112px); border-top: 1px solid #262b33">
+<div style="max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: 36px clamp(20px, 5vw, 72px) 44px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 48px; font-size: 14px; color: #b4bcc7">
+<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 12px; color: #f2f4f6; font-weight: 600"><svg role="img" aria-label="Flag of Ukraine" width="24" height="16" viewBox="0 0 24 16" style="flex: none; border-radius: 2px"><rect width="24" height="8" fill="#0057b7"></rect><rect y="8" width="24" height="8" fill="#ffd700"></rect></svg><span>Made in Ukraine · by «Little Bit»</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="https://github.com/LittleBitUA/UltimateFIXDP" target="_blank" rel="noopener">UltimateFIXDP on GitHub</a><a href="https://github.com/LittleBitUA/UltimateFIXDP2" target="_blank" rel="noopener">UltimateFIXDP2 on GitHub</a><a href="analysis.html">How the first game was fixed: the analysis</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="https://t.me/LittleBitUA" target="_blank" rel="noopener">Telegram</a><a href="https://www.youtube.com/@UA_LittleBit" target="_blank" rel="noopener">YouTube</a><a href="https://github.com/LittleBitUA" target="_blank" rel="noopener">GitHub</a></div>
+</div>
+<p style="margin: 0; max-width: 46em; line-height: 1.6">You need your own copy of each game. A fan project, not affiliated with Access Games, Toybox Inc., White Owls Inc. or Rising Star Games; all rights to the games belong to their owners. The first game's fix is under the MIT licence; the second game's archive carries other authors' files under their own licences.</p>
+</div>
+</footer>
+</div>
+<div id="lightbox" hidden><img alt=""><button type="button" aria-label="Close">×</button></div>
+<script src="landing.js?v=1001"></script>
 </body>
 </html>

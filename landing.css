@@ -1,0 +1,40 @@
+/* The home page. Its layout is written in the markup by tools/build.py; here is only what depends on state:
+   which game is shown, pressed tabs and tiles, hover and focus, the picture opened over the page. */
+:root { --accent: #d92d30; --accent-text: #ff6b6e; color-scheme: dark; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: #0b0d10; }
+a { color: #f2f4f6; }
+a:hover { color: #ffffff; }
+button:focus-visible, a:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+section[id] { scroll-margin-top: 12px; }
+
+/* One game at a time; without scripts both follow one another and the switches are not shown. */
+.js body[data-game="dp1"] .game[data-body="dp2"],
+.js body[data-game="dp2"] .game[data-body="dp1"] { display: none; }
+html:not(.js) .needs-js { display: none !important; }
+
+.tab { background: transparent; color: #f2f4f6; }
+.tab:hover { background: rgba(242, 244, 246, 0.1); }
+.tab[aria-pressed="true"] { background: var(--accent); color: #ffffff; }
+
+.tile { border: 2px solid #4a525e; transition: border-color 0.15s; }
+.tile:hover { border-color: #8a94a2; }
+.tile[aria-pressed="true"] { border-color: var(--accent); }
+.chip { background: var(--accent); color: #ffffff; border: 1px solid var(--accent); }
+.chip .on { display: none; }
+.tile[aria-pressed="true"] .chip { background: transparent; color: #f2f4f6; border-color: #5a6370; }
+.tile[aria-pressed="true"] .chip .on { display: inline; }
+.tile[aria-pressed="true"] .chip .off { display: none; }
+
+.btn { transition: filter 0.15s; }
+.btn:hover { filter: brightness(1.14); }
+nav a[data-sec]:hover, footer a:hover { text-decoration: underline; }
+.zoom { cursor: zoom-in; }
+.zoom img { transition: border-color 0.15s; }
+.zoom:hover img { border-color: #5a6370 !important; }
+
+#lightbox { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 3vmin; box-sizing: border-box; background: rgba(5, 6, 8, 0.94); cursor: zoom-out; }
+#lightbox[hidden] { display: none; }
+#lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+#lightbox button { position: absolute; top: 14px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #5a6370; background: rgba(11, 13, 16, 0.8); color: #f2f4f6; font-size: 26px; line-height: 1; cursor: pointer; }
