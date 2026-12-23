@@ -9,7 +9,7 @@
 # Run from the site's root after any change:  python3 tools/build.py
 import datetime, io, json, os, re
 
-V1, V2 = "0.8.36", "0.12.1"          # shown until landing.js reads the newest release from GitHub
+V1, V2 = "0.8.37", "0.12.1"          # shown until landing.js reads the newest release from GitHub
 ASSET = "1001"                       # ?v= of landing.css and landing.js; raise it when either changes
 SITE = "https://ultimatefixdp.github.io/"
 R1 = "https://github.com/LittleBitUA/UltimateFIXDP"
