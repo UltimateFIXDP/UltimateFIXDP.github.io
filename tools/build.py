@@ -41,6 +41,7 @@ IMG = {
     "mworld": ("screenshots/web/menu-world.jpg", "screenshots/menu-world.jpg"),
     "mfixes": ("screenshots/web/menu-fixes.jpg", "screenshots/menu-fixes.jpg"),
     "emily": ("screenshots/web/photo-emily.jpg", "photo-emily.jpg"),
+    "hero1": ("screenshots/web/hero-emily.jpg", "photo-emily.jpg"),   # the same shot cut so that the figure stands right of the text
     "d2keys": ("screenshots/web/dp2-keyboard-prompts.jpg", "screenshots/dp2-keyboard-prompts.jpg"),
     "d2hub": ("screenshots/web/dp2-menu-hub.jpg", "screenshots/dp2-menu-hub.jpg"),
     "d2screen": ("screenshots/web/dp2-menu-screen.jpg", "screenshots/dp2-menu-screen.jpg"),
@@ -246,7 +247,7 @@ def rows(items):
 
 
 def game_dp1():
-    g = dict(game="dp1", hero="river", heroAlt=t("The river and the forest of Greenvale in the game", "Річка й ліс Ґрінвейла у грі"), pos="center 62%", repo=R1,
+    g = dict(game="dp1", hero="hero1", heroAlt=t("Emily in a shot taken with the photo mode", "Емілі в кадрі, зробленому у фоторежимі"), pos="70% 18%", repo=R1,
              pill=t("Version ", "Версія ") + ver("dp1") + t(" · stable · Steam and GOG", " · стабільна · Steam і GOG"),
              h1=t("Deadly Premonition as it should have been", "Deadly Premonition, якою вона мала бути"),
              lead=t("One archive in the game's folder instead of five separate mods. Stability, up to 180 frames a second, your monitor's resolution and a full settings menu on F10.",
@@ -301,7 +302,6 @@ def game_dp1():
     ])
     shots = gallery([
         ("emily", t("A shot from the photo mode", "Кадр із фоторежиму"), t("Photo mode: a shot taken in the game", "Фоторежим: кадр, зроблений у грі")),
-        ("river", t("The river and the forest in the game", "Річка й ліс у грі"), t("Water and the distant forest", "Вода й далекий ліс")),
         ("mfixes", t("The Fixes section of the menu", "Розділ меню «Виправлення»"), t("The Fixes section of the F10 menu", "Розділ «Виправлення» в меню F10")),
     ])
     inst = steps([
@@ -427,7 +427,7 @@ def game_dp2():
         wrap(section_head(t("Install", "Встановлення"), t("Extract one archive", "Розпакуйте один архів")) + "\n" + inst + "\n" +
              after_steps("dp2", t("To remove the fix, delete one folder.", "Щоб прибрати фікс, видаліть одну теку.")), "dp2-install"),
         wrap(section_head(t("Questions", "Питання"), t("The main things in brief", "Коротко про головне")) + "\n" + faq, "dp2-faq", 28),
-        other("dp1", "river", t("The river and the forest in the first game", "Річка й ліс у першій грі"),
+        other("dp1", "emily", t("A shot from the photo mode of the first game", "Кадр із фоторежиму першої гри"),
               t("There is a fix for the first Deadly Premonition too", "Є фікс і для першої Deadly Premonition"),
               t("Stability, up to 180 frames a second, your monitor's resolution. Stable version ", "Стабільність, до 180 кадрів за секунду, роздільність вашого монітора. Стабільна версія ") + ver("dp1") + ".",
               t("Show the first game", "Показати першу гру")),
@@ -595,7 +595,7 @@ def head():
 <link rel="stylesheet" href="%(root)slanding.css?v=%(asset)s">
 <link rel="preload" as="image" href="%(hero)s">''' % dict(
         title=esc(m["title"]), desc=esc(m["desc"]), keywords=esc(m["keywords"]), bg=BG, url=m["url"], site=SITE, social=esc(m["social"]), image=image,
-        locale=m["locale"], other=m["other"], redirect=redirect, root=ROOT, fonts=FONTS, asset=ASSET, hero=img("river"),
+        locale=m["locale"], other=m["other"], redirect=redirect, root=ROOT, fonts=FONTS, asset=ASSET, hero=img("hero1"),
         ld1=ld(app("UltimateFIXDP", m["alt1"], m["desc"], m["url"], R1, V1, "Deadly Premonition: The Director's Cut", True)),
         ld2=ld(app("UltimateFIXDP2", m["alt2"], m["desc2"], m["url"] + "#dp2", R2, V2, "Deadly Premonition 2: A Blessing in Disguise", False)),
         ld3=ld(faq))
