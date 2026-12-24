@@ -9,7 +9,7 @@
 # Run from the site's root after any change:  python3 tools/build.py
 import datetime, io, json, os, re
 
-V1, V2 = "0.8.37", "0.12.1"          # shown until landing.js reads the newest release from GitHub
+V1, V2 = "0.8.38", "0.12.1"          # shown until landing.js reads the newest release from GitHub
 ASSET = "1001"                       # ?v= of landing.css and landing.js; raise it when either changes
 SITE = "https://ultimatefixdp.github.io/"
 R1 = "https://github.com/LittleBitUA/UltimateFIXDP"
@@ -290,9 +290,9 @@ def game_dp1():
         card("layers", t("Mod manager", "Менеджер модів"),
              t("Every folder in UltimateFix\\mods becomes a mod: translations, textures, game files. Texture mods switch on and off without restarting the game, and nothing is written into the game's files.",
                "Кожна тека в UltimateFix\\mods стає модом: переклади, текстури, файли гри. Моди з текстурами вмикаються й вимикаються без перезапуску гри, а у файли гри нічого не пишеться.")),
-        card("users", t("Multiplayer for two", "Мультиплеєр на двох"),
-             t("Each plays in their own game and sees the other player nearby: in their suit and at the wheel of their car.",
-               "Кожен грає у своїй грі, а іншого гравця видно поруч: у його костюмі й за кермом його машини."), t("experimental", "експеримент")),
+        card("users", t("Multiplayer for up to four", "Мультиплеєр до чотирьох гравців"),
+             t("Everyone plays in their own game and sees the others nearby: in their suits and in their cars, with room for passengers.",
+               "Кожен грає у своїй грі, а інших видно поруч: у їхніх костюмах і машинах, де є місце й для пасажирів."), t("experimental", "експеримент")),
         card("pencil", t("Quest editor", "Редактор завдань"),
              t("Your own quests as data files, with no third-party code.", "Власні завдання як файли даних, без чужого коду.")),
         card("film", t("Scene cameras of the Xbox 360", "Камери сцен з Xbox 360"),
