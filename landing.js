@@ -9,6 +9,8 @@
  *   5. Screenshots open over the page.
  */
 (function () {
+  // A release may hold other archives too (the second game's has the multiplayer server): the button takes the fix itself.
+  var FILES = { dp1: /^UltimateFIXDP-.*\.zip$/i, dp2: /^UltimateFIXDP2-.*\.zip$/i };
   var REPOS = { dp1: 'LittleBitUA/UltimateFIXDP', dp2: 'LittleBitUA/UltimateFIXDP2' };
 
   function game() { return document.body.dataset.game === 'dp2' ? 'dp2' : 'dp1'; }
@@ -76,7 +78,7 @@
   }
 
   function loadRelease(g) {
-    var key = 'release-' + g;
+    var key = 'release2-' + g;
     try {
       var saved = JSON.parse(sessionStorage.getItem(key) || 'null');
       if (saved) { showRelease(g, saved); return; }
@@ -85,7 +87,7 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data || !data.tag_name) return;
-        var asset = (data.assets || []).filter(function (a) { return /\.zip$/i.test(a.name); })[0];
+        var asset = (data.assets || []).filter(function (a) { return FILES[g].test(a.name); })[0];
         var rel = { tag: data.tag_name, zip: asset ? asset.browser_download_url : '' };
         showRelease(g, rel);
         try { sessionStorage.setItem(key, JSON.stringify(rel)); } catch (e) {}

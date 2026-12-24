@@ -9,8 +9,8 @@
 # Run from the site's root after any change:  python3 tools/build.py
 import datetime, io, json, os, re
 
-V1, V2 = "0.8.38", "0.12.1"          # shown until landing.js reads the newest release from GitHub
-ASSET = "1001"                       # ?v= of landing.css and landing.js; raise it when either changes
+V1, V2 = "0.8.38", "0.12.5"          # shown until landing.js reads the newest release from GitHub
+ASSET = "1002"                       # ?v= of landing.css and landing.js; raise it when either changes
 SITE = "https://ultimatefixdp.github.io/"
 R1 = "https://github.com/LittleBitUA/UltimateFIXDP"
 R2 = "https://github.com/LittleBitUA/UltimateFIXDP2"
@@ -215,7 +215,7 @@ def hero(g, first):
 </div>
 </header>''' % dict(img=img(g["hero"]), alt=g["heroAlt"], load=load, pos=g.get("pos", "center"), top=g.get("top", "0"), hh=g.get("hh", "100%"), bg=BG, pad=PAD,
                     pill=g["pill"], head=HEAD, h1=g["h1"], lead=g["lead"], b1=download(g["game"]),
-                    b2=button(g["repo"], t("Source on GitHub", "Код на GitHub"), False, I_OUT), meta=g["meta"], facts=facts, picker=picker())
+                    b2=button(g["repo"], t("Source on GitHub", "Код на GitHub") if g["game"] == "dp1" else t("Page on GitHub", "Сторінка на GitHub"), False, I_OUT), meta=g["meta"], facts=facts, picker=picker())
 
 
 def wrap(inner, sid=None, gap=44):
@@ -377,17 +377,20 @@ def game_dp2():
              t("Shadows of buildings, power lines between poles that no longer vanish, corrected terrain, dialogue text speed, skipping the logos.",
                "Тіні від будівель, дроти між стовпами не зникають, виправлений рельєф, швидкість тексту діалогів, пропуск логотипів.")),
         card("tool", t("More than a fix", "Більше, ніж фікс"),
-             t("Photo mode on F4, your own quests with an editor on F6, and data-only mods: texts and pictures, with no third-party code.",
-               "Фоторежим на F4, власні завдання з редактором на F6 і моди лише з даних: тексти й картинки, без чужого коду."), t("partly experimental", "частково експеримент")),
-    ])
+             t("Photo mode on F4, your own quests with an editor in the menu, and data-only mods: texts and pictures, with no third-party code.",
+               "Фоторежим на F4, власні завдання з редактором у меню і моди лише з даних: тексти й картинки, без чужого коду."), t("partly experimental", "частково експеримент")),
+        card("users", t("Multiplayer", "Мультиплеєр"),
+             t("Your own server for Windows or Linux, shared time and weather, a role-play mode. An early test: copy your saves first.",
+               "Власний сервер для Windows або Linux, спільні час і погода, рольовий режим. Рання проба: спершу скопіюйте збереження."), t("experimental", "експеримент")),
+    ], 260)
     st = grid([
         status(t("Seen in the game", "Бачено у грі"),
                t("Starting with the fix, keyboard and mouse, button pictures, the UltimateFIX menu, DualSense and adaptive triggers, photo mode filters, the performance panel, lamp shadows, save copies.",
                  "Запуск із фіксом, клавіатура й миша, зображення кнопок, меню UltimateFIX, DualSense й адаптивні тригери, фільтри фоторежиму, панель продуктивності, тіні ламп, копії збережень."),
                "background: #f2f4f6"),
         status(t("Not yet seen in the game", "Ще не бачено у грі"),
-               t("Picture effects (sun rays, bloom, auto exposure), tree detail, custom quests and how the game's interface shows them.",
-                 "Ефекти картинки (промені сонця, відблиски, автоекспозиція), деталізація дерев, власні завдання та їхній показ в інтерфейсі гри."),
+               t("Picture effects (sun rays, bloom, auto exposure), tree detail, custom quests. Everything new since 0.12.1: the short graphics menu, quests in the game's journal, the new multiplayer. Its server passed automatic tests, but two people have not tried it in the game.",
+                 "Ефекти картинки (промені сонця, відблиски, автоекспозиція), деталізація дерев, власні завдання. Усе нове після 0.12.1: коротке меню графіки, завдання в журналі гри, новий мультиплеєр. Його сервер пройшов автоматичні тести, але вдвох у грі його ще не пробували."),
                "background: #7d8693"),
         status(t("Nobody has tried", "Ніхто не пробував"),
                t("Steam Deck and Proton; AMD graphics cards. There are no reports, good or bad.", "Steam Deck і Proton; відеокарти AMD. Звітів немає: ні добрих, ні поганих."),
@@ -414,6 +417,13 @@ def game_dp2():
            t("That is expected: the first start takes a few minutes while the mod loader prepares its files.", "Так і має бути: перший запуск триває кілька хвилин, поки завантажувач модів готує файли.")),
         qa(t("Something went wrong", "Щось пішло не так"),
            t("Start the game holding the left Shift: the fix is off for that start. To remove it, delete ", "Запустіть гру, тримаючи лівий Shift: фікс на цей запуск вимкнеться. Щоб прибрати його, видаліть ") + code("BepInEx\\plugins\\UltimateFIXDP2") + "."),
+        qa(t("How do we play together?", "Як грати разом?"),
+           t("One person runs the server (a separate archive, ", "Хтось один запускає сервер (окремий архів ") + code("DP2MPServer") + t(", on the ", " на ")
+           + '<a href="%s/releases/latest" target="_blank" rel="noopener">%s</a>' % (R2, t("release page", "сторінці релізу"))
+           + t("); everybody installs the same version of the fix and connects by address: title menu, MULTIPLAYER.", "); усі ставлять ту саму версію фіксу й підключаються за адресою: головне меню, МУЛЬТИПЛЕЄР.")),
+        qa(t("Can another player send me a virus?", "Чи може інший гравець передати мені вірус?"),
+           t("The multiplayer has no way to pass files or programs: the server accepts only known kinds of messages and checks each one, and the connection is encrypted. The server's owner does receive the password you sign in with there, so use one you use nowhere else.",
+             "Мультиплеєр не має способу передавати файли чи програми: сервер приймає лише відомі типи повідомлень і перевіряє кожне, а з'єднання шифрується. Пароль, з яким ви входите на сервер, його власник отримує, тож візьміть такий, якого більше ніде не використовуєте.")),
     ], 420)
     return "\n".join([
         hero(g, False),
