@@ -41,7 +41,7 @@ IMG = {
     "mcontrols": ("screenshots/web/f10-controls.jpg", "screenshots/f10-controls.jpg"),
     "mmods": ("screenshots/web/f10-mods.jpg", "screenshots/f10-mods.jpg"),
     "online": ("screenshots/web/online.jpg", "screenshots/online.jpg"),
-    "mmulti": ("screenshots/web/f10-multiplayer.jpg", "screenshots/f10-multiplayer.jpg"),
+    "mmulti": ("screenshots/web/f10-lobby.jpg", "screenshots/f10-lobby.jpg"),
     "emily": ("screenshots/web/photo-emily.jpg", "photo-emily.jpg"),
     "hero1": ("screenshots/web/hero-emily.jpg", "photo-emily.jpg"),   # the same shot cut so that the figure stands right of the text
     "d2keys": ("screenshots/web/dp2-keyboard-prompts.jpg", "screenshots/dp2-keyboard-prompts.jpg"),
