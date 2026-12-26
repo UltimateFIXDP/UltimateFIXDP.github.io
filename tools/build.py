@@ -40,6 +40,7 @@ IMG = {
     "mgraphics": ("screenshots/web/f10-graphics.jpg", "screenshots/f10-graphics.jpg"),
     "mcontrols": ("screenshots/web/f10-controls.jpg", "screenshots/f10-controls.jpg"),
     "mmods": ("screenshots/web/f10-mods.jpg", "screenshots/f10-mods.jpg"),
+    "online": ("screenshots/web/online.jpg", "screenshots/online.jpg"),
     "mmulti": ("screenshots/web/f10-multiplayer.jpg", "screenshots/f10-multiplayer.jpg"),
     "emily": ("screenshots/web/photo-emily.jpg", "photo-emily.jpg"),
     "hero1": ("screenshots/web/hero-emily.jpg", "photo-emily.jpg"),   # the same shot cut so that the figure stands right of the text
@@ -290,7 +291,7 @@ def game_dp1():
                       "Кожна тека в UltimateFix\\mods стає модом: переклади, текстури, файли гри. Моди з текстурами вмикаються й вимикаються без перезапуску гри."),
                     [t("Order, pictures and descriptions", "Порядок, картинки й описи"), t("Only game files: programs and scripts are refused", "Лише файли гри: програми й скрипти відхиляються"),
                      t("Updates from the mod's GitHub page", "Оновлення зі сторінки мода на GitHub")], False),
-        feature_row("mmulti", t("The Multiplayer section of the menu: the lobby", "Розділ меню «Мультиплеєр»: лобі"),
+        feature_row("online", t("Online: York and another player on the road", "Онлайн: Йорк та інший гравець на дорозі"),
                     t("Greenvale for up to four", "Ґрінвейл до чотирьох гравців"),
                     t("An experiment we are testing now. Start a server or join by address: everyone sees the others nearby, in their suits and in their cars. The shared story is off until you turn it on.",
                       "Експеримент, який зараз тестуємо. Створіть сервер або приєднайтеся за адресою: інших видно поруч, у їхніх костюмах і машинах. Спільна історія вимкнена, доки ви її не ввімкнете."),
