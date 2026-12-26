@@ -9,7 +9,7 @@
 # Run from the site's root after any change:  python3 tools/build.py
 import datetime, io, json, os, re
 
-V1, V2 = "0.8.42", "0.12.5"          # shown until landing.js reads the newest release from GitHub
+V1, V2 = "1.0.0", "0.12.5"          # shown until landing.js reads the newest release from GitHub
 ASSET = "1002"                       # ?v= of landing.css and landing.js; raise it when either changes
 SITE = "https://ultimatefixdp.github.io/"
 R1 = "https://github.com/LittleBitUA/UltimateFIXDP"
@@ -36,10 +36,11 @@ def ver(game):
 IMG = {
     "river": ("screenshots/web/river-water.jpg", "screenshots/river-water.jpg"),
     "prologue": ("screenshots/web/scene-camera-prologue.jpg", "screenshots/scene-camera-prologue.jpg"),
-    "mgraphics": ("screenshots/web/menu-graphics.jpg", "screenshots/menu-graphics.jpg"),
-    "mcontrols": ("screenshots/web/menu-controls.jpg", "screenshots/menu-controls.jpg"),
-    "mworld": ("screenshots/web/menu-world.jpg", "screenshots/menu-world.jpg"),
-    "mfixes": ("screenshots/web/menu-fixes.jpg", "screenshots/menu-fixes.jpg"),
+    "mhome": ("screenshots/web/f10-home.jpg", "screenshots/f10-home.jpg"),
+    "mgraphics": ("screenshots/web/f10-graphics.jpg", "screenshots/f10-graphics.jpg"),
+    "mcontrols": ("screenshots/web/f10-controls.jpg", "screenshots/f10-controls.jpg"),
+    "mmods": ("screenshots/web/f10-mods.jpg", "screenshots/f10-mods.jpg"),
+    "mmulti": ("screenshots/web/f10-multiplayer.jpg", "screenshots/f10-multiplayer.jpg"),
     "emily": ("screenshots/web/photo-emily.jpg", "photo-emily.jpg"),
     "hero1": ("screenshots/web/hero-emily.jpg", "photo-emily.jpg"),   # the same shot cut so that the figure stands right of the text
     "d2keys": ("screenshots/web/dp2-keyboard-prompts.jpg", "screenshots/dp2-keyboard-prompts.jpg"),
@@ -265,34 +266,45 @@ def game_dp1():
                       "Виправлено відомі вильоти й зависання ПК-версії. Фізика, анімації й таймери розраховані на високу частоту кадрів, тож гра не прискорюється."),
                     [t("Crashes and freezes", "Вильоти й зависання"), t("Up to 180 frames a second", "До 180 кадрів за секунду"),
                      t("A counter of frames and frame time", "Лічильник кадрів і часу кадру")], False),
+        feature_row("mhome", t("The first page of the new F10 menu", "Головна сторінка нового меню F10"),
+                    t("A new menu on F10", "Нове меню на F10"),
+                    t("Drawn anew for version 1.0: every setting is over the game itself, with a plain description beside it. Most of the graphics change at once.",
+                      "Намальоване наново для версії 1.0: усі налаштування просто поверх гри, поруч із кожним зрозумілий опис. Більшість графіки змінюється одразу."),
+                    [t("Eight sections, search on Ctrl+F", "Вісім розділів, пошук на Ctrl+F"), t("Basic, all or only changed settings", "Основні, усі або лише змінені налаштування"),
+                     t("Mouse, keyboard and gamepad", "Миша, клавіатура й ґеймпад")], True),
         feature_row("mgraphics", t("The graphics section of the menu", "Розділ меню з графікою"),
                     t("A picture for your monitor", "Картинка під ваш монітор"),
                     t("Any resolution, a borderless window with instant Alt+Tab, sharp distant textures without shimmer.",
                       "Будь-яка роздільність, вікно без рамки з миттєвим Alt+Tab, чіткі далекі текстури без мерехтіння."),
                     [t("Your monitor's resolution, a borderless window", "Роздільність монітора, вікно без рамки"), t("HBAO, SMAA, sharpening", "HBAO, SMAA, різкість"),
-                     t("The look and the scene cameras of the Xbox 360", "Вигляд і камери сцен, як на Xbox 360")], True),
+                     t("The look and the scene cameras of the Xbox 360", "Вигляд і камери сцен, як на Xbox 360")], False),
         feature_row("mcontrols", t("The Controls section of the menu", "Розділ меню «Керування»"),
                     t("Controls that listen", "Керування, яке слухається"),
                     t("The game switches between keyboard and gamepad by itself, and the layout can be tuned to your taste.",
                       "Гра сама перемикається між клавіатурою й ґеймпадом, а розкладку можна підлаштувати під себе."),
                     [t("Xbox, DualSense and DualShock gamepads", "Ґеймпади Xbox, DualSense і DualShock"), t("Aim on L2, fire on R2", "Приціл на L2, постріл на R2"),
-                     t("Vibration and stick settings", "Вібрація й налаштування стіків")], False),
-        feature_row("mworld", t("The Game and world section of the menu", "Розділ меню «Гра і світ»"),
-                    t("A world that does not vanish round the corner", "Світ, який не зникає за рогом"),
-                    t("The draw distance of buildings, objects and models is set with sliders, and the change shows at once.",
-                      "Дальність промальовування будівель, предметів і моделей налаштовується повзунками, і зміни видно одразу."),
-                    [t("Draw distance", "Дальність промальовування"), t("Detail of distant models", "Деталізація далеких моделей"),
-                     t("Difficulty, combat and the map", "Складність, бій і мапа")], True),
+                     t("Vibration and stick settings", "Вібрація й налаштування стіків")], True),
+        feature_row("mmods", t("The Mods section of the menu", "Розділ меню «Моди»"),
+                    t("Mods without touching the game's files", "Моди, які не чіпають файлів гри"),
+                    t("Every folder in UltimateFix\\mods becomes a mod: translations, textures, game files. Texture mods switch on and off without restarting the game.",
+                      "Кожна тека в UltimateFix\\mods стає модом: переклади, текстури, файли гри. Моди з текстурами вмикаються й вимикаються без перезапуску гри."),
+                    [t("Order, pictures and descriptions", "Порядок, картинки й описи"), t("Only game files: programs and scripts are refused", "Лише файли гри: програми й скрипти відхиляються"),
+                     t("Updates from the mod's GitHub page", "Оновлення зі сторінки мода на GitHub")], False),
+        feature_row("mmulti", t("The Multiplayer section of the menu: the lobby", "Розділ меню «Мультиплеєр»: лобі"),
+                    t("Greenvale for up to four", "Ґрінвейл до чотирьох гравців"),
+                    t("An experiment we are testing now. Start a server or join by address: everyone sees the others nearby, in their suits and in their cars. The shared story is off until you turn it on.",
+                      "Експеримент, який зараз тестуємо. Створіть сервер або приєднайтеся за адресою: інших видно поруч, у їхніх костюмах і машинах. Спільна історія вимкнена, доки ви її не ввімкнете."),
+                    [t("The story together, with a save of its own", "Історія разом, з окремим збереженням"), t("Rides, races, friendly fire", "Поїздки, перегони, вогонь по своїх"),
+                     t("Only numbers and chat text go between the games", "Між іграми йдуть лише числа й текст чату")], True),
     ])
     more = grid([
         card("camera", t("Photo mode", "Фоторежим"),
              t("A free camera, tilt and field of view for a shot of your own from Greenvale.", "Вільна камера, нахил і поле зору, щоб зробити власний кадр із Ґрінвейла.")),
-        card("layers", t("Mod manager", "Менеджер модів"),
-             t("Every folder in UltimateFix\\mods becomes a mod: translations, textures, game files. Texture mods switch on and off without restarting the game, and nothing is written into the game's files.",
-               "Кожна тека в UltimateFix\\mods стає модом: переклади, текстури, файли гри. Моди з текстурами вмикаються й вимикаються без перезапуску гри, а у файли гри нічого не пишеться.")),
-        card("users", t("Multiplayer for up to four", "Мультиплеєр до чотирьох гравців"),
-             t("Everyone plays in their own game and sees the others nearby: in their suits and in their cars, with rides, races and friendly fire. In testing now.",
-               "Кожен грає у своїй грі, а інших видно поруч: у їхніх костюмах і машинах. Є спільні поїздки, перегони й вогонь по своїх. Зараз тестуємо."), t("experimental", "експеримент")),
+        card("globe", t("A world that does not vanish round the corner", "Світ, який не зникає за рогом"),
+             t("The draw distance of buildings, objects and models is set with sliders, and the change shows at once.",
+               "Дальність промальовування будівель, предметів і моделей налаштовується повзунками, і зміни видно одразу.")),
+        card("tool", t("A panel of statistics", "Панель статистики"),
+             t("Frames a second, frame time and its graph. Place, size and look are yours to choose.", "Кадри за секунду, час кадру і його графік. Місце, розмір і вигляд обираєте ви.")),
         card("pencil", t("Quest editor", "Редактор завдань"),
              t("Your own quests as data files, with no third-party code.", "Власні завдання як файли даних, без чужого коду.")),
         card("film", t("Scene cameras of the Xbox 360", "Камери сцен з Xbox 360"),
@@ -302,7 +314,8 @@ def game_dp1():
     ])
     shots = gallery([
         ("emily", t("A shot from the photo mode", "Кадр із фоторежиму"), t("Photo mode: a shot taken in the game", "Фоторежим: кадр, зроблений у грі")),
-        ("mfixes", t("The Fixes section of the menu", "Розділ меню «Виправлення»"), t("The Fixes section of the F10 menu", "Розділ «Виправлення» в меню F10")),
+        ("mhome", t("The first page of the F10 menu", "Головна сторінка меню F10"), t("The new F10 menu, version 1.0", "Нове меню F10, версія 1.0")),
+        ("mmulti", t("The lobby of the multiplayer", "Лобі мультиплеєра"), t("The multiplayer's lobby (experimental)", "Лобі мультиплеєра (експеримент)")),
     ])
     inst = steps([
         (t("Download", "Завантажте"), t("Take the newest UltimateFIXDP archive and make a copy of ", "Візьміть найновіший архів UltimateFIXDP і зробіть копію ") + code("savedata\\dp.sav") + "."),
